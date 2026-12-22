@@ -95,9 +95,11 @@ bioplex-2200-infection-panels, maglumi-infection-panel, systemic-autoimmune-test
   <https://www.snibe.com/en/product/biochemistry_analyzer/84.html>). LabWell має підтвердити, що постачає її.
 - **IH-Reader 24** і **Liquichek Diabetes Control** (12011343–45): на регіональному сайті Bio-Rad позначені як недоступні
   в регіоні (not available in your region). LabWell має підтвердити, що постачає їх.
+- **Saxo ID-Reader II**: на сторінці Bio-Rad позначка «This product is being discontinued soon» (скоро знімають з виробництва).
+  LabWell має підтвердити, що сторінка потрібна.
 - **Назви центрифуги й інкубатора**: у Bio-Rad — ID-Centrifuge та ID-Incubator, у клієнта — IH-. На сайті написання Bio-Rad;
   LabWell має підтвердити.
-- **Немає фото** (`public/products/{назва}/main.webp`): `biossays-c8`, `d-10`, `saxo-id-reader-ii`, `d-10-reagent-packs`,
+- **Немає фото** (`public/products/{назва}/main.webp`): `d-10`, `ih-500-next-system`, `saxo-id-reader-ii`, `d-10-reagent-packs`,
   `external-quality-control`, а також фото категорій реагентів і програм Unity.
 - **Зірочка `*` перед назвами тестів** у меню тестів Snibe: виробник так позначає частину позицій, пояснення на сайті немає.
   LabWell має сказати, що вона означає для України, або прибираємо.
