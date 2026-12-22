@@ -5,24 +5,24 @@
   "brand": "Snibe",
   "seo": {
     "title": "Snibe biochemistry test menu: 114 tests | LabWell",
-    "description": "Snibe biochemistry test menu: 114 tests in 13 groups, searchable by assay name. Explore assays and biochemistry and electrolytes in the LabWell catalog."
+    "description": "Snibe biochemistry test menu: 114 tests in 13 groups, searchable by assay name. Cardiac markers, liver and kidney function, lipids and more — LabWell."
   },
   "C1_hero": {
     "show": true,
     "breadcrumbs": [
       "Home",
-      "Products",
-      "Reagents and tests",
+      "Clinical directions",
+      "Biochemistry",
       "Snibe biochemistry test menu"
     ],
     "brand": "Snibe",
     "eyebrow": "Test menu · Biochemistry",
     "h1": "Snibe biochemistry test menu — 114 tests",
-    "lead": "The Snibe biochemistry test menu is the manufacturer’s list of biochemistry assays, organized by group. According to Snibe’s current list, the menu covers 114 tests in 13 groups, including cardiac markers, liver and kidney function, lipids and ion-selective electrodes; assay names are reproduced verbatim from the manufacturer.",
+    "lead": "The Snibe biochemistry test menu covers 114 tests in 13 groups, including cardiac markers, liver and kidney function, lipids and ion-selective electrodes.",
     "stats": [
       {
         "value": "114",
-        "label": "tests, according to the current Snibe list"
+        "label": "tests in the menu"
       },
       {
         "value": "13",
@@ -52,7 +52,14 @@
     "eyebrow": "Biochemistry analyzers",
     "title": "Tests in the Snibe biochemistry menu run on Snibe biochemistry analyzers; ask a LabWell manager which tests apply to a specific model",
     "links": [
-      { "label": "Biochemistry and electrolytes", "href": "/products/equipment/biochemistry" }
+      {
+        "label": "Biossays 240 Plus",
+        "href": "/products/biossays-240-plus"
+      },
+      {
+        "label": "Biossays C8",
+        "href": "/products/biossays-c8"
+      }
     ]
   },
   "T10_faq": {

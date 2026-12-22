@@ -1,0 +1,379 @@
+{
+  "slug": "d-100-reagents",
+  "url": "/products/d-100-reagents",
+  "kind": "group-lines",
+  "brand": "Bio-Rad",
+  "seo": {
+    "title": "Reagents for D-100: cartridges, buffers, controls | LabWell",
+    "description": "Bio-Rad reagents for the D-100 system: analytical cartridge with calibrator, buffers, HbA1c controls and consumables. Supplied in Ukraine by LabWell."
+  },
+  "G1_hero": {
+    "breadcrumbs": [
+      "Home",
+      "Clinical directions",
+      "Diabetes",
+      "Reagents for D-100"
+    ],
+    "eyebrow": "Bio-Rad · Diabetes",
+    "h1": "Reagents and consumables for D-100",
+    "lead": "Cartridges, calibrators, buffers, controls and consumables for HbA1c testing on the D-100 system. Each item is ordered separately to match the test volume.",
+    "keyFacts": [
+      {
+        "value": "HbA1c",
+        "label": "testing on the D-100 system"
+      },
+      {
+        "value": "RFID",
+        "label": "tags with lot and expiry data"
+      }
+    ],
+    "primaryCta": {
+      "label": "Request a consultation",
+      "href": "#contact"
+    },
+    "secondaryCta": {
+      "label": "About the D-100 system",
+      "href": "/products/d-100"
+    },
+    "image": {
+      "alt": "Bio-Rad reagents for the D-100 system"
+    }
+  },
+  "G2_compare": {
+    "show": false
+  },
+  "G2_sections": {
+    "show": true,
+    "h2": "What is on this page",
+    "items": [
+      {
+        "anchor": "cartridges-calibrators",
+        "title": "D-100 cartridges and calibrators",
+        "text": "Analytical cartridge with calibrator, and a separate calibrator.",
+        "href": "#cartridges-calibrators"
+      },
+      {
+        "anchor": "buffers-solutions",
+        "title": "D-100 buffers and solutions",
+        "text": "Elution buffers A and B, wash solution and diluent.",
+        "href": "#buffers-solutions"
+      },
+      {
+        "anchor": "controls",
+        "title": "Controls for D-100",
+        "text": "Lyphochek, Liquichek and a linearity set.",
+        "href": "#controls"
+      },
+      {
+        "anchor": "consumables",
+        "title": "D-100 consumables and accessories",
+        "text": "Prefilters, micro vials, racks, inserts and labels.",
+        "href": "#consumables"
+      }
+    ]
+  },
+  "G3_items": {
+    "show": true,
+    "eyebrow": "Reagents",
+    "h2": "Items for running D-100",
+    "items": [
+      {
+        "productSlug": "d-100-cartridges",
+        "anchor": "cartridges-calibrators",
+        "eyebrow": "Cartridges and calibrators",
+        "h3": "D-100 cartridges and calibrators",
+        "text": "The analytical cartridge comes with a calibrator, and the calibrator can also be ordered separately. RFID tags on the cartridge and calibrator give the system the lot, expiry date and assay parameters.",
+        "keyFacts": [
+          {
+            "value": "RFID",
+            "label": "automatic reading of lot data"
+          },
+          {
+            "value": "2 items",
+            "label": "cartridge with calibrator, or calibrator only"
+          }
+        ],
+        "image": {
+          "alt": "Cartridge and calibrator for the D-100 system"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Cartridges and calibrators to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "2901004",
+              "name": "D-100 HbA1c Analytical Cartridge/Calibrator Pack",
+              "packSize": "1 unit"
+            },
+            {
+              "catalogNumber": "2901006",
+              "name": "D-100 HbA1c Calibrator Pack",
+              "packSize": "1 unit"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about cartridges",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "d-100-buffers",
+        "anchor": "buffers-solutions",
+        "eyebrow": "Reagents",
+        "h3": "D-100 buffers and solutions",
+        "text": "Two elution buffers for chromatographic separation, a wash solution and a sample diluent. Buffer can be replaced while the system is running, without stopping testing.",
+        "keyFacts": [
+          {
+            "value": "2 buffers",
+            "label": "elution buffers A and B"
+          },
+          {
+            "value": "No stop",
+            "label": "buffer replacement during operation"
+          }
+        ],
+        "image": {
+          "alt": "Buffers and solutions for the D-100 system"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Buffers and solutions to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "2901010",
+              "name": "D-100 HbA1c Elution Buffer A",
+              "packSize": "2600 mL"
+            },
+            {
+              "catalogNumber": "2901011",
+              "name": "D-100 HbA1c Elution Buffer B",
+              "packSize": "1400 mL"
+            },
+            {
+              "catalogNumber": "2901012",
+              "name": "D-100 Wash Solution",
+              "packSize": "3300 mL"
+            },
+            {
+              "catalogNumber": "2901009",
+              "name": "D-100 Sample Diluent",
+              "packSize": "1 L"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about buffers",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "d-100-controls",
+        "anchor": "controls",
+        "eyebrow": "Quality control",
+        "h3": "Controls for D-100",
+        "text": "HbA1c control materials based on human whole blood: lyophilized bilevel Lyphochek and liquid trilevel Liquichek. The Linearity Set verifies assay linearity across the reportable range.",
+        "keyFacts": [
+          {
+            "value": "Lyphochek",
+            "label": "lyophilized, 2 levels"
+          },
+          {
+            "value": "Liquichek",
+            "label": "liquid, 3 levels"
+          }
+        ],
+        "image": {
+          "alt": "Control materials for the D-100 system"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Controls to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "740",
+              "name": "Lyphochek Diabetes Control, Bilevel",
+              "packSize": "6 × 0.5 mL"
+            },
+            {
+              "catalogNumber": "12011343",
+              "name": "Liquichek Diabetes Control, Level 1",
+              "packSize": "6 × 1 mL"
+            },
+            {
+              "catalogNumber": "12011344",
+              "name": "Liquichek Diabetes Control, Level 2",
+              "packSize": "6 × 1 mL"
+            },
+            {
+              "catalogNumber": "12011345",
+              "name": "Liquichek Diabetes Control, Level 3",
+              "packSize": "6 × 1 mL"
+            },
+            {
+              "catalogNumber": "12000070",
+              "name": "Lyphochek Hemoglobin A1C Linearity Set",
+              "packSize": "6 × 0.5 mL"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about controls",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "d-100-consumables",
+        "anchor": "consumables",
+        "eyebrow": "Consumables",
+        "h3": "D-100 consumables and accessories",
+        "text": "Prefilters, a cleaning tube, micro vials with pierceable caps, plus racks, inserts for tubes of different diameters and barcode labels.",
+        "keyFacts": [
+          {
+            "value": "12, 13 and 14 mm",
+            "label": "tube diameters covered by inserts"
+          },
+          {
+            "value": "100 × 1.5 mL",
+            "label": "micro vials per pack"
+          }
+        ],
+        "image": {
+          "alt": "Consumables for the D-100 system"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Consumables to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "2901007",
+              "name": "D-100 Prefilters",
+              "packSize": "5 pcs"
+            },
+            {
+              "catalogNumber": "2901008",
+              "name": "D-100 Cleaning Tube",
+              "packSize": "1 unit"
+            },
+            {
+              "catalogNumber": "12000243",
+              "name": "D-100 Sample Vials (polypropylene microvials with pierceable caps)",
+              "packSize": "100 × 1.5 mL"
+            },
+            {
+              "catalogNumber": "12000232",
+              "name": "D-100 Sample Rack",
+              "packSize": "10 pcs"
+            },
+            {
+              "catalogNumber": "12000233",
+              "name": "D-100 Rack Inserts, 12 mm",
+              "packSize": "10 pcs"
+            },
+            {
+              "catalogNumber": "12000234",
+              "name": "D-100 Rack Inserts, 13 mm",
+              "packSize": "10 pcs"
+            },
+            {
+              "catalogNumber": "12000235",
+              "name": "D-100 Rack Inserts, 14 mm",
+              "packSize": "10 pcs"
+            },
+            {
+              "catalogNumber": "12000236",
+              "name": "D-100 Microvial Tube Adapters",
+              "packSize": "10 pcs"
+            },
+            {
+              "catalogNumber": "12000237",
+              "name": "10-Position Rack Barcode Labels (1–100)",
+              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+            },
+            {
+              "catalogNumber": "12000238",
+              "name": "Microvial Adapter QC Barcode Labels",
+              "packSize": "3 sheets, 3 levels"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about consumables",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      }
+    ]
+  },
+  "T10_faq": {
+    "show": true,
+    "h2": "Questions about D-100 reagents",
+    "items": [
+      {
+        "q": "Does the calibrator need to be ordered separately?",
+        "a": "The calibrator is included with the analytical cartridge. It can also be ordered separately as D-100 HbA1c Calibrator Pack."
+      },
+      {
+        "q": "How does the system recognize reagents?",
+        "a": "It reads RFID tags on the cartridge, calibrator and reagents: lot, expiry date and assay parameters."
+      },
+      {
+        "q": "Is there an external assessment program for HbA1c?",
+        "a": "Yes, the EQAS Hemoglobin Program with 12 samples a year.",
+        "link": {
+          "label": "External quality assessment programs",
+          "href": "/products/external-quality-control"
+        }
+      },
+      {
+        "q": "Who supplies D-100 reagents in Ukraine?",
+        "a": "LabWell is an official Bio-Rad distributor in Ukraine. The company helps select the most effective solution for your needs, supplies products and provides application support."
+      }
+    ]
+  },
+  "T11_labwell": {
+    "show": true,
+    "use": "shared.labwell.itemsForLine"
+  },
+  "T12_contact": {
+    "show": true,
+    "h2": "Order reagents for D-100",
+    "text": "Tell us your monthly number of HbA1c tests, and we will help estimate the cartridges, buffers and controls you need.",
+    "messagePrefill": "I am interested in reagents for D-100. "
+  }
+}

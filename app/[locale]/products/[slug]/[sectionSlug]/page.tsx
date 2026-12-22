@@ -1,22 +1,13 @@
-import { RouteTargetPage } from "@/components/patterns/route-target-page";
-import { getRouteParams } from "@/lib/catalog";
-import { routeMetadata } from "@/lib/content-route";
+import { redirect } from "next/navigation";
 
-/** A catalog section (/products/equipment/biochemistry). */
-type Props = { params: Promise<{ locale: string; slug: string; sectionSlug: string }> };
+import { isLocale } from "@/i18n/config";
+import { withLocale } from "@/lib/locale-routing";
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return getRouteParams("/products", ["slug", "sectionSlug"]);
-}
-
-export async function generateMetadata({ params }: Props) {
-  const { locale, slug, sectionSlug } = await params;
-  return routeMetadata(locale, `/products/${slug}/${sectionSlug}`);
-}
-
-export default async function CatalogSectionPage({ params }: Props) {
-  const { locale, slug, sectionSlug } = await params;
-  return <RouteTargetPage locale={locale} path={`/products/${slug}/${sectionSlug}`} />;
+/**
+ * ПРИХОВАНО: видалити після затвердження сайту. The sections of the product catalog are retired: `next.config.ts`
+ * redirects this address before the route is reached, and the clinical directions list the products.
+ */
+export default async function CatalogSectionPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  redirect(withLocale(isLocale(locale) ? locale : "uk", "/clinical-directions"));
 }

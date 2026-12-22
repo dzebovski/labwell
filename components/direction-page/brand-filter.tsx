@@ -2,9 +2,12 @@
 
 import { createContext, useContext, useState, type ReactNode } from "react";
 
-import type { BrandFilterOption } from "@/lib/site-content/direction-model";
+import type { CardBrand } from "@/lib/site-content/direction-model";
 
 import styles from "./direction-page.module.css";
+
+// ПРИХОВАНО: видалити після затвердження сайту. No page uses the brand filter since each direction has one brand.
+export type BrandFilterOption = CardBrand & { count: number };
 
 export type BrandFilterLabels = {
   /** Accessible name of the group of buttons. */

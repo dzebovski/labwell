@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineClinicalPage } from "../define.ts";
 
 export default defineClinicalPage({

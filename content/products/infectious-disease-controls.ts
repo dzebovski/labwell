@@ -5,7 +5,7 @@ export default defineProduct({
   brand: "bio-rad",
   navLabel: {
     en: "Infectious Disease Controls",
-    uk: "Infectious Disease Controls",
+    uk: "Контролі для інфекційних досліджень",
   },
   itemType: {
     en: "Infectious disease controls",
@@ -24,5 +24,5 @@ export default defineProduct({
     uk: "Джерелом є категорія або сімейство продуктів. Створіть окрему сторінку Labwell і перед публікацією підтвердьте точний перелік продуктів і тестів для Великої Британії.",
   },
   sourceUrl: "https://www.bio-rad.com/en-uk/category/quality-controls?ID=b11f022f-7ced-4bf0-aaaa-dcdc8affc787",
-  catalog: { group: "qc-software", section: "qc" },
+  catalog: { group: "quality-control", section: "internal" },
 });

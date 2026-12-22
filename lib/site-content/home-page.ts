@@ -12,8 +12,8 @@ import { contentMetadata } from "./metadata.ts";
 import { navPhoto } from "./nav-photo.ts";
 import { mainPhoto } from "./photos.ts";
 
-/** Products whose photos make up the hero picture: one analyzer per brand and direction, first with a photo wins. */
-const HERO_PRODUCTS = ["maglumi-x8", "d-100", "biossays-c10", "ih-1000"] as const;
+/** Products whose photos make up the hero picture: one per direction that has a photo. */
+const HERO_PRODUCTS = ["maglumi-x8", "d-100", "biossays-240-plus", "inteliq"] as const;
 
 function heroPhotos(locale: Locale): HomePhoto[] {
   return HERO_PRODUCTS.flatMap((slug) => {

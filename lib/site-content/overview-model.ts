@@ -1,7 +1,7 @@
 /** Turns a validated series overview (template C2) into what the page renders. Pure function, no I/O. */
 import { trailCrumbs, type Trail } from "../breadcrumbs.ts";
 import { buildCompareRows, type CompareModel } from "./compare.ts";
-import type { SiteLocale } from "./links.ts";
+import { pointsToHidden, type SiteLocale } from "./links.ts";
 import {
   buildTrail,
   buildContact,
@@ -85,6 +85,7 @@ export function buildOverviewPage(input: {
   const anchors = new Set<string>(contact ? ["#contact"] : []);
 
   const c2c = overview.C2_compare;
+  const compared = c2c.show ? c2c.models.filter((model) => !pointsToHidden(model.href)) : [];
   const titleOf = new Map<string, string>(c2c.show ? c2c.models.map((model) => [model.productSlug, model.name]) : []);
 
   const compare: OverviewPageModel["compare"] = c2c.show
@@ -93,7 +94,7 @@ export function buildOverviewPage(input: {
           c2c.rows.map((row) => ({
             label: row.label,
             detail: row.unit,
-            values: c2c.models.map((model) => row.values[model.productSlug]),
+            values: compared.map((model) => row.values[model.productSlug]),
           })),
         );
         if (!rows.length) return undefined;
@@ -101,7 +102,7 @@ export function buildOverviewPage(input: {
           h2: c2c.h2,
           eyebrow: c2c.eyebrow,
           caption: c2c.caption,
-          columns: c2c.models.map((model) => ({
+          columns: compared.map((model) => ({
             title: model.name,
             href: link({ label: model.name, href: model.href }, locale)?.href,
             imageSrc: photo(model.productSlug),
@@ -119,7 +120,7 @@ export function buildOverviewPage(input: {
         h2: c2k.h2,
         eyebrow: c2k.eyebrow,
         models: c2k.models
-          .filter((model) => !hasPlaceholder(model.title + model.text))
+          .filter((model) => !pointsToHidden(model.href) && !hasPlaceholder(model.title + model.text))
           .map((model) => ({
             productSlug: model.productSlug,
             eyebrow: model.eyebrow,
@@ -130,7 +131,7 @@ export function buildOverviewPage(input: {
             imageAlt: model.image.alt,
           })),
         related: (c2k.related ?? [])
-          .filter((item) => !hasPlaceholder(item.title + item.text))
+          .filter((item) => !pointsToHidden(item.href) && !hasPlaceholder(item.title + item.text))
           .map((item) => ({
             kind: item.kind,
             eyebrow: item.eyebrow,
@@ -160,7 +161,7 @@ export function buildOverviewPage(input: {
       h1Rest: h1.rest,
       lead: hero.lead,
       primaryCta: usableLink(link(hero.primaryCta, locale), anchors),
-      tiles: hero.models.map((model) => ({
+      tiles: hero.models.filter((model) => !pointsToHidden(`/products/${model.productSlug}`)).map((model) => ({
         title: titleOf.get(model.productSlug) ?? model.image.alt,
         imageSrc: photo(model.productSlug),
         imageAlt: model.image.alt,

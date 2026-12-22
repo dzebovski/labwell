@@ -56,11 +56,11 @@ export function buildFooter(
           item.id,
           item.label,
           item.href,
-          item.brands.map((brand) => ({ label: brand.label, href: brand.about?.href ?? brand.allHref })),
+          item.brands.map((brand) => ({ label: brand.name, href: brand.href })),
         ),
       );
     } else {
-      columns.push(...column(item.id, item.label, item.href, item.groups.map((group) => ({ label: group.label, href: group.href }))));
+      columns.push(...column(item.id, item.label, item.href, item.directions.map(({ label, href }) => ({ label, href }))));
     }
   }
 

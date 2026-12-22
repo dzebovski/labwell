@@ -227,13 +227,12 @@ export function LabLink({
 }
 
 export function Surface({
-  raised = false,
   className,
   ...props
-}: HTMLAttributes<HTMLDivElement> & { raised?: boolean }) {
+}: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cx(styles.surface, raised && styles.surfaceRaised, className)}
+      className={cx(styles.surface, className)}
       {...props}
     />
   );

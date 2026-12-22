@@ -3,7 +3,7 @@ import "server-only";
 import { company } from "@/content/company";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getBrandsWithProducts, getRouteTarget } from "@/lib/catalog";
+import { getRouteTarget } from "@/lib/catalog";
 import { hasTestMenuContent } from "@/lib/site-content/load";
 import { getTestMenuPageModel } from "@/lib/site-content/pages";
 import { navPhoto } from "@/lib/site-content/nav-photo";
@@ -17,7 +17,6 @@ export type OgSubject = {
 };
 
 const staticPages = {
-  "/products": "products",
   "/clinical-directions": "clinicalDirections",
   "/brands": "brands",
   "/services": "services",
@@ -45,15 +44,10 @@ export async function getOgSubject(locale: Locale, path: string): Promise<OgSubj
     return { title: page.name, eyebrow: page.brand };
   }
 
-  const brandProducts = /^\/brands\/([^/]+)\/products$/.exec(path)?.[1];
-  const brand = getBrandsWithProducts().find((item) => item.id === brandProducts);
-  if (brand) {
-    return { title: dictionary.navigation.allBrandProducts.replace("{brand}", brand.name), eyebrow: brand.name };
-  }
-
   const target = getRouteTarget(path);
   if (target?.type === "page") {
     const { page } = target;
+    if (page.kind === "brand" && !page.slug) return { title: page.brand.name, eyebrow: company.name };
     return {
       title: page.navLabel[locale],
       eyebrow: [page.brand.name, page.itemType?.[locale]].filter(Boolean).join(" · "),
@@ -61,8 +55,7 @@ export async function getOgSubject(locale: Locale, path: string): Promise<OgSubj
     };
   }
   if (target?.type === "category") {
-    const { category } = target;
-    return { title: (category.section ?? category.group).label[locale], eyebrow: company.name };
+    return { title: target.category.group.label[locale], eyebrow: company.name };
   }
 
   return fallback;

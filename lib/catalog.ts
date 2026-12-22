@@ -2,19 +2,15 @@ import { locales, type Locale } from "../i18n/config.ts";
 import { brands, type Brand, type BrandId } from "../content/brands.ts";
 import type { LocalizedText } from "../content/define.ts";
 import { brandPages, clinicalPages, products } from "../content/index.ts";
-import {
-  catalogGroups,
-  clinicalDirections,
-  type TaxonomyGroup,
-  type TaxonomySection,
-} from "../content/taxonomy.ts";
-import { isRedirectedPath } from "./legacy-redirects.ts";
+import { directions, type TaxonomyGroup } from "../content/taxonomy.ts";
+import { isHiddenPath } from "../content/hidden.ts";
 import { withLocale } from "./locale-routing.ts";
 
 export type { LocalizedText } from "../content/define.ts";
 
 export type ContentKind = "product" | "clinical" | "brand";
-export type MenuId = "catalog" | "clinical" | "brands";
+/** "clinical" is the menu "Clinical directions": every product has its place there. */
+export type MenuId = "clinical" | "brands";
 
 export type MenuPlacement = Readonly<{
   menu: MenuId;
@@ -37,19 +33,15 @@ export type ContentPage = Readonly<{
   description: LocalizedText;
   todoNote?: LocalizedText;
   sourceUrl: string;
-  /** The first placement is the canonical one and drives breadcrumbs. */
-  placements: readonly MenuPlacement[];
+  /** Menu only: slug of the product this page is listed under. */
+  parent?: string;
+  /** Menu only: second line under the name. */
+  note?: LocalizedText;
+  placement: MenuPlacement;
 }>;
 
-export type CategoryMenu = Exclude<MenuId, "brands">;
-
-/** A menu group, or one of its named sections, that has its own listing page. */
-export type Category = Readonly<{
-  menu: CategoryMenu;
-  group: TaxonomyGroup;
-  section?: TaxonomySection;
-  path: string;
-}>;
+/** A direction with at least one live page: it has a page of its own. Its sections do not. */
+export type Category = Readonly<{ group: TaxonomyGroup; path: string }>;
 
 /** A block of links on a listing page; `href` links the block title to its own page. */
 export type ListingBlock = { title?: string; href?: string; pages: ContentPage[] };
@@ -58,10 +50,9 @@ export type RouteTarget =
   | { type: "page"; page: ContentPage }
   | { type: "category"; category: Category };
 
-const menuGroups: Record<Exclude<MenuId, "brands">, readonly TaxonomyGroup[]> = {
-  catalog: catalogGroups,
-  clinical: clinicalDirections,
-};
+const groups: readonly TaxonomyGroup[] = directions;
+
+const directionsRoot = "/clinical-directions";
 
 function getBrand(id: BrandId): Brand {
   const brand = brands.find((item) => item.id === id);
@@ -70,30 +61,20 @@ function getBrand(id: BrandId): Brand {
 }
 
 function buildPages(): ContentPage[] {
-  const productRecords = products.map(({ catalog, clinical = [], brand, basePath = "/products", ...entry }): ContentPage => ({
+  const productRecords = products.map(({ catalog, brand, basePath = "/products", ...entry }): ContentPage => ({
     ...entry,
     kind: "product",
     path: `${basePath}/${entry.slug}`,
     brand: getBrand(brand),
-    placements: [
-      { menu: "catalog", group: catalog.group, section: catalog.section, order: catalog.order ?? 0 },
-      ...clinical.map((item): MenuPlacement => ({
-        menu: "clinical",
-        group: item.direction,
-        section: item.section,
-        order: item.order ?? 0,
-      })),
-    ],
+    placement: { menu: "clinical", group: catalog.group, section: catalog.section, order: catalog.order ?? 0 },
   }));
 
   const clinicalRecords = clinicalPages.map(({ clinical, brand, ...entry }): ContentPage => ({
     ...entry,
     kind: "clinical",
-    path: `/clinical-directions/${clinical.direction}/${entry.slug}`,
+    path: `${directionsRoot}/${clinical.direction}/${entry.slug}`,
     brand: getBrand(brand),
-    placements: [
-      { menu: "clinical", group: clinical.direction, section: clinical.section, order: clinical.order ?? 0 },
-    ],
+    placement: { menu: "clinical", group: clinical.direction, section: clinical.section, order: clinical.order ?? 0 },
   }));
 
   const brandRecords = brandPages.map(({ slug, brand, ...entry }): ContentPage => ({
@@ -102,16 +83,20 @@ function buildPages(): ContentPage[] {
     slug: slug ?? "",
     path: slug ? `/brands/${brand}/${slug}` : `/brands/${brand}`,
     brand: getBrand(brand),
-    placements: [{ menu: "brands", group: brand, order: 0 }],
+    placement: { menu: "brands", group: brand, order: 0 },
   }));
 
   return [...productRecords, ...clinicalRecords, ...brandRecords];
 }
 
-export const contentPages: readonly ContentPage[] = buildPages();
+/** Every page that has an entry, hidden ones included: for checks only. */
+export const allPages: readonly ContentPage[] = buildPages();
+
+/** The live pages: everything the site shows is built from this list (see `content/hidden.ts`). */
+export const contentPages: readonly ContentPage[] = allPages.filter((page) => !isHiddenPath(page.path));
 
 /** Returns a list of problems; an empty list means the content is consistent. */
-export function findCatalogProblems(pages: readonly ContentPage[] = contentPages): string[] {
+export function findCatalogProblems(pages: readonly ContentPage[] = allPages): string[] {
   const problems: string[] = [];
   const seenPaths = new Set<string>();
   const seenTitles = new Map<string, string>();
@@ -139,48 +124,35 @@ export function findCatalogProblems(pages: readonly ContentPage[] = contentPages
       problems.push(`Invalid slug "${page.slug}" (${page.path})`);
     }
     if (page.kind === "brand" && page.slug === brandProductsSlug) {
-      problems.push(`${page.path} clashes with the brand product listing`);
+      problems.push(`${page.path} clashes with the retired brand product listing`);
     }
 
-    const seenMenus = new Set<string>();
-    for (const placement of page.placements) {
-      const key = `${placement.menu}/${placement.group}`;
-      if (seenMenus.has(key)) problems.push(`${page.path} is placed twice in ${key}`);
-      seenMenus.add(key);
-
-      if (placement.menu === "brands") continue;
-      const group = menuGroups[placement.menu].find((item) => item.id === placement.group);
-      if (!group) {
-        problems.push(`${page.path}: unknown ${placement.menu} group "${placement.group}"`);
-      } else if (placement.section && !group.sections.some((item) => item.id === placement.section)) {
-        problems.push(`${page.path}: unknown section "${placement.section}" in "${group.id}"`);
-      }
+    const { placement } = page;
+    if (placement.menu === "brands") continue;
+    const group = groups.find((item) => item.id === placement.group);
+    if (!group) {
+      problems.push(`${page.path}: unknown direction "${placement.group}"`);
+    } else if (placement.section && !group.sections.some((item) => item.id === placement.section)) {
+      problems.push(`${page.path}: unknown section "${placement.section}" in "${group.id}"`);
+    }
+    if (page.parent && !pages.some((item) => item.slug === page.parent && item.placement.group === placement.group)) {
+      problems.push(`${page.path}: parent "${page.parent}" is not a page of the same direction`);
     }
   }
 
-  for (const menu of ["catalog", "clinical"] as const) {
-    for (const group of menuGroups[menu]) {
-      for (const section of [undefined, ...group.sections]) {
-        const path = categoryPath(menu, group.id, section?.id);
-        if (seenPaths.has(path)) problems.push(`Category URL ${path} is also used by a content page`);
-      }
-    }
+  for (const group of groups) {
+    const path = categoryPath(group.id);
+    if (seenPaths.has(path)) problems.push(`Direction URL ${path} is also used by a content page`);
   }
 
   return problems;
 }
 
-/** Last segment of `/brands/{brand}/products`, the listing of every product of a brand. */
+/** Last segment of the retired listing `/brands/{brand}/products`, which redirects to the brand page. */
 export const brandProductsSlug = "products";
 
-const rootPaths: Record<MenuId, string> = {
-  catalog: "/products",
-  clinical: "/clinical-directions",
-  brands: "/brands",
-};
-
-function categoryPath(menu: CategoryMenu, group: string, section?: string) {
-  return `${rootPaths[menu]}/${group}${section ? `/${section}` : ""}`;
+function categoryPath(group: string) {
+  return `${directionsRoot}/${group}`;
 }
 
 const problems = findCatalogProblems();
@@ -210,44 +182,45 @@ export function getBrandPage(brand: string, topic?: string) {
   return getPageByPath(topic ? `/brands/${brand}/${topic}` : `/brands/${brand}`);
 }
 
-export function getMenuGroups(menu: CategoryMenu) {
-  return menuGroups[menu];
+/** Live pages of a direction (or one of its sections) or of a brand, in menu order. */
+export function getMenuPages(menu: MenuId, group: string, section?: string): ContentPage[] {
+  if (section === undefined && menu === "clinical") return getDirectionSections(group).flatMap((item) => item.pages);
+  return sectionPages(menu, group, section);
 }
 
-/** Pages placed in a menu group/section, in menu order. `section: undefined` is the default section. */
-export function getMenuPages(menu: MenuId, group: string, section?: string) {
+function sectionPages(menu: MenuId, group: string, section?: string) {
   return contentPages
-    .flatMap((page) =>
-      page.placements
-        .filter((item) => item.menu === menu && item.group === group && item.section === section)
-        .map((item) => ({ page, order: item.order })),
-    )
-    .sort((a, b) => a.order - b.order)
-    .map((item) => item.page);
+    .filter(({ placement }) => placement.menu === menu && placement.group === group && placement.section === section)
+    .sort((a, b) => a.placement.order - b.placement.order);
 }
 
-/** All pages of a group: named sections in taxonomy order, then the default section. */
-function getGroupPages(menu: CategoryMenu, group: TaxonomyGroup) {
-  return [...group.sections.map((section) => section.id), undefined].flatMap((section) =>
-    getMenuPages(menu, group.id, section),
-  );
+export type DirectionSection = {
+  id: string;
+  /** Absent for pages placed in the direction itself. */
+  label?: LocalizedText;
+  unlabelledInMenu?: true;
+  pages: ContentPage[];
+};
+
+/** Sections of a direction that have live pages, in taxonomy order; pages without a section come last. */
+export function getDirectionSections(groupId: string): DirectionSection[] {
+  const group = groups.find((item) => item.id === groupId);
+  if (!group) return [];
+  return [
+    ...group.sections.map((section) => ({ ...section, pages: sectionPages("clinical", groupId, section.id) })),
+    { id: "other", pages: sectionPages("clinical", groupId) },
+  ].filter((section) => section.pages.length > 0);
 }
 
-/** Categories with at least one page; empty groups and sections get no listing page. */
-export const categories: readonly Category[] = (["catalog", "clinical"] as const).flatMap((menu) =>
-  menuGroups[menu].flatMap((group): Category[] => {
-    if (getGroupPages(menu, group).length === 0) return [];
-    const sections = group.sections
-      .filter((section) => getMenuPages(menu, group.id, section.id).length > 0)
-      .map((section) => ({ menu, group, section, path: categoryPath(menu, group.id, section.id) }));
-    return [{ menu, group, path: categoryPath(menu, group.id) }, ...sections];
-  }),
-);
+/** Directions with at least one live page, in menu order. */
+export const categories: readonly Category[] = groups
+  .filter((group) => getMenuPages("clinical", group.id).length > 0)
+  .map((group) => ({ group, path: categoryPath(group.id) }));
 
 const categoriesByPath = new Map(categories.map((category) => [category.path, category]));
 
-export function getCategory(menu: CategoryMenu, group: string, section?: string) {
-  return categoriesByPath.get(categoryPath(menu, group, section));
+export function getCategory(group: string) {
+  return categoriesByPath.get(categoryPath(group));
 }
 
 /** What a site path (without locale) renders: a content page or a category listing. */
@@ -267,83 +240,32 @@ export function getRouteParams<Name extends string>(prefix: string, names: reado
     .map((segments) => Object.fromEntries(names.map((name, index) => [name, segments[index]])) as Record<Name, string>);
 }
 
-/** Link blocks for a listing page: a menu root (one block per group or brand) or a category. */
-export function getListingBlocks(
-  menu: MenuId,
-  locale: Locale,
-  defaultSectionLabel: string,
-  category?: Category,
-): ListingBlock[] {
-  if (menu === "brands") {
-    return brands
-      .map((brand) => ({
-        title: brand.name,
-        href: getBrandPage(brand.id) ? withLocale(locale, `/brands/${brand.id}`) : undefined,
-        pages: getMenuPages("brands", brand.id),
-      }))
-      .filter((block) => block.pages.length > 0);
-  }
-
-  if (!category) {
-    return categories
-      .filter((item) => item.menu === menu && !item.section)
-      .map((item) => ({
-        title: item.group.label[locale],
-        href: withLocale(locale, item.path),
-        pages: getGroupPages(menu, item.group),
-      }));
-  }
-
-  if (category.section) {
-    return [{ pages: getMenuPages(menu, category.group.id, category.section.id) }];
-  }
-
-  const named = categories
-    .filter((item) => item.menu === menu && item.group.id === category.group.id && item.section)
-    .map((item) => ({
-      title: item.section!.label[locale],
-      href: withLocale(locale, item.path),
-      pages: getMenuPages(menu, category.group.id, item.section!.id),
-    }));
-  const other = getMenuPages(menu, category.group.id);
-  const blocks = other.length > 0 ? [...named, { title: defaultSectionLabel, pages: other }] : named;
-  // A group without named sections needs no block heading.
-  return named.length === 0 ? blocks.map((block) => ({ pages: block.pages })) : blocks;
+/** Link blocks of /clinical-directions: one per direction. */
+export function getListingBlocks(locale: Locale): ListingBlock[] {
+  return categories.map(({ group, path }) => ({
+    title: group.label[locale],
+    href: withLocale(locale, path),
+    pages: getMenuPages("clinical", group.id),
+  }));
 }
 
-export function brandProductsPath(brandId: string) {
-  return `/brands/${brandId}/${brandProductsSlug}`;
+/** Link blocks of one direction, by section: used when it has no text in `content/directions/`. */
+export function getDirectionBlocks({ group }: Category, locale: Locale): ListingBlock[] {
+  return getDirectionSections(group.id).map(({ label, pages }) => ({ title: label?.[locale], pages }));
 }
 
-/** Catalog pages of a brand (products, groups, overviews, test menus), without addresses that redirect. */
+/** Live product pages of a brand (products, groups, test menus). */
 export function getBrandProducts(brandId: string) {
-  return contentPages.filter(
-    (page) =>
-      page.kind === "product" && page.brand.id === brandId && !isRedirectedPath(page.path),
-  );
+  return contentPages.filter((page) => page.kind === "product" && page.brand.id === brandId);
 }
 
-/** Brands that have a product listing at `/brands/{brand}/products`. */
-export function getBrandsWithProducts(): Brand[] {
-  return brands.filter((brand) => getBrandProducts(brand.id).length > 0);
-}
-
-/** The pages of one brand, grouped by their place in the catalog menu (type, then direction). */
-export function getBrandProductBlocks(brandId: string, locale: Locale, otherLabel: string): ListingBlock[] {
-  const owned = new Set(getBrandProducts(brandId).map((page) => page.path));
-  const blocks: ListingBlock[] = [];
-  for (const group of catalogGroups) {
-    const hasSections = group.sections.some((section) => getMenuPages("catalog", group.id, section.id).length > 0);
-    for (const section of [...group.sections, undefined]) {
-      const pages = getMenuPages("catalog", group.id, section?.id).filter((page) => owned.has(page.path));
-      if (pages.length === 0) continue;
-      const category = getCategory("catalog", group.id, section?.id);
-      blocks.push({
-        title: section ? section.label[locale] : hasSections ? otherLabel : group.label[locale],
-        href: category ? withLocale(locale, category.path) : undefined,
-        pages,
-      });
-    }
-  }
-  return blocks;
+/** Live product pages of a brand, grouped by direction: the sections of `/brands/{brand}`. */
+export function getBrandSections(brandId: string): DirectionSection[] {
+  return categories
+    .map(({ group }) => ({
+      id: group.id,
+      label: group.label,
+      pages: getMenuPages("clinical", group.id).filter((page) => page.kind === "product" && page.brand.id === brandId),
+    }))
+    .filter((section) => section.pages.length > 0);
 }

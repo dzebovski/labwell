@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -20,5 +21,6 @@ export default defineProduct({
     uk: "Автоматизований процесор для виконання досліджень методом імунофлуоресценції та імуноферментного аналізу в діагностиці аутоімунних й інфекційних захворювань.",
   },
   sourceUrl: "https://www.bio-rad.com/en-uk/product/phd-lx-system?ID=M4HSAU15",
-  catalog: { group: "equipment", section: "autoimmune-infectious" },
+  // Колишнє місце в меню: group "equipment", section "autoimmune-infectious".
+  catalog: { group: "autoimmune-infectious" },
 });

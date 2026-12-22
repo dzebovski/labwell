@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -20,16 +21,6 @@ export default defineProduct({
     uk: "Автоматизована система ВЕРХ для великого обсягу досліджень HbA1c з інтегрованим керуванням даними.",
   },
   sourceUrl: "https://www.bio-rad.com/en-uk/product/variant-ii-turbo-hemoglobin-testing-system?ID=41158308-b08b-4921-af0d-465d46b3f1b5",
-  catalog: { group: "equipment", section: "hba1c" },
-  clinical: [
-    {
-      direction: "diabetes-and-metabolism",
-      section: "hba1c-analyzers",
-      // Editorial note from the source sheet; "row N" refers to that sheet.
-      note: {
-        en: "Same model as row 12; consider one shared Labwell product page.",
-        uk: "Та сама модель, що й у рядку 12; розгляньте одну спільну сторінку продукту Labwell.",
-      },
-    },
-  ],
+  // Колишнє місце в меню: group "equipment", section "hba1c"; клінічні напрямки: direction "diabetes-and-metabolism", section "hba1c-analyzers".
+  catalog: { group: "diabetes", section: "variant" },
 });

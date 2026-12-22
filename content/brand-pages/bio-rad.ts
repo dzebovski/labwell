@@ -1,23 +1,19 @@
 import { defineBrandPage } from "../define.ts";
 
-// Brand overview page: no slug, served at /brands/{brand}.
+// Brand overview page: no slug, served at /brands/{brand}; its texts are in {brand}/{uk,en}.json.
 export default defineBrandPage({
   brand: "bio-rad",
   navLabel: {
-    en: "About Bio-Rad Clinical Diagnostics",
-    uk: "Про Clinical Diagnostics Bio-Rad",
+    en: "Bio-Rad",
+    uk: "Bio-Rad",
   },
   seoTitle: {
-    en: "Bio-Rad Clinical Diagnostics",
-    uk: "Клінічна діагностика Bio-Rad",
+    en: "Bio-Rad: instruments, reagents and quality controls",
+    uk: "Bio-Rad: обладнання, реагенти й контролі якості",
   },
   description: {
-    en: "Discover Bio-Rad’s clinical diagnostics portfolio, including diabetes testing, immunohematology, autoimmunity and quality control.",
-    uk: "Ознайомтеся з портфелем клінічної діагностики Bio-Rad, що охоплює дослідження діабету, імуногематологію, аутоімунні захворювання та контроль якості.",
-  },
-  todoNote: {
-    en: "Write a Labwell partner introduction, confirm partnership wording and choose featured lines.",
-    uk: "Підготуйте партнерський вступ для Labwell, підтвердьте формулювання щодо партнерства та оберіть ключові напрями.",
+    en: "LabWell is an official distributor of Bio-Rad in Ukraine: D-10 and D-100 systems, immunohematology equipment and reagents, quality controls and Unity software.",
+    uk: "LabWell — офіційний дистриб'ютор Bio-Rad в Україні: системи D-10 і D-100, обладнання й реагенти для імуногематології, контролі якості та програми Unity.",
   },
   sourceUrl: "https://www.bio-rad.com/en-uk/p/cd",
 });

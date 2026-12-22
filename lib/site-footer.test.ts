@@ -10,12 +10,12 @@ import { buildHeaderNavigation } from "./site-navigation.ts";
 const uk = buildHeaderNavigation("uk", ukDictionary.navigation);
 const en = buildHeaderNavigation("en", enDictionary.navigation);
 
-test("the footer has the catalog, clinical directions, brands and the company links", () => {
+test("the footer has the clinical directions, brands and the company links", () => {
   const footer = buildFooter(uk, { companyTitle: "Компанія" });
 
   assert.deepEqual(
     footer.columns.map((column) => column.id),
-    ["products", "clinical-directions", "brands", "company"],
+    ["clinical-directions", "brands", "company"],
   );
   const company = footer.columns.find((column) => column.id === "company")!;
   assert.deepEqual(
@@ -44,13 +44,13 @@ test("a redirected address is dropped even if the navigation still has it", () =
   const nav = [
     ...uk,
     { type: "link" as const, id: "old", label: "Old", href: "/uk/products/gel-testing" },
-    { type: "link" as const, id: "old2", label: "Old 2", href: "/uk/products/d-10" },
+    { type: "link" as const, id: "old2", label: "Old 2", href: "/uk/products/maglumi-x10" },
   ];
   const footer = buildFooter(nav, { companyTitle: "Компанія" });
   const hrefs = footer.columns.flatMap((column) => column.links.map((link) => link.href));
 
   assert.equal(hrefs.includes("/uk/products/gel-testing"), false);
-  assert.equal(hrefs.includes("/uk/products/d-10"), false);
+  assert.equal(hrefs.includes("/uk/products/maglumi-x10"), false);
 });
 
 test("placeholder contacts are not shown, real ones are", () => {

@@ -20,5 +20,5 @@ export default defineProduct({
     uk: "Біохімічні контролі Bio-Rad для моніторингу прецизійності досліджень сироватки й сечі. Рідкі Liquichek і ліофілізовані Lyphochek — LabWell в Україні.",
   },
   sourceUrl: "https://www.bio-rad.com/en-uk/category/quality-controls?ID=b11f022f-7ced-4bf0-aaaa-dcdc8affc787",
-  catalog: { group: "qc-software", section: "qc" },
+  catalog: { group: "quality-control", section: "internal" },
 });

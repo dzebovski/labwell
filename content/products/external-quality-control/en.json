@@ -1,0 +1,279 @@
+{
+  "slug": "external-quality-control",
+  "url": "/products/external-quality-control",
+  "kind": "line",
+  "brand": "Bio-Rad",
+  "seo": {
+    "title": "EQAS — Bio-Rad external quality assessment | LabWell",
+    "description": "EQAS is Bio-Rad external quality assessment: 18 programs, monthly samples and comparison with other laboratories. Participation from Ukraine through LabWell."
+  },
+  "T1_breadcrumbs": [
+    "Home",
+    "Clinical directions",
+    "Quality control",
+    "EQAS"
+  ],
+  "T2_hero": {
+    "brand": "Bio-Rad",
+    "eyebrow": "External quality assessment",
+    "h1": "EQAS — external quality assessment programs",
+    "lead": "Each month the laboratory tests a sample with unknown values and sees how its result compares with other laboratories using the same method.",
+    "keyFacts": [
+      {
+        "value": "18 programs",
+        "label": "from clinical chemistry to blood typing"
+      },
+      {
+        "value": "350+",
+        "label": "analytes across the programs"
+      },
+      {
+        "value": "30,000+",
+        "label": "participants worldwide"
+      }
+    ],
+    "primaryCta": {
+      "label": "Request a consultation",
+      "href": "#contact"
+    },
+    "secondaryCta": {
+      "label": "View programs",
+      "href": "#items"
+    },
+    "image": {
+      "alt": "Bio-Rad EQAS samples and reports"
+    }
+  },
+  "T3_about": {
+    "show": true,
+    "h2": "What EQAS is and who it is for",
+    "text": "EQAS (External Quality Assurance Services) is a set of external quality assessment programs from Bio-Rad. Internal control shows whether a method is stable within the laboratory; external assessment shows whether its results agree with those of others. The programs are designed for clinical laboratories, blood banks and transfusion centers."
+  },
+  "T4_specs": {
+    "show": true,
+    "h2": "How an EQAS cycle works",
+    "rows": [
+      {
+        "label": "Cycle length",
+        "value": "12 months"
+      },
+      {
+        "label": "Samples",
+        "value": "12 per cycle, one a month; the blood typing program has 9 samples in three shipments"
+      },
+      {
+        "label": "Result submission",
+        "value": "online, through EQAS Online or EQAS Mobile"
+      },
+      {
+        "label": "Sample report",
+        "value": "usually within 3–5 business days of the statistical analysis"
+      },
+      {
+        "label": "End-of-cycle report",
+        "value": "bias assessment for the whole cycle and ranking among participants"
+      }
+    ]
+  },
+  "T5_benefits": {
+    "show": true,
+    "h2": "How it works",
+    "items": [
+      {
+        "icon": "test-tubes",
+        "h3": "1. The laboratory receives samples",
+        "text": "The samples are numbered and their analyte values are unknown. They are similar to patient samples."
+      },
+      {
+        "icon": "calendar-clock",
+        "h3": "2. Tests the sample on schedule",
+        "text": "Each month the laboratory analyzes the scheduled sample on its own equipment. The system sends reminders about upcoming samples and available reports."
+      },
+      {
+        "icon": "database",
+        "h3": "3. Submits the result online",
+        "text": "Data is entered in a browser with nothing to install. Color coding shows which results are submitted, missing or late."
+      },
+      {
+        "icon": "chart-no-axes-combined",
+        "h3": "4. Receives a report",
+        "text": "The result is compared with laboratories using the same methods, instruments and reagents. The report shows the assessment of each analyte graphically."
+      }
+    ]
+  },
+  "T6_items": {
+    "show": true,
+    "h2": "EQAS programs",
+    "summary": "18 programs by testing area",
+    "columns": [
+      "Catalog no.",
+      "Program",
+      "Samples"
+    ],
+    "rows": [
+      {
+        "catalogNumber": "BC50",
+        "name": "EQAS Clinical Chemistry (Monthly) Program — clinical chemistry",
+        "packSize": "12 × 5 mL"
+      },
+      {
+        "catalogNumber": "BC75",
+        "name": "EQAS Immunoassay (Monthly) Program — immunoassay",
+        "packSize": "12 × 5 mL"
+      },
+      {
+        "catalogNumber": "12015696",
+        "name": "EQAS Specialty Immunoassay Program — specialty immunoassay",
+        "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+      },
+      {
+        "catalogNumber": "BC39",
+        "name": "EQAS Cardiac Markers Program — cardiac markers",
+        "packSize": "12 × 1.5 mL"
+      },
+      {
+        "catalogNumber": "BC80",
+        "name": "EQAS Hemoglobin Program — HbA1c and HbA2",
+        "packSize": "12 × 0.5 mL"
+      },
+      {
+        "catalogNumber": "BC90A–BC90D",
+        "name": "EQAS Hematology Program — hematology",
+        "packSize": "4 shipments of 3 × 2 mL"
+      },
+      {
+        "catalogNumber": "BC34",
+        "name": "EQAS Coagulation Program — coagulation",
+        "packSize": "12 × 1 mL"
+      },
+      {
+        "catalogNumber": "BC31",
+        "name": "EQAS Blood Gas Program — blood gases and electrolytes",
+        "packSize": "12 × 2.5 mL"
+      },
+      {
+        "catalogNumber": "BC47",
+        "name": "EQAS Lipids Program — lipids",
+        "packSize": "12 × 3 mL"
+      },
+      {
+        "catalogNumber": "BC23",
+        "name": "EQAS Serum Proteins Program — serum proteins",
+        "packSize": "12 × 1 mL"
+      },
+      {
+        "catalogNumber": "BC10",
+        "name": "EQAS Therapeutic Drug Monitoring Program — therapeutic drug monitoring",
+        "packSize": "12 × 5 mL"
+      },
+      {
+        "catalogNumber": "BC35",
+        "name": "EQAS Ethanol/Ammonia Program — ethanol and ammonia",
+        "packSize": "12 × 3 mL"
+      },
+      {
+        "catalogNumber": "BC45",
+        "name": "EQAS Urine Chemistry Program — urine chemistry",
+        "packSize": "12 × 10 mL"
+      },
+      {
+        "catalogNumber": "12000810",
+        "name": "EQAS Urinalysis Program — urinalysis",
+        "packSize": "12 × 12 mL"
+      },
+      {
+        "catalogNumber": "12000837–12000839",
+        "name": "EQAS Blood Typing Program — blood typing",
+        "packSize": "3 shipments: 3 × 4 mL and 1 × 2 mL in each"
+      },
+      {
+        "catalogNumber": "12000815",
+        "name": "EQAS HIV/Hepatitis Program — HIV and hepatitis",
+        "packSize": "12 × 2 mL"
+      },
+      {
+        "catalogNumber": "12000825",
+        "name": "EQAS ToRCH/EBV/MuMZ Program — ToRCH, EBV, mumps, measles, VZV",
+        "packSize": "12 × 2 mL"
+      },
+      {
+        "catalogNumber": "12000833",
+        "name": "EQAS Syphilis/Chagas Program — syphilis and Chagas disease",
+        "packSize": "12 × 1.5 mL"
+      }
+    ],
+    "footnote": "A LabWell manager can provide the analyte list for each program.",
+    "cta": {
+      "label": "Ask about participation",
+      "href": "#contact"
+    }
+  },
+  "T7_storage": {
+    "show": false
+  },
+  "T8_related": {
+    "show": true,
+    "h2": "Other quality control solutions",
+    "cards": [
+      {
+        "eyebrow": "Bio-Rad · QC",
+        "title": "InteliQ",
+        "href": "/products/inteliq"
+      },
+      {
+        "eyebrow": "Bio-Rad · QC",
+        "title": "Chemistry controls",
+        "href": "/products/chemistry-controls"
+      },
+      {
+        "eyebrow": "Bio-Rad · QC",
+        "title": "Immunoassay controls",
+        "href": "/products/immunoassay-controls"
+      },
+      {
+        "eyebrow": "Bio-Rad · Software",
+        "title": "Unity",
+        "href": "/products/unity"
+      }
+    ]
+  },
+  "T9_documents": {
+    "show": false
+  },
+  "T10_faq": {
+    "show": true,
+    "h2": "Questions about EQAS",
+    "items": [
+      {
+        "q": "How does external assessment differ from internal control?",
+        "a": "Internal control checks method stability day to day using material with known limits. In external assessment, the laboratory tests a sample with unknown values and its result is compared with other participants."
+      },
+      {
+        "q": "How often are samples tested?",
+        "a": "Once a month over a 12-month cycle. The exception is the blood typing program: 9 samples a year, three every four months."
+      },
+      {
+        "q": "Who is the laboratory compared with?",
+        "a": "With participants that use the same methods, instruments and reagents."
+      },
+      {
+        "q": "Is any software needed to submit results?",
+        "a": "No. EQAS Online runs in a browser on any device with internet access."
+      },
+      {
+        "q": "How can a laboratory in Ukraine take part in EQAS?",
+        "a": "LabWell is an official Bio-Rad distributor in Ukraine. The company helps select the most effective solution for your needs, supplies products and provides application support."
+      }
+    ]
+  },
+  "T11_labwell": {
+    "show": true,
+    "use": "shared.labwell.itemsForLine"
+  },
+  "T12_contact": {
+    "show": true,
+    "h2": "Join an EQAS program",
+    "text": "Tell us which testing areas your laboratory covers, and we will help choose programs and explain how to take part.",
+    "messagePrefill": "I am interested in EQAS external quality assessment programs. "
+  }
+}

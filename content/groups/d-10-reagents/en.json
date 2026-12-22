@@ -1,0 +1,319 @@
+{
+  "slug": "d-10-reagents",
+  "url": "/products/d-10-reagents",
+  "kind": "group-lines",
+  "brand": "Bio-Rad",
+  "seo": {
+    "title": "Reagents for D-10: packs, controls, consumables | LabWell",
+    "description": "Bio-Rad reagents for the D-10 system: 400-test HbA1c packs, Dual Program for HbA2/F/A1c, controls and consumables. Supplied in Ukraine by LabWell."
+  },
+  "G1_hero": {
+    "breadcrumbs": [
+      "Home",
+      "Clinical directions",
+      "Diabetes",
+      "Reagents for D-10"
+    ],
+    "eyebrow": "Bio-Rad · Diabetes",
+    "h1": "Reagents and consumables for D-10",
+    "lead": "Everything the D-10 system needs for daily work: reagent packs for HbA1c and HbA2/F/A1c, control materials, racks and consumables.",
+    "keyFacts": [
+      {
+        "value": "2 packs",
+        "label": "for HbA1c and HbA2/F/A1c"
+      },
+      {
+        "value": "400 tests",
+        "label": "HbA1c per pack"
+      }
+    ],
+    "primaryCta": {
+      "label": "Request a consultation",
+      "href": "#contact"
+    },
+    "secondaryCta": {
+      "label": "About the D-10 system",
+      "href": "/products/d-10"
+    },
+    "image": {
+      "alt": "Bio-Rad reagents for the D-10 system"
+    }
+  },
+  "G2_compare": {
+    "show": false
+  },
+  "G2_sections": {
+    "show": true,
+    "h2": "What is on this page",
+    "items": [
+      {
+        "anchor": "reagent-packs",
+        "title": "D-10 reagent packs",
+        "text": "Hemoglobin A1c Program and Dual Program.",
+        "href": "#reagent-packs"
+      },
+      {
+        "anchor": "controls",
+        "title": "Controls for D-10",
+        "text": "HbA1c and HbA2 controls and a linearity set.",
+        "href": "#controls"
+      },
+      {
+        "anchor": "consumables",
+        "title": "D-10 consumables and accessories",
+        "text": "Racks, adapters, micro vials, tubing, labels and paper.",
+        "href": "#consumables"
+      }
+    ]
+  },
+  "G3_items": {
+    "show": true,
+    "eyebrow": "Reagents",
+    "h2": "Items for running D-10",
+    "items": [
+      {
+        "productSlug": "d-10-reagent-packs",
+        "anchor": "reagent-packs",
+        "eyebrow": "Reagent packs",
+        "h3": "D-10 reagent packs",
+        "text": "D-10 has two packs. Hemoglobin A1c Program is for HbA1c only. Dual Program covers both HbA1c and the HbA2/F/A1c profile for β-thalassemia testing: the program is switched on the instrument screen without changing reagents or the cartridge.",
+        "keyFacts": [
+          {
+            "value": "400 tests",
+            "label": "HbA1c per pack"
+          },
+          {
+            "value": "200 tests",
+            "label": "HbA2/F/A1c per Dual Program pack"
+          }
+        ],
+        "image": {
+          "alt": "Reagent pack for the D-10 system"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Reagent packs to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "12000949",
+              "name": "D-10 Hemoglobin A1c Program",
+              "packSize": "400 HbA1c tests"
+            },
+            {
+              "catalogNumber": "220-0201",
+              "name": "D-10 Dual Program Reorder Pack",
+              "packSize": "400 HbA1c or 200 HbA2/F/A1c tests"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about reagent packs",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "d-10-controls",
+        "anchor": "controls",
+        "eyebrow": "Quality control",
+        "h3": "Controls for D-10",
+        "text": "Control materials based on human whole blood. Lyphochek Diabetes Control is for HbA1c and Lyphochek Hemoglobin A₂ Control is for the A2, F and S fractions. The Linearity Set verifies assay linearity across the reportable HbA1c range.",
+        "keyFacts": [
+          {
+            "value": "2 levels",
+            "label": "in the HbA1c and HbA2 controls"
+          },
+          {
+            "value": "6 levels",
+            "label": "in the linearity set"
+          }
+        ],
+        "image": {
+          "alt": "Control materials for the D-10 system"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Controls to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "740",
+              "name": "Lyphochek Diabetes Control, Bilevel",
+              "packSize": "6 × 0.5 mL"
+            },
+            {
+              "catalogNumber": "740X",
+              "name": "Lyphochek Diabetes Control, Bilevel MiniPak",
+              "packSize": "2 × 0.5 mL"
+            },
+            {
+              "catalogNumber": "553",
+              "name": "Lyphochek Hemoglobin A₂ Control, Bilevel",
+              "packSize": "4 × 0.5 mL"
+            },
+            {
+              "catalogNumber": "553X",
+              "name": "Lyphochek Hemoglobin A₂ Control, Bilevel MiniPak",
+              "packSize": "2 × 0.5 mL"
+            },
+            {
+              "catalogNumber": "12000070",
+              "name": "Lyphochek Hemoglobin A1C Linearity Set",
+              "packSize": "6 × 0.5 mL"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about controls",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "d-10-consumables",
+        "anchor": "consumables",
+        "eyebrow": "Consumables",
+        "h3": "D-10 consumables and accessories",
+        "text": "Racks and adapters for tubes of different diameters, micro vials for small volumes, buffer tubing, barcode labels and printer paper.",
+        "keyFacts": [
+          {
+            "value": "10 positions",
+            "label": "in a sample rack"
+          },
+          {
+            "value": "12, 13 and 14 mm",
+            "label": "tube diameters covered by adapters"
+          }
+        ],
+        "image": {
+          "alt": "Consumables for the D-10 system"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Consumables to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "220-0302",
+              "name": "D-10 Sample Rack",
+              "packSize": "1 unit"
+            },
+            {
+              "catalogNumber": "220-0303",
+              "name": "D-10 Rack Adapter, 12 mm",
+              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+            },
+            {
+              "catalogNumber": "220-0304",
+              "name": "D-10 Rack Adapter, 13 mm",
+              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+            },
+            {
+              "catalogNumber": "220-0305",
+              "name": "D-10 Rack Adapter, 14 mm",
+              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+            },
+            {
+              "catalogNumber": "220-0149",
+              "name": "D-10 Micro Vial Tubes",
+              "packSize": "100 × 1.5 mL"
+            },
+            {
+              "catalogNumber": "220-0297",
+              "name": "D-10 Micro Vial Tube Adapter",
+              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+            },
+            {
+              "catalogNumber": "220-0314",
+              "name": "D-10 Buffer Tubing Set",
+              "packSize": "1 set"
+            },
+            {
+              "catalogNumber": "220-0380",
+              "name": "D-10 Sample Bar Code Labels",
+              "packSize": "2 sheets of 45 labels"
+            },
+            {
+              "catalogNumber": "220-0634",
+              "name": "D-10 Rack Loader Rack ID Bar Code Labels",
+              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+            },
+            {
+              "catalogNumber": "220-0375",
+              "name": "D-10 Printer Paper Rolls, 20 m",
+              "packSize": "10 rolls"
+            },
+            {
+              "catalogNumber": "2200468",
+              "name": "D-10 Printer Paper Rolls, 40 m",
+              "packSize": "10 rolls"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about consumables",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      }
+    ]
+  },
+  "T10_faq": {
+    "show": true,
+    "h2": "Questions about D-10 reagents",
+    "items": [
+      {
+        "q": "How do the two reagent packs differ?",
+        "a": "Hemoglobin A1c Program contains reagents for 400 HbA1c tests. Dual Program covers 400 HbA1c or 200 HbA2/F/A1c tests."
+      },
+      {
+        "q": "Which controls are for HbA1c and which for HbA2?",
+        "a": "Use Lyphochek Diabetes Control for HbA1c and Lyphochek Hemoglobin A₂ Control for HbA2, HbF and HbS."
+      },
+      {
+        "q": "Is there an external assessment program for these tests?",
+        "a": "Yes, the EQAS Hemoglobin Program: 12 samples a year for HbA1c, HbA2 and total glycated hemoglobin.",
+        "link": {
+          "label": "External quality assessment programs",
+          "href": "/products/external-quality-control"
+        }
+      },
+      {
+        "q": "Who supplies D-10 reagents in Ukraine?",
+        "a": "LabWell is an official Bio-Rad distributor in Ukraine. The company helps select the most effective solution for your needs, supplies products and provides application support."
+      }
+    ]
+  },
+  "T11_labwell": {
+    "show": true,
+    "use": "shared.labwell.itemsForLine"
+  },
+  "T12_contact": {
+    "show": true,
+    "h2": "Order reagents for D-10",
+    "text": "Tell us which tests you run and how many you need per month, and we will help put together the item list.",
+    "messagePrefill": "I am interested in reagents for D-10. "
+  }
+}

@@ -76,30 +76,29 @@ type TypeRole = {
 };
 
 const typeRoles: TypeRole[] = [
-  { name: "Display", sample: "Діагностика", meta: "72/72 · 700 · −3.5% · mobile 44/48", size: "--text-display-size", line: "--text-display-line", weight: 700, tracking: "var(--text-display-tracking)" },
-  { name: "H1", sample: "MAGLUMI X8", meta: "56/60 · 700 · −3% · mobile 36/40", size: "--text-h1-size", line: "--text-h1-line", weight: 700, tracking: "var(--text-h1-tracking)" },
-  { name: "H2", sample: "Технічні характеристики", meta: "36/42 · 700 · −2% · mobile 28/34", size: "--text-h2-size", line: "--text-h2-line", weight: 700, tracking: "var(--text-h2-tracking)" },
-  { name: "H3", sample: "Масштабовані конфігурації", meta: "24/30 · 600 · −1% · mobile 22/28", size: "--text-h3-size", line: "--text-h3-line", weight: 600, tracking: "var(--text-h3-tracking)" },
+  { name: "Display", sample: "278", meta: "104/96 · 700 · −4% · mobile 72/72", size: "--text-display-size", line: "--text-display-line", weight: 700, tracking: "var(--text-display-tracking)" },
+  { name: "H1", sample: "MAGLUMI X8", meta: "46/54 · 700 · −2.5% · mobile 31/38", size: "--text-h1-size", line: "--text-h1-line", weight: 700, tracking: "var(--text-h1-tracking)" },
+  { name: "H2", sample: "Технічні характеристики", meta: "36/44 · 700 · −2% · mobile 28/34", size: "--text-h2-size", line: "--text-h2-line", weight: 700, tracking: "var(--text-h2-tracking)" },
+  { name: "H3", sample: "Масштабовані конфігурації", meta: "22/28 · 700 · mobile 20/26", size: "--text-h3-size", line: "--text-h3-line", weight: 700, tracking: "var(--text-h3-tracking)" },
   { name: "H4", sample: "Імунохімічні аналізатори (CLIA)", meta: "18/26 · 600", size: "--text-h4-size", line: "--text-h4-line", weight: 600 },
-  { name: "Nav", sample: "Каталог продукції · Бренди", meta: "15/20 · 500, активний 600", size: "--text-nav-size", line: "--text-nav-line", weight: 500 },
-  { name: "Body L", sample: "Автоматизований аналізатор CLIA для середніх і великих лабораторій.", meta: "18/28 · 400 · lead", size: "--text-body-lg-size", line: "--text-body-lg-line", weight: 400, color: "var(--color-text-secondary)" },
+  { name: "Nav", sample: "Клінічні напрямки · Бренди", meta: "16/20 · 500, активний 700", size: "--text-nav-size", line: "--text-nav-line", weight: 500 },
+  { name: "Body L", sample: "Автоматизований аналізатор CLIA для середніх і великих лабораторій.", meta: "19/30 · 400 · lead · mobile 17/27", size: "--text-body-lg-size", line: "--text-body-lg-line", weight: 400, color: "var(--color-text-secondary)" },
   { name: "Body", sample: "Обладнання, реагенти й сервісна підтримка для сучасних клінічних лабораторій України.", meta: "16/26 · 400", size: "--text-body-size", line: "--text-body-line", weight: 400 },
-  { name: "Small / UI", sample: "Каталог продукції · Запит ціни · Детальніше", meta: "14/22 · 500 · кнопки 600", size: "--text-small-size", line: "--text-small-line", weight: 500 },
-  { name: "Meta", sample: "Snibe · до 600 тестів/год · PDF, 2.4 МБ", meta: "13/18 · 500 · text-muted", size: "--text-meta-size", line: "--text-meta-line", weight: 500, color: "var(--color-text-muted)" },
-  { name: "Label", sample: "Snibe · Імунохімічні аналізатори", meta: "12/16 · 700 · +10% · caps", size: "--text-label-size", line: "--text-label-line", weight: 700, tracking: "var(--text-label-tracking)", caps: true, color: "var(--color-brand-700)" },
+  { name: "Small / UI", sample: "Клінічні напрямки · Запит ціни · Детальніше", meta: "14/20 · 500", size: "--text-small-size", line: "--text-small-line", weight: 500 },
+  { name: "Meta", sample: "Snibe · до 600 тестів/год · PDF, 2.4 МБ", meta: "14/20 · 500 · text-muted", size: "--text-meta-size", line: "--text-meta-line", weight: 500, color: "var(--color-text-muted)" },
+  { name: "Label", sample: "Snibe · Імунохімічні аналізатори", meta: "14/20 · 700", size: "--text-label-size", line: "--text-label-line", weight: 700, tracking: "var(--text-label-tracking)", color: "var(--color-brand-700)" },
 ];
 
 const radii = [
-  ["8", "control", "кнопки, поля, пункти", "var(--radius-control)"],
-  ["12", "card", "картки, header, dropdown", "var(--radius-card)"],
-  ["20", "panel", "мега-меню, hero, секції", "var(--radius-panel)"],
+  ["6", "control", "кнопки, поля, пункти", "var(--radius-control)"],
+  ["8", "card", "картки, header, dropdown", "var(--radius-card)"],
+  ["8", "panel", "мега-меню, hero, секції", "var(--radius-panel)"],
   ["999", "pill", "бейджі, чипи", "var(--radius-round)"],
 ] as const;
 
 const depths = [
   ["flat", "секції, картки у сітці", "none"],
-  ["card", "header, sticky-панель", "var(--shadow-card)"],
-  ["elevated", "мега-меню, dropdown, modal", "var(--shadow-elevated)"],
+  ["elevated", "відкрите меню, разом із рамкою", "var(--shadow-elevated)"],
 ] as const;
 
 const breakpoints = [
@@ -111,15 +110,16 @@ const breakpoints = [
 const colorTokens: DesignToken[] = [
   { name: "--color-brand-50", value: "#EFF8FF", color: "#eff8ff", role: "Активний пункт, hover-фон" },
   { name: "--color-brand-100", value: "#DCEEFF", color: "#dceeff", role: "Бейдж brand, виділення" },
-  { name: "--color-brand-300", value: "#84C5F4", color: "#84c5f4", role: "Рамка secondary-кнопки" },
+  { name: "--color-brand-300", value: "#84C5F4", color: "#84c5f4", role: "Декор" },
   { name: "--color-brand-600", value: "#126FBD", color: "#126fbd", ratio: "5.21:1", role: "Заливка primary, focus-кільце" },
   { name: "--color-brand-700", value: "#115B9A", color: "#115b9a", ratio: "7.03:1", role: "Посилання, активний текст" },
   { name: "--color-brand-950", value: "#0B263F", color: "#0b263f", ratio: "15.4:1", role: "Темні блоки, футер" },
   { name: "--color-canvas", value: "#F3F7F9", color: "#f3f7f9", role: "Фон сторінки" },
   { name: "--color-surface", value: "#FFFFFF", color: "#ffffff", role: "Картки, панелі" },
-  { name: "--color-surface-subtle", value: "#EDF3F6", color: "#edf3f6", role: "Рейка меню, таблиці" },
-  { name: "--color-border", value: "#D5E0E7", color: "#d5e0e7", ratio: "1.34:1", role: "Межі карток і секцій" },
-  { name: "--color-border-control", value: "#7F93A2", color: "#7f93a2", ratio: "3.18:1", role: "Межі полів, роздільники", change: "NEW" },
+  { name: "--color-surface-subtle", value: "#F3F7F9", color: "#f3f7f9", role: "Бічні колонки меню, лише разом із лінією" },
+  { name: "--color-border", value: "#ACBEC9", color: "#acbec9", ratio: "1.92:1", role: "Рамка об’єкта, рядки таблиць" },
+  { name: "--color-border-strong", value: "#8DA3B2", color: "#8da3b2", ratio: "2.62:1", role: "Лінія 2 px між розділами, рамка меню" },
+  { name: "--color-border-control", value: "#7F93A2", color: "#7f93a2", ratio: "3.18:1", role: "Поля, другорядна кнопка" },
   { name: "--color-text-primary", value: "#0A1927", color: "#0a1927", ratio: "17.8:1", role: "Заголовки, основний текст" },
   { name: "--color-text-secondary", value: "#41576B", color: "#41576b", ratio: "7.50:1", role: "Описи, пункти навігації" },
   { name: "--color-text-muted", value: "#5F7082", color: "#5f7082", ratio: "5.09:1", role: "Мета, labels (було #738494)", change: "FIX" },
@@ -238,7 +238,7 @@ export default function DesignSystemPage() {
           </div>
           <span className={styles.version}>
             <span className={styles.versionDot} aria-hidden="true" />
-            Foundations v1.1
+            Foundations v1.3
           </span>
         </div>
       </header>
@@ -583,10 +583,6 @@ export default function DesignSystemPage() {
                     megaMenu={ukDictionary.megaMenu}
                     mobileMenu={ukDictionary.mobileMenu}
                     navItems={navItems}
-                    search={{
-                      label: "Пошук обладнання",
-                      unavailable: "Пошук з’явиться згодом",
-                    }}
                     cta={{ label: "Зв’язатися з нами", href: "#components" }}
                     homeHref="#design-title"
                   />
@@ -659,7 +655,6 @@ export default function DesignSystemPage() {
                     megaMenu={ukDictionary.megaMenu}
                     mobileMenu={ukDictionary.mobileMenu}
                       navItems={navItems.slice(0, 3)}
-                      search={{ label: "Пошук", unavailable: "Пошук з’явиться згодом" }}
                       cta={{ label: "Контакт", href: "#components" }}
                       homeHref="#design-title"
                     />
@@ -676,7 +671,6 @@ export default function DesignSystemPage() {
                     megaMenu={ukDictionary.megaMenu}
                     mobileMenu={ukDictionary.mobileMenu}
                       navItems={navItems}
-                      search={{ label: "Пошук", unavailable: "Пошук з’явиться згодом" }}
                       cta={{ label: "Зв’язатися", href: "#components" }}
                       homeHref="#design-title"
                     />

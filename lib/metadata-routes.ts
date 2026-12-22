@@ -1,14 +1,14 @@
 import type { MetadataRoute } from "next";
 
 import { locales, type Locale } from "../i18n/config.ts";
-import { brandProductsPath, getBrandsWithProducts, getRouteParams } from "./catalog.ts";
+import { getRouteParams } from "./catalog.ts";
+import { isRedirectedPath } from "./legacy-redirects.ts";
 import { withLocale } from "./locale-routing.ts";
 import { listGroupSlugs, listOverviewSlugs, listProductSlugs, listTestMenuSlugs } from "./site-content/load.ts";
 
 /** Public static pages that do not need their own generateStaticParams. */
 const staticPaths = [
   "/",
-  "/products",
   "/clinical-directions",
   "/brands",
   "/services",
@@ -63,11 +63,6 @@ export function listPublicPaths(): string[] {
     ...[...productSlugs].map((slug) => `/products/${slug}`),
     ...listTestMenuSlugs().map((slug) => `/test-menus/${slug}`),
     ...joinRouteParams(
-      "/products",
-      ["slug", "sectionSlug"],
-      getRouteParams("/products", ["slug", "sectionSlug"]),
-    ),
-    ...joinRouteParams(
       "/clinical-directions",
       ["directionSlug"],
       getRouteParams("/clinical-directions", ["directionSlug"]),
@@ -87,10 +82,10 @@ export function listPublicPaths(): string[] {
       ["brandSlug", "topicSlug"],
       getRouteParams("/brands", ["brandSlug", "topicSlug"]),
     ),
-    ...getBrandsWithProducts().map((brand) => brandProductsPath(brand.id)),
   ];
 
-  return [...new Set(paths)];
+  // The lists of content/ hold hidden pages too (content/hidden.ts).
+  return [...new Set(paths)].filter((path) => !isRedirectedPath(path));
 }
 
 function absoluteUrl(siteUrl: string, path: string): string {

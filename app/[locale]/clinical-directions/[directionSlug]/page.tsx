@@ -2,7 +2,7 @@ import { RouteTargetPage } from "@/components/patterns/route-target-page";
 import { getRouteParams } from "@/lib/catalog";
 import { routeMetadata } from "@/lib/content-route";
 
-/** A clinical direction (/clinical-directions/oncology). */
+/** A clinical direction (/clinical-directions/immunoassay). */
 type Props = { params: Promise<{ locale: string; directionSlug: string }> };
 
 export const dynamicParams = false;

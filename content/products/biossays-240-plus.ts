@@ -11,6 +11,10 @@ export default defineProduct({
     en: "Biochemistry analyzer",
     uk: "Біохімічний аналізатор",
   },
+  keySpec: {
+    en: "up to 240 tests/h",
+    uk: "до 240 тестів/год",
+  },
   seoTitle: {
     en: "Biossays 240 Plus Biochemistry Analyzer | Snibe",
     uk: "Biossays 240 Plus Біохімічний аналізатор | Snibe",
@@ -20,5 +24,5 @@ export default defineProduct({
     uk: "Автоматизований біохімічний аналізатор для рутинних досліджень у лабораторних процесах.",
   },
   sourceUrl: "https://www.snibe.com/en/product/biochemistry_analyzer/433.html",
-  catalog: { group: "equipment", section: "biochemistry" },
+  catalog: { group: "biochemistry", section: "equipment" },
 });

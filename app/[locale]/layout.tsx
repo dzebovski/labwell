@@ -82,7 +82,7 @@ export default async function LocaleLayout({
             homeHref={withLocale(locale, "/")}
             megaMenu={dictionary.megaMenu}
             mobileMenu={dictionary.mobileMenu}
-            search={{ label: dictionary.header.searchLabel, unavailable: dictionary.header.searchSoon }}
+            search={{ locale, labels: dictionary.siteSearch }}
             cta={{ label: dictionary.header.contact, href: withLocale(locale, "/contacts") }}
             languageSwitcher={{
               currentLocale: locale,
@@ -99,9 +99,6 @@ export default async function LocaleLayout({
               mobileNavigation: dictionary.accessibility.mobileNavigation,
               openMenu: dictionary.accessibility.openMenu,
               closeMenu: dictionary.accessibility.closeMenu,
-              openSubmenu: dictionary.accessibility.openSubmenu,
-              closeSubmenu: dictionary.accessibility.closeSubmenu,
-              closeMegaMenu: dictionary.accessibility.closeMegaMenu,
             }}
           />
         </div>

@@ -24,5 +24,5 @@ export default defineProduct({
     uk: "Компактний повністю автоматизований аналізатор CLIA для малих і середніх лабораторій, продуктивність до 200 тестів на годину.",
   },
   sourceUrl: "https://www.snibe.com/en/product/CLIA_analyzer/43.html",
-  catalog: { group: "equipment", section: "clia" },
+  catalog: { group: "immunoassay", section: "equipment" },
 });

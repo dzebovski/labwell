@@ -4,12 +4,16 @@ export default defineProduct({
   slug: "ih-500-next-system",
   brand: "bio-rad",
   navLabel: {
-    en: "IH-500 NEXT System",
-    uk: "IH-500 NEXT System",
+    en: "IH-500 NEXT",
+    uk: "IH-500 NEXT",
   },
   itemType: {
     en: "Blood typing system",
     uk: "Система визначення групи крові",
+  },
+  keySpec: {
+    en: "Automated testing",
+    uk: "Автоматичний аналіз",
   },
   seoTitle: {
     en: "IH-500 NEXT Blood Typing System | Bio-Rad",
@@ -20,15 +24,5 @@ export default defineProduct({
     uk: "Повністю автоматизована імуногематологічна система для визначення групи крові та проведення проб на сумісність.",
   },
   sourceUrl: "https://www.bio-rad.com/en-uk/product/ih-500-next-system?ID=NPUFID15",
-  catalog: { group: "equipment", section: "blood-group" },
-  clinical: [
-    {
-      direction: "blood-banks",
-      // Editorial note from the source sheet; "row N" refers to that sheet.
-      note: {
-        en: "Same model as row 13; consider one shared Labwell product page.",
-        uk: "Та сама модель, що й у рядку 13; розгляньте одну спільну сторінку продукту Labwell.",
-      },
-    },
-  ],
+  catalog: { group: "immunohematology", section: "equipment" },
 });

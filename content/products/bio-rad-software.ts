@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -20,5 +21,6 @@ export default defineProduct({
     uk: "Програмне забезпечення Bio-Rad: Unity для контролю якості, IH-Com для імуногематології й BRiCare для віддаленого моніторингу приладів. Підбір — LabWell.",
   },
   sourceUrl: "https://www.bio-rad.com/en-uk/category/software-data-analysis?ID=MZQ28F15",
-  catalog: { group: "qc-software", section: "software" },
+  // Колишнє місце в меню: group "qc-software", section "software".
+  catalog: { group: "quality-control", section: "software" },
 });

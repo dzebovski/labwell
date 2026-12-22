@@ -1,7 +1,7 @@
 /**
  * /llms.txt (llmstxt.org): a plain-text map of the site for language models — who the company is and
  * which pages exist, with a one-line description of each. Both languages in one file.
- * Built from `content/`, so it lists exactly the pages that have content and never a redirected address.
+ * Built from `content/`, so it lists exactly the pages that have content and never a hidden page or a redirected address.
  */
 import { company } from "../content/company.ts";
 import { locales, type Locale } from "../i18n/config.ts";

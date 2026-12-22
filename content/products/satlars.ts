@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -20,5 +21,6 @@ export default defineProduct({
     uk: "SATLARS — системи автоматизації лабораторії Snibe: T8, TCA з RFID-відстеженням і компактна mini-T8 на 2,2 м². Підбір рішення й постачання в Україні — LabWell.",
   },
   sourceUrl: "https://www.snibe.com/en/product/Lab_Automation/570.html",
-  catalog: { group: "equipment", section: "automation" },
+  // Колишнє місце в меню: group "equipment", section "automation".
+  catalog: { group: "automation" },
 });

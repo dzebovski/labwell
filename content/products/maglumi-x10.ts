@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -24,5 +25,6 @@ export default defineProduct({
     uk: "Високопродуктивна система хемілюмінесцентного імуноаналізу для середніх і великих клінічних лабораторій; до 1 000 тестів на годину на модуль.",
   },
   sourceUrl: "https://www.snibe.com/en/product/CLIA_analyzer/342.html",
-  catalog: { group: "equipment", section: "clia" },
+  // Колишнє місце в меню: group "equipment", section "clia".
+  catalog: { group: "immunoassay", section: "equipment" },
 });

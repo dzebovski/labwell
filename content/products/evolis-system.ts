@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -20,5 +21,6 @@ export default defineProduct({
     uk: "EVOLIS System — відкритий EIA-процесор Bio-Rad для лабораторій із навантаженням 30 000–100 000 тестів на рік. Постачання й обслуговування в Україні — LabWell.",
   },
   sourceUrl: "https://www.bio-rad.com/",
-  catalog: { group: "equipment", section: "autoimmune-infectious" },
+  // Колишнє місце в меню: group "equipment", section "autoimmune-infectious".
+  catalog: { group: "autoimmune-infectious" },
 });

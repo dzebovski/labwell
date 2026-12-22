@@ -1,315 +1,179 @@
 import type { Locale } from "../i18n/config.ts";
-import { brands, type BrandLogo } from "../content/brands.ts";
+import { brands, type Brand, type BrandLogo } from "../content/brands.ts";
 import {
-  brandProductsPath,
-  getBrandPage,
+  categories,
   getBrandProducts,
-  getCategory,
-  getMenuGroups,
-  getMenuPages,
-  type CategoryMenu,
+  getDirectionSections,
+  type Category,
   type ContentPage,
-  type MenuId,
 } from "./catalog.ts";
-import { isRedirectedPath } from "./legacy-redirects.ts";
 import { withLocale } from "./locale-routing.ts";
-
-/** Most links shown in one brand column; the rest sit behind "More N · show all N" (rule 6). */
-export const MAX_COLUMN_LINKS = 6;
 
 /** Texts by plural category (`Intl.PluralRules`); `{n}` is replaced with the number. */
 export type PluralForms = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
 
 export type NavigationLabels = {
-  products: string;
   clinicalDirections: string;
   brands: string;
   about: string;
   services: string;
   contacts: string;
-  /** Name of the last section: the pages of a group that have no direction of their own. */
-  otherSolutions: string;
-  /** "3 items": counts of pages in groups, sections and brand columns. */
-  itemCount: PluralForms;
-  /** "{hidden} more · show all {total}". */
-  showAll: string;
   /** "All {brand} products". */
   allBrandProducts: string;
 };
 
-export type HeaderMegaLeaf = {
+export type NavigationBrand = { id: string; name: string; logo?: BrandLogo };
+
+/** A page in the menu. */
+export type NavigationPage = {
   id: string;
   label: string;
   href: string;
-  brandId: string;
-  brand: string;
-  logo?: BrandLogo;
+  brand: NavigationBrand;
   /** What the item is ("CLIA analyzer"); empty when the content has no type. */
   itemType: string;
-  /** Short line under the name in lists: the key figure, else the type. */
-  meta: string;
+  /** One key figure: "up to 600 tests/h". */
+  keySpec?: string;
+  /** Second line under the name: the instruments a group page presents. */
+  note?: string;
+  /** One sentence for the preview. */
   description: string;
   /** Preview photo (public path); absent until the content has one. */
   photo?: string;
+  /** Pages listed under this one (reagents of an analyzer); usually empty. */
+  children: NavigationPage[];
 };
 
-export type HeaderMegaMore = {
-  hidden: number;
-  total: number;
-  label: string;
-  /** The listing that shows every page. */
-  href: string;
-};
-
-/** The links of one brand inside a section, cut to `MAX_COLUMN_LINKS`. */
-export type HeaderMegaColumn = {
-  brandId: string;
-  brand: string;
-  logo?: BrandLogo;
-  count: number;
-  countLabel: string;
-  links: HeaderMegaLeaf[];
-  more?: HeaderMegaMore;
-};
-
-export type HeaderMegaResults = {
-  total: number;
-  columns: HeaderMegaColumn[];
-};
-
-export type HeaderMegaSection = {
+export type NavigationSection = {
   id: string;
-  label: string;
-  /** Listing page of the section; for "Other solutions" the listing of the group. */
-  href: string;
-  count: number;
-  countLabel: string;
-  /** Every page of the section (the mobile menu lists them all). */
-  links: HeaderMegaLeaf[];
-  results: HeaderMegaResults;
+  /** Heading over the pages; absent when the menu lists them without one (D-10, D-100). */
+  label?: string;
+  pages: NavigationPage[];
 };
 
-export type HeaderMegaGroup = {
+export type NavigationDirection = {
   id: string;
   label: string;
   href: string;
-  count: number;
-  countLabel: string;
-  /** Empty when the group has no directions (rule 3): then `results` holds its pages. */
-  sections: HeaderMegaSection[];
-  links: HeaderMegaLeaf[];
-  results?: HeaderMegaResults;
+  /** Brands of its pages, in order of appearance. */
+  brands: NavigationBrand[];
+  sections: NavigationSection[];
+  /** Product names in one line: "MAGLUMI X3, X6, X8". */
+  summary: string;
+  /** Photo of its first page that has one. */
+  photo?: string;
 };
 
-export type HeaderBrandLink = { id: string; label: string; href: string; description: string };
-
-export type HeaderBrand = {
-  id: string;
-  label: string;
-  logo?: BrandLogo;
-  count: number;
-  countLabel: string;
+export type NavigationBrandPanel = NavigationBrand & {
+  /** The brand page. */
+  href: string;
+  /** All products of the brand: the brand page lists them. */
   allHref: string;
   allLabel: string;
-  /** Topic pages of the brand's portfolio. */
-  lines: HeaderBrandLink[];
-  /** The brand overview page, when there is one. */
-  about?: HeaderBrandLink;
+  /** Directions the brand has products in; `summary` names the products of this brand only. */
+  directions: { id: string; label: string; href: string; summary: string }[];
 };
 
 export type HeaderNavigationItem =
-  | {
-      type: "link";
-      id: string;
-      label: string;
-      href: string;
-    }
-  | {
-      type: "mega";
-      id: string;
-      label: string;
-      href: string;
-      panel: "catalog" | "clinical";
-      groups: HeaderMegaGroup[];
-    }
-  | {
-      type: "mega";
-      id: string;
-      label: string;
-      href: string;
-      panel: "brands";
-      brands: HeaderBrand[];
-    };
+  | { type: "link"; id: string; label: string; href: string }
+  | { type: "mega"; panel: "directions"; id: string; label: string; href: string; directions: NavigationDirection[] }
+  | { type: "mega"; panel: "brands"; id: string; label: string; href: string; brands: NavigationBrandPanel[] };
 
 export type NavigationOptions = {
-  /** Preview photo of a page; leaves have no photo without it. */
+  /** Preview photo of a page; pages have no photo without it. */
   photoFor?: (page: ContentPage) => string | undefined;
 };
 
-/** "21 items" in the plural form the locale needs (Ukrainian: 1, 21 / 2, 22 / 5, 11). */
-export function formatCount(count: number, locale: Locale, forms: PluralForms): string {
-  const form = forms[new Intl.PluralRules(locale).select(count)] ?? forms.other;
-  return form.replace("{n}", String(count));
+function toBrand({ id, name, logo }: Brand): NavigationBrand {
+  return { id, name, logo };
 }
 
-function fill(template: string, values: Record<string, string | number>) {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) => String(values[key] ?? match));
-}
-
-/** A page the menu may link to: not an address that redirects now or soon. */
-function isLinkable(page: ContentPage) {
-  return !isRedirectedPath(page.path);
-}
-
-function toLeaf(menu: MenuId, page: ContentPage, locale: Locale, options: NavigationOptions): HeaderMegaLeaf {
-  return {
-    id: `${menu}:${page.path}`,
-    label: page.navLabel[locale],
-    href: withLocale(locale, page.path),
-    brandId: page.brand.id,
-    brand: page.brand.name,
-    logo: page.brand.logo,
-    itemType: page.itemType?.[locale] ?? "",
-    meta: page.keySpec?.[locale] ?? page.itemType?.[locale] ?? "",
-    description: page.description[locale],
-    photo: options.photoFor?.(page),
-  };
-}
-
-/**
- * Splits links into one column per brand (in order of appearance) and cuts each to six.
- * `moreHref` is where "show all" leads.
- */
-export function buildResultColumns(
-  links: readonly HeaderMegaLeaf[],
-  locale: Locale,
-  labels: Pick<NavigationLabels, "itemCount" | "showAll">,
-  moreHref: string,
-): HeaderMegaColumn[] {
-  const byBrand = new Map<string, HeaderMegaLeaf[]>();
-  for (const link of links) byBrand.set(link.brandId, [...(byBrand.get(link.brandId) ?? []), link]);
-
-  return [...byBrand.entries()].map(([brandId, all]) => {
-    const hidden = all.length - MAX_COLUMN_LINKS;
-    return {
-      brandId,
-      brand: all[0].brand,
-      logo: all[0].logo,
-      count: all.length,
-      countLabel: formatCount(all.length, locale, labels.itemCount),
-      links: all.slice(0, MAX_COLUMN_LINKS),
-      more:
-        hidden > 0
-          ? { hidden, total: all.length, label: fill(labels.showAll, { hidden, total: all.length }), href: moreHref }
-          : undefined,
-    };
-  });
-}
-
-function buildResults(
-  links: readonly HeaderMegaLeaf[],
-  locale: Locale,
-  labels: NavigationLabels,
-  moreHref: string,
-): HeaderMegaResults {
-  return { total: links.length, columns: buildResultColumns(links, locale, labels, moreHref) };
-}
-
-function categoryHref(locale: Locale, menu: CategoryMenu, group: string, section?: string) {
-  const category = getCategory(menu, group, section) ?? getCategory(menu, group);
-  return withLocale(locale, category?.path ?? "/");
-}
-
-/**
- * Groups of a taxonomy menu (product type or clinical direction) → sections → pages.
- * A group without directions has no sections (rule 3); pages without a direction come
- * last as "Other solutions" (rule 4).
- */
-function buildTaxonomyGroups(
-  menu: CategoryMenu,
-  locale: Locale,
-  labels: NavigationLabels,
-  options: NavigationOptions,
-): HeaderMegaGroup[] {
-  const leavesOf = (group: string, section?: string) =>
-    getMenuPages(menu, group, section)
-      .filter(isLinkable)
-      .map((page) => toLeaf(menu, page, locale, options));
-
-  return getMenuGroups(menu).flatMap((group): HeaderMegaGroup[] => {
-    const href = categoryHref(locale, menu, group.id);
-    const named = group.sections
-      .map((section) => ({ section, links: leavesOf(group.id, section.id) }))
-      .filter((entry) => entry.links.length > 0);
-    const other = leavesOf(group.id);
-    const links = [...named.flatMap((entry) => entry.links), ...other];
-    if (links.length === 0) return [];
-
-    const section = (id: string, label: string, sectionHref: string, sectionLinks: HeaderMegaLeaf[]): HeaderMegaSection => ({
-      id: `${menu}:${group.id}:${id}`,
-      label,
-      href: sectionHref,
-      count: sectionLinks.length,
-      countLabel: formatCount(sectionLinks.length, locale, labels.itemCount),
-      links: sectionLinks,
-      results: buildResults(sectionLinks, locale, labels, sectionHref),
-    });
-
-    const sections =
-      named.length === 0
-        ? []
-        : [
-            ...named.map((entry) =>
-              section(entry.section.id, entry.section.label[locale], categoryHref(locale, menu, group.id, entry.section.id), entry.links),
-            ),
-            ...(other.length > 0 ? [section("other", labels.otherSolutions, href, other)] : []),
-          ];
-
-    return [
-      {
-        id: `${menu}:${group.id}`,
-        label: group.label[locale],
-        href,
-        count: links.length,
-        countLabel: formatCount(links.length, locale, labels.itemCount),
-        sections,
-        links,
-        results: sections.length === 0 ? buildResults(links, locale, labels, href) : undefined,
-      },
-    ];
-  });
-}
-
-function toBrandLink(page: ContentPage, locale: Locale): HeaderBrandLink {
+function toPage(page: ContentPage, locale: Locale, options: NavigationOptions): NavigationPage {
   return {
     id: page.path,
     label: page.navLabel[locale],
     href: withLocale(locale, page.path),
+    brand: toBrand(page.brand),
+    itemType: page.itemType?.[locale] ?? "",
+    keySpec: page.keySpec?.[locale],
+    note: page.note?.[locale],
     description: page.description[locale],
+    photo: options.photoFor?.(page),
+    children: [],
   };
 }
 
-function buildBrands(locale: Locale, labels: NavigationLabels): HeaderBrand[] {
-  return brands.flatMap((brand): HeaderBrand[] => {
-    const count = getBrandProducts(brand.id).length;
-    if (count === 0) return [];
-    const overview = getBrandPage(brand.id);
-    return [
-      {
-        id: brand.id,
-        label: brand.name,
-        logo: brand.logo,
-        count,
-        countLabel: formatCount(count, locale, labels.itemCount),
-        allHref: withLocale(locale, brandProductsPath(brand.id)),
-        allLabel: fill(labels.allBrandProducts, { brand: brand.name }),
-        lines: getMenuPages("brands", brand.id)
-          .filter((page) => page.slug && isLinkable(page))
-          .map((page) => toBrandLink(page, locale)),
-        about: overview ? toBrandLink(overview, locale) : undefined,
-      },
-    ];
+/** Pages of a section, with the pages that name a live `parent` in it moved under that page. */
+function nestPages(pages: readonly ContentPage[], locale: Locale, options: NavigationOptions): NavigationPage[] {
+  const slugs = new Set(pages.map((page) => page.slug));
+  const isChild = (page: ContentPage) => page.parent !== undefined && slugs.has(page.parent);
+  return pages
+    .filter((page) => !isChild(page))
+    .map((page) => ({
+      ...toPage(page, locale, options),
+      children: pages.filter((item) => item.parent === page.slug).map((item) => toPage(item, locale, options)),
+    }));
+}
+
+/**
+ * Product names in one line. Only proper names, which are the same in both languages, are listed: descriptive
+ * ones ("Controls for biochemistry") are too long for it, unless their note names the models. A first word that repeats is written once.
+ */
+function summarize(pages: readonly ContentPage[]): string {
+  let family = "";
+  return pages
+    .flatMap((page) => [page.navLabel, page.note].find((text) => text && text.uk === text.en)?.en ?? [])
+    .map((name) => {
+      const [first, ...rest] = name.split(" ");
+      if (rest.length > 0 && first === family) return rest.join(" ");
+      family = first;
+      return name;
+    })
+    .join(", ");
+}
+
+function categoryPages({ group }: Category) {
+  return getDirectionSections(group.id).flatMap((section) => section.pages);
+}
+
+function buildDirections(locale: Locale, options: NavigationOptions): NavigationDirection[] {
+  return categories.map((category): NavigationDirection => {
+    const { group, path } = category;
+    const pages = categoryPages(category);
+    return {
+      id: group.id,
+      label: group.label[locale],
+      href: withLocale(locale, path),
+      brands: [...new Map(pages.map((page) => [page.brand.id, toBrand(page.brand)])).values()],
+      sections: getDirectionSections(group.id).map((section) => ({
+        id: section.id,
+        label: section.unlabelledInMenu ? undefined : section.label?.[locale],
+        pages: nestPages(section.pages, locale, options),
+      })),
+      summary: summarize(pages),
+      photo: pages.map((page) => options.photoFor?.(page)).find(Boolean),
+    };
   });
+}
+
+function buildBrands(locale: Locale, labels: NavigationLabels): NavigationBrandPanel[] {
+  return brands
+    .filter((brand) => getBrandProducts(brand.id).length > 0)
+    .map((brand): NavigationBrandPanel => {
+      const href = withLocale(locale, `/brands/${brand.id}`);
+      return {
+        ...toBrand(brand),
+        href,
+        allHref: href,
+        allLabel: labels.allBrandProducts.replace("{brand}", brand.name),
+        directions: categories.flatMap((category) => {
+          const pages = categoryPages(category).filter((page) => page.kind === "product" && page.brand.id === brand.id);
+          if (pages.length === 0) return [];
+          const { group, path } = category;
+          return [{ id: group.id, label: group.label[locale], href: withLocale(locale, path), summary: summarize(pages) }];
+        }),
+      };
+    });
 }
 
 export function buildHeaderNavigation(
@@ -320,19 +184,11 @@ export function buildHeaderNavigation(
   return [
     {
       type: "mega",
-      id: "products",
-      panel: "catalog",
-      label: labels.products,
-      href: withLocale(locale, "/products"),
-      groups: buildTaxonomyGroups("catalog", locale, labels, options),
-    },
-    {
-      type: "mega",
       id: "clinical-directions",
-      panel: "clinical",
+      panel: "directions",
       label: labels.clinicalDirections,
       href: withLocale(locale, "/clinical-directions"),
-      groups: buildTaxonomyGroups("clinical", locale, labels, options),
+      directions: buildDirections(locale, options),
     },
     {
       type: "mega",

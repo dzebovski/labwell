@@ -1,0 +1,379 @@
+{
+  "slug": "d-100-reagents",
+  "url": "/products/d-100-reagents",
+  "kind": "group-lines",
+  "brand": "Bio-Rad",
+  "seo": {
+    "title": "Реагенти до D-100: картриджі, буфери, контролі | LabWell",
+    "description": "Реагенти Bio-Rad до системи D-100: аналітичний картридж з калібратором, буфери, контролі HbA1c та витратні матеріали. Постачання в Україні — LabWell."
+  },
+  "G1_hero": {
+    "breadcrumbs": [
+      "Головна",
+      "Клінічні напрямки",
+      "Діабет",
+      "Реагенти до D-100"
+    ],
+    "eyebrow": "Bio-Rad · Діабет",
+    "h1": "Реагенти та витратні матеріали до D-100",
+    "lead": "Картриджі, калібратори, буфери, контрольні та витратні матеріали для визначення HbA1c на системі D-100. Кожну позицію замовляють окремо, відповідно до потоку досліджень.",
+    "keyFacts": [
+      {
+        "value": "HbA1c",
+        "label": "дослідження на системі D-100"
+      },
+      {
+        "value": "RFID",
+        "label": "мітки з даними про серію й термін придатності"
+      }
+    ],
+    "primaryCta": {
+      "label": "Отримати консультацію",
+      "href": "#contact"
+    },
+    "secondaryCta": {
+      "label": "Про систему D-100",
+      "href": "/products/d-100"
+    },
+    "image": {
+      "alt": "Реагенти Bio-Rad для системи D-100"
+    }
+  },
+  "G2_compare": {
+    "show": false
+  },
+  "G2_sections": {
+    "show": true,
+    "h2": "Що є на сторінці",
+    "items": [
+      {
+        "anchor": "cartridges-calibrators",
+        "title": "Картриджі та калібратори D-100",
+        "text": "Аналітичний картридж з калібратором і окремий калібратор.",
+        "href": "#cartridges-calibrators"
+      },
+      {
+        "anchor": "buffers-solutions",
+        "title": "Буфери та розчини D-100",
+        "text": "Елюційні буфери A і B, промивний розчин, дилюент.",
+        "href": "#buffers-solutions"
+      },
+      {
+        "anchor": "controls",
+        "title": "Контролі для D-100",
+        "text": "Lyphochek, Liquichek і набір для перевірки лінійності.",
+        "href": "#controls"
+      },
+      {
+        "anchor": "consumables",
+        "title": "Витратні матеріали й аксесуари D-100",
+        "text": "Префільтри, мікропробірки, штативи, вкладки, етикетки.",
+        "href": "#consumables"
+      }
+    ]
+  },
+  "G3_items": {
+    "show": true,
+    "eyebrow": "Реагенти",
+    "h2": "Позиції для роботи D-100",
+    "items": [
+      {
+        "productSlug": "d-100-cartridges",
+        "anchor": "cartridges-calibrators",
+        "eyebrow": "Картриджі й калібратори",
+        "h3": "Картриджі та калібратори D-100",
+        "text": "Аналітичний картридж постачається разом з калібратором, а калібратор можна замовити й окремо. RFID-мітки на картриджі та калібраторі передають системі серію, термін придатності й параметри аналізу.",
+        "keyFacts": [
+          {
+            "value": "RFID",
+            "label": "автоматичне зчитування даних про серію"
+          },
+          {
+            "value": "2 позиції",
+            "label": "картридж з калібратором або лише калібратор"
+          }
+        ],
+        "image": {
+          "alt": "Картридж і калібратор для системи D-100"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Картриджі та калібратори для замовлення",
+          "columns": [
+            "Каталожний номер",
+            "Назва",
+            "Фасування"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "2901004",
+              "name": "D-100 HbA1c Analytical Cartridge/Calibrator Pack",
+              "packSize": "1 шт."
+            },
+            {
+              "catalogNumber": "2901006",
+              "name": "D-100 HbA1c Calibrator Pack",
+              "packSize": "1 шт."
+            }
+          ]
+        },
+        "cta": {
+          "label": "Запитати про картриджі",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ До переліку",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "d-100-buffers",
+        "anchor": "buffers-solutions",
+        "eyebrow": "Реагенти",
+        "h3": "Буфери та розчини D-100",
+        "text": "Два елюційні буфери для хроматографічного розділення, промивний розчин і дилюент для зразків. Буфер можна замінити під час роботи системи, не зупиняючи досліджень.",
+        "keyFacts": [
+          {
+            "value": "2 буфери",
+            "label": "елюційні, A і B"
+          },
+          {
+            "value": "Без зупинки",
+            "label": "заміна буфера під час роботи"
+          }
+        ],
+        "image": {
+          "alt": "Буфери та розчини для системи D-100"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Буфери та розчини для замовлення",
+          "columns": [
+            "Каталожний номер",
+            "Назва",
+            "Фасування"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "2901010",
+              "name": "D-100 HbA1c Elution Buffer A",
+              "packSize": "2600 мл"
+            },
+            {
+              "catalogNumber": "2901011",
+              "name": "D-100 HbA1c Elution Buffer B",
+              "packSize": "1400 мл"
+            },
+            {
+              "catalogNumber": "2901012",
+              "name": "D-100 Wash Solution",
+              "packSize": "3300 мл"
+            },
+            {
+              "catalogNumber": "2901009",
+              "name": "D-100 Sample Diluent",
+              "packSize": "1 л"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Запитати про буфери",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ До переліку",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "d-100-controls",
+        "anchor": "controls",
+        "eyebrow": "Контроль якості",
+        "h3": "Контролі для D-100",
+        "text": "Контрольні матеріали для HbA1c на основі цільної крові людини: ліофілізований дворівневий Lyphochek і рідкий трирівневий Liquichek. Набір Linearity Set перевіряє лінійність методу в усьому діапазоні результатів.",
+        "keyFacts": [
+          {
+            "value": "Lyphochek",
+            "label": "ліофілізований, 2 рівні"
+          },
+          {
+            "value": "Liquichek",
+            "label": "рідкий, 3 рівні"
+          }
+        ],
+        "image": {
+          "alt": "Контрольні матеріали для системи D-100"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Контролі для замовлення",
+          "columns": [
+            "Каталожний номер",
+            "Назва",
+            "Фасування"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "740",
+              "name": "Lyphochek Diabetes Control, Bilevel",
+              "packSize": "6 × 0,5 мл"
+            },
+            {
+              "catalogNumber": "12011343",
+              "name": "Liquichek Diabetes Control, Level 1",
+              "packSize": "6 × 1 мл"
+            },
+            {
+              "catalogNumber": "12011344",
+              "name": "Liquichek Diabetes Control, Level 2",
+              "packSize": "6 × 1 мл"
+            },
+            {
+              "catalogNumber": "12011345",
+              "name": "Liquichek Diabetes Control, Level 3",
+              "packSize": "6 × 1 мл"
+            },
+            {
+              "catalogNumber": "12000070",
+              "name": "Lyphochek Hemoglobin A1C Linearity Set",
+              "packSize": "6 × 0,5 мл"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Запитати про контролі",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ До переліку",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "d-100-consumables",
+        "anchor": "consumables",
+        "eyebrow": "Витратні матеріали",
+        "h3": "Витратні матеріали й аксесуари D-100",
+        "text": "Префільтри, пробірка для очищення, мікропробірки з кришками, що проколюються, а також штативи, вкладки під пробірки різного діаметра й етикетки зі штрихкодом.",
+        "keyFacts": [
+          {
+            "value": "12, 13 і 14 мм",
+            "label": "діаметр пробірок для вкладок"
+          },
+          {
+            "value": "100 × 1,5 мл",
+            "label": "мікропробірки в упаковці"
+          }
+        ],
+        "image": {
+          "alt": "Витратні матеріали для системи D-100"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Витратні матеріали для замовлення",
+          "columns": [
+            "Каталожний номер",
+            "Назва",
+            "Фасування"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "2901007",
+              "name": "D-100 Prefilters",
+              "packSize": "5 шт."
+            },
+            {
+              "catalogNumber": "2901008",
+              "name": "D-100 Cleaning Tube",
+              "packSize": "1 шт."
+            },
+            {
+              "catalogNumber": "12000243",
+              "name": "D-100 Sample Vials (polypropylene microvials with pierceable caps)",
+              "packSize": "100 × 1,5 мл"
+            },
+            {
+              "catalogNumber": "12000232",
+              "name": "D-100 Sample Rack",
+              "packSize": "10 шт."
+            },
+            {
+              "catalogNumber": "12000233",
+              "name": "D-100 Rack Inserts, 12 mm",
+              "packSize": "10 шт."
+            },
+            {
+              "catalogNumber": "12000234",
+              "name": "D-100 Rack Inserts, 13 mm",
+              "packSize": "10 шт."
+            },
+            {
+              "catalogNumber": "12000235",
+              "name": "D-100 Rack Inserts, 14 mm",
+              "packSize": "10 шт."
+            },
+            {
+              "catalogNumber": "12000236",
+              "name": "D-100 Microvial Tube Adapters",
+              "packSize": "10 шт."
+            },
+            {
+              "catalogNumber": "12000237",
+              "name": "10-Position Rack Barcode Labels (1–100)",
+              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+            },
+            {
+              "catalogNumber": "12000238",
+              "name": "Microvial Adapter QC Barcode Labels",
+              "packSize": "3 аркуші, 3 рівні"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Запитати про витратні матеріали",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ До переліку",
+          "href": "#lines"
+        }
+      }
+    ]
+  },
+  "T10_faq": {
+    "show": true,
+    "h2": "Питання й відповіді про реагенти до D-100",
+    "items": [
+      {
+        "q": "Чи потрібно окремо замовляти калібратор?",
+        "a": "Калібратор входить до комплекту з аналітичним картриджем. За потреби його можна замовити й окремо — D-100 HbA1c Calibrator Pack."
+      },
+      {
+        "q": "Як система розпізнає реагенти?",
+        "a": "Вона зчитує RFID-мітки на картриджі, калібраторі та реагентах: серію, термін придатності й параметри аналізу."
+      },
+      {
+        "q": "Чи є програма зовнішнього контролю для HbA1c?",
+        "a": "Так, програма EQAS Hemoglobin: 12 зразків на рік.",
+        "link": {
+          "label": "Програми зовнішнього контролю",
+          "href": "/products/external-quality-control"
+        }
+      },
+      {
+        "q": "Хто постачає реагенти до D-100 в Україні?",
+        "a": "LabWell — офіційний дистриб'ютор Bio-Rad в Україні. Компанія допомагає підібрати найефективніше рішення для ваших задач, постачає продукцію та надає аплікаційну підтримку."
+      }
+    ]
+  },
+  "T11_labwell": {
+    "show": true,
+    "use": "shared.labwell.itemsForLine"
+  },
+  "T12_contact": {
+    "show": true,
+    "h2": "Замовити реагенти до D-100",
+    "text": "Вкажіть кількість досліджень HbA1c на місяць — допоможемо розрахувати потребу в картриджах, буферах і контролях.",
+    "messagePrefill": "Цікавлять реагенти до D-100. "
+  }
+}

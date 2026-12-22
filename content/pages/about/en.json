@@ -12,12 +12,12 @@
         "label": "years in laboratory diagnostics"
       },
       {
-        "value": "10",
-        "label": "specialists, including engineers and application specialists"
+        "value": "5",
+        "label": "clinical directions"
       },
       {
-        "value": "ISO 13485",
-        "label": "quality management system"
+        "value": "2",
+        "label": "brands: Snibe and Bio-Rad"
       }
     ]
   },
@@ -33,48 +33,28 @@
     "text": "We work with clinical laboratories and healthcare facilities that need instruments, reagents and quality controls for in vitro diagnostics."
   },
   "areas": {
-    "title": "Areas",
-    "text": "The LabWell catalog covers the main areas of laboratory diagnostics.",
+    "title": "Clinical directions",
+    "text": "We offer solutions for five areas of laboratory diagnostics.",
     "items": [
       {
-        "id": "clia",
-        "title": "Immunoassay (CLIA)"
+        "id": "immunoassay",
+        "title": "Immunoassay"
       },
       {
         "id": "biochemistry",
-        "title": "Clinical chemistry and electrolytes"
+        "title": "Biochemistry"
       },
       {
-        "id": "hemostasis",
-        "title": "Hemostasis"
+        "id": "diabetes",
+        "title": "Diabetes"
       },
       {
-        "id": "molecular",
-        "title": "Molecular diagnostics"
-      },
-      {
-        "id": "hba1c",
-        "title": "Diabetes and hemoglobinopathies"
-      },
-      {
-        "id": "blood-group",
+        "id": "immunohematology",
         "title": "Immunohematology"
       },
       {
-        "id": "autoimmune-infectious",
-        "title": "Autoimmune and infectious diseases"
-      },
-      {
-        "id": "qc",
-        "title": "Laboratory quality control"
-      },
-      {
-        "id": "automation",
-        "title": "Laboratory automation"
-      },
-      {
-        "id": "software",
-        "title": "Software"
+        "id": "quality-control",
+        "title": "Quality control"
       }
     ]
   },
@@ -114,11 +94,11 @@
   },
   "team": {
     "title": "Our team",
-    "text": "LabWell has a team of 10 specialists: field service engineers, application specialists and account managers. Our engineers and application specialists are trained by the manufacturers, so they install, maintain and support instruments to Snibe and Bio-Rad standards."
+    "text": "LabWell service engineers and application specialists are trained by the manufacturers, so they install, maintain and support instruments to Snibe and Bio-Rad standards."
   },
   "quality": {
-    "title": "Quality",
-    "text": "LabWell imports, stores, distributes and maintains products under an ISO 13485 certified quality management system. We control the temperature during delivery so that reagents and controls reach your laboratory in the right condition."
+    "title": "Delivery conditions",
+    "text": "We control the temperature during delivery so that reagents and controls reach your laboratory in the right condition."
   },
   "why": {
     "title": "Why LabWell",

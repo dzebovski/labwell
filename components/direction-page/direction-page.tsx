@@ -6,24 +6,21 @@ import { Contact } from "@/components/product-page/blocks/contact";
 import { Faq } from "@/components/product-page/blocks/faq";
 import { JsonLdScripts } from "@/components/product-page/blocks/json-ld";
 import { Labwell } from "@/components/product-page/blocks/labwell";
-import { Section, SectionHead } from "@/components/product-page/blocks/shared";
+import { keepModelNames, Section, SectionHead } from "@/components/product-page/blocks/shared";
 import type { ProductPageLabels } from "@/components/product-page/product-page";
 import productStyles from "@/components/product-page/product-page.module.css";
 import type { Locale } from "@/i18n/config";
-import { gridColumns, type DirectionPageModel } from "@/lib/site-content/direction-model";
+import { gridColumns, type CardSection, type DirectionPageModel } from "@/lib/site-content/direction-model";
 import { buildDirectionJsonLd } from "@/lib/site-content/jsonld-directions";
 import { SITE_URL } from "@/lib/site-config";
 
-import { BrandFilter, BrandFilterBar, FilterItem, type BrandFilterLabels } from "./brand-filter";
-import { BannerView, BrandLogo, DirectionCards, PageTile, WideCard, type CardLabels } from "./cards";
+import { BannerView, BrandLogo, PageTile, WideCard, type CardLabels } from "./cards";
 import styles from "./direction-page.module.css";
 
 export type DirectionPageLabels = CardLabels & {
   consult: string;
+  /** Heading of pages that have no section. */
   listDirection: string;
-  listGroup: string;
-  listDirections: string;
-  filter: BrandFilterLabels;
 };
 
 type Props = {
@@ -35,58 +32,48 @@ type Props = {
   productLabels: ProductPageLabels;
 };
 
-export function DirectionPage({ page, locale, labels, crumbs, productLabels }: Props) {
-  const { pages, directions } = page;
-  const showBrand = Boolean(page.filter);
-  const hasPageList = Boolean(pages && pages.tiles.length + pages.wide.length > 0);
-  const listTitle = directions.length ? labels.listDirections : page.id === "reagents" ? labels.listGroup : labels.listDirection;
-  const filterTotal = directions.length + (pages ? pages.tiles.length + pages.wide.length + pages.banners.length : 0);
-
-  const cards = (
-    <>
-      {directions.length ? <DirectionCards cards={directions} filterable={showBrand} showBrands={showBrand} /> : null}
-      {pages && pages.tiles.length ? (
-        <ul className={styles.tiles} data-cols={gridColumns(pages.tiles.length)}>
-          {pages.tiles.map((card) => (
-            <FilterItem key={card.path} brandIds={[card.brand.id]}>
-              <li>
-                <PageTile card={card} media={pages.media} showBrand={showBrand} labels={labels} />
+/** One section of the direction: its heading and the cards of its pages. */
+function CardList({ section, showBrand, labels }: { section: CardSection; showBrand: boolean; labels: DirectionPageLabels }) {
+  const titleId = `direction-${section.id}-title`;
+  return (
+    <Section labelledBy={titleId}>
+      <SectionHead id={titleId} title={section.title ?? labels.listDirection} />
+      <div className={styles.list}>
+        {section.tiles.length ? (
+          <ul className={styles.tiles} data-cols={gridColumns(section.tiles.length)}>
+            {section.tiles.map((card) => (
+              <li key={card.path}>
+                <PageTile card={card} media={section.media} showBrand={showBrand} labels={labels} />
               </li>
-            </FilterItem>
-          ))}
-        </ul>
-      ) : null}
-      {pages && pages.wide.length ? (
-        <ul className={styles.wides}>
-          {pages.wide.map((card) => (
-            <FilterItem key={card.path} brandIds={[card.brand.id]}>
-              <li>
-                <WideCard card={card} showBrand={showBrand} labels={labels} />
+            ))}
+          </ul>
+        ) : null}
+        {section.wide.length ? (
+          <ul className={styles.wides}>
+            {section.wide.map((card) => (
+              <li key={card.path}>
+                <WideCard card={card} showBrand={showBrand} />
               </li>
-            </FilterItem>
-          ))}
-        </ul>
-      ) : null}
-    </>
-  );
-
-  const banners = pages?.banners.length ? (
-    <Section labelledBy="direction-links-title">
-      <h2 id="direction-links-title" className="sr-only">
-        {labels.overviewBadge} · {labels.menuBadge}
-      </h2>
-      <ul className={styles.banners} data-count={pages.banners.length}>
-        {pages.banners.map((banner) => (
-          <FilterItem key={banner.path} brandIds={[banner.brand.id]}>
-            <li>
-              <BannerView banner={banner} labels={labels} />
-            </li>
-          </FilterItem>
-        ))}
-      </ul>
+            ))}
+          </ul>
+        ) : null}
+        {section.banners.length ? (
+          <ul className={styles.banners} data-count={section.banners.length}>
+            {section.banners.map((banner) => (
+              <li key={banner.path}>
+                <BannerView banner={banner} labels={labels} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </Section>
-  ) : null;
+  );
+}
 
+export function DirectionPage({ page, locale, labels, crumbs, productLabels }: Props) {
+  // With one brand its logo above the heading is enough.
+  const showBrand = page.brands.length > 1;
   const jsonLd = buildDirectionJsonLd({ page, locale, siteUrl: SITE_URL });
 
   return (
@@ -104,9 +91,9 @@ export function DirectionPage({ page, locale, labels, crumbs, productLabels }: P
               </div>
             ) : null}
             <h1 id="direction-title" className={styles.h1}>
-              {page.h1}
+              {keepModelNames(page.h1)}
             </h1>
-            <p className={styles.lead}>{page.lead}</p>
+            <p className={styles.lead}>{keepModelNames(page.lead)}</p>
           </div>
           <Link href="#contact" className={styles.cta}>
             <MessageSquare size={18} aria-hidden="true" />
@@ -115,22 +102,9 @@ export function DirectionPage({ page, locale, labels, crumbs, productLabels }: P
         </div>
       </section>
 
-      <BrandFilter>
-        {directions.length || hasPageList ? (
-          <Section labelledBy="direction-list-title">
-            <SectionHead
-              id="direction-list-title"
-              title={listTitle}
-              aside={<span className={styles.count}>{page.countLabel}</span>}
-            />
-            <div className={styles.list}>
-              {page.filter ? <BrandFilterBar options={page.filter} total={filterTotal} labels={labels.filter} /> : null}
-              {cards}
-            </div>
-          </Section>
-        ) : null}
-        {banners}
-      </BrandFilter>
+      {page.sections.map((section) => (
+        <CardList key={section.id} section={section} showBrand={showBrand} labels={labels} />
+      ))}
 
       {page.faq ? <Faq faq={page.faq} /> : null}
       <Labwell labwell={page.labwell} />

@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -7,34 +5,47 @@ import type { ProductPageModel } from "@/lib/site-content/model";
 
 import styles from "../product-page.module.css";
 import { Section, SectionHead } from "./shared";
+import { TestMenuIcon } from "./test-menu-icon";
 
-/** A link when the test menu has a page; a plain block otherwise. */
-function Wrapper({ href, children, ...props }: { href?: string; className: string; "data-number": string; children: ReactNode }) {
-  return href ? <Link href={href} {...props}>{children}</Link> : <div {...props}>{children}</div>;
-}
-
+/** The main figure of the test menu, a few of its categories and a link to the whole menu (mockup V13-X8). */
 export function TestMenuBanner({ menu }: { menu: NonNullable<ProductPageModel["testMenu"]> }) {
   return (
     <Section labelledBy="test-menu-title">
       <SectionHead id="test-menu-title" title={menu.h2} />
-      <Wrapper href={menu.cta?.href} className={styles.banner} data-number={menu.bigNumber ? "yes" : "none"}>
-        {menu.bigNumber ? (
-          <span className={styles.bannerNumber}>
-            <span className={styles.bannerValue}>{menu.bigNumber.value}</span>
-            <span className={styles.bannerLabel}>{menu.bigNumber.label}</span>
-          </span>
+      <div className={styles.banner}>
+        <div className={styles.bannerSummary}>
+          {menu.bigNumber ? (
+            <p className={styles.bannerNumber}>
+              <span className={styles.bannerValue}>{menu.bigNumber.value}</span>{" "}
+              <span className={styles.bannerLabel}>{menu.bigNumber.label}</span>
+            </p>
+          ) : null}
+          <p className={styles.bannerText}>{menu.text}</p>
+        </div>
+        {menu.groups.length ? (
+          <div className={styles.testCards}>
+            {menu.groups.map((group) => (
+              <section key={group.id} className={styles.testCard} aria-labelledby={`tests-${group.id}`}>
+                <h3 id={`tests-${group.id}`} className={styles.testCardTitle}>
+                  <TestMenuIcon groupId={group.id} size={26} />
+                  {group.name}
+                </h3>
+                <ul className={styles.testCardList}>
+                  {group.tests.map((test) => (
+                    <li key={test.id}>{test.name}</li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         ) : null}
-        <span className={styles.bannerCopy}>
-          <span className={styles.bannerTitle}>{menu.title}</span>
-          <span className={styles.bannerText}>{menu.text}</span>
-        </span>
         {menu.cta ? (
-          <span className={styles.bannerCta}>
+          <Link href={menu.cta.href} className={styles.bannerCta}>
             {menu.cta.label}
             <ArrowUpRight aria-hidden="true" size={17} strokeWidth={1.8} />
-          </span>
+          </Link>
         ) : null}
-      </Wrapper>
+      </div>
     </Section>
   );
 }

@@ -24,5 +24,5 @@ export default defineProduct({
     uk: "Пов’язана сторінка Bio-Rad має локаль US; підтвердьте доступність продукту у Великій Британії.",
   },
   sourceUrl: "https://www.bio-rad.com/en-us/product/liquichek-serum-indices?ID=ODKBM515",
-  catalog: { group: "qc-software", section: "qc" },
+  catalog: { group: "quality-control", section: "internal" },
 });

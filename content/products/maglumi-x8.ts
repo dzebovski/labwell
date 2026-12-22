@@ -24,5 +24,5 @@ export default defineProduct({
     uk: "Автоматизований аналізатор CLIA для середніх і великих лабораторій: до 600 тестів на годину на модуль і масштабовані конфігурації.",
   },
   sourceUrl: "https://www.snibe.com/en/product/CLIA_analyzer/40.html",
-  catalog: { group: "equipment", section: "clia" },
+  catalog: { group: "immunoassay", section: "equipment" },
 });

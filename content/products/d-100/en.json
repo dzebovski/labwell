@@ -9,8 +9,7 @@
   },
   "T1_breadcrumbs": [
     "Home",
-    "Products",
-    "Laboratory equipment",
+    "Clinical directions",
     "Diabetes",
     "D-100"
   ],
@@ -53,7 +52,6 @@
   "T4_specs": {
     "show": true,
     "h2": "D-100 specifications",
-    "caption": "According to the manufacturer",
     "rows": [
       {
         "label": "Throughput",
@@ -88,7 +86,7 @@
       {
         "icon": "refresh-cw",
         "h3": "Continuous sample processing",
-        "text": "Buffer can be replaced while the system is running, helping the laboratory maintain a continuous testing workflow. According to the manufacturer, the software automatically reviews and flags results for easier review."
+        "text": "Buffer can be replaced while the system is running, helping the laboratory maintain a continuous testing workflow. The software automatically reviews and flags results for easier review."
       },
       {
         "icon": "scan-line",
@@ -98,7 +96,7 @@
       {
         "icon": "thermometer",
         "h3": "Defined operating conditions",
-        "text": "Manufacturer-specified temperature and humidity ranges help a laboratory assess installation requirements in advance. Power and storage requirements are listed in the specifications."
+        "text": "Defined temperature and humidity ranges help a laboratory assess installation requirements in advance. Power and storage requirements are listed in the specifications."
       },
       {
         "icon": "ruler",
@@ -153,8 +151,8 @@
       }
     ],
     "cta": {
-      "label": "Send an item request",
-      "href": "#contact"
+      "label": "All reagents for D-100",
+      "href": "/products/d-100-reagents"
     }
   },
   "T7_storage": {
@@ -162,12 +160,23 @@
   },
   "T8_related": {
     "show": true,
-    "h2": "Other Bio-Rad systems for HbA1c",
+    "h2": "Reagents and other systems",
     "cards": [
       {
+        "eyebrow": "Bio-Rad · Reagents",
+        "title": "Reagents for D-100",
+        "href": "/products/d-100-reagents"
+      },
+      {
         "eyebrow": "Bio-Rad · HPLC",
-        "title": "VARIANT II TURBO",
-        "href": "/products/variant-ii-turbo"
+        "title": "D-10",
+        "href": "/products/d-10",
+        "facts": [
+          [
+            "HbA1c test time",
+            "3 min"
+          ]
+        ]
       }
     ]
   },

@@ -1,15 +1,21 @@
 /* Template D: a group or direction page of the catalog. Mobile-first; tokens come from app/globals.css. */
 
-/* ---------- Hero ---------- */
+/* ---------- Hero: lies on the page background; the element also carries the shared card class ---------- */
 
 .hero {
-  padding: var(--space-2) clamp(var(--space-4), 4vw, var(--space-10)) clamp(var(--space-6), 4vw, var(--space-10));
+  padding: 0 0 var(--section-bottom);
+}
+
+main > .hero {
+  background: none;
+  border: 0;
+  border-radius: 0;
 }
 
 .heroGrid {
   display: grid;
   gap: var(--space-5);
-  margin-top: var(--space-2);
+  margin-top: var(--space-6);
 }
 
 .heroCopy {
@@ -43,20 +49,20 @@
 .h1 {
   margin: 0;
   color: var(--color-text-primary);
-  font-size: clamp(1.875rem, 4.4vw, 3rem);
+  font-size: var(--text-h1-size);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  letter-spacing: var(--text-h1-tracking);
+  line-height: var(--text-h1-line);
   text-wrap: balance;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .lead {
   max-width: 45rem;
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: clamp(1rem, 2vw, 1.1875rem);
-  line-height: 1.58;
+  font-size: var(--text-body-lg-size);
+  line-height: var(--text-body-lg-line);
 }
 
 .cta {
@@ -65,27 +71,24 @@
   justify-content: center;
   gap: var(--space-2);
   min-height: var(--control-lg);
-  padding: 0 1.125rem;
-  color: var(--color-brand-700);
-  font-size: 0.9375rem;
+  padding: 0 1.375rem;
+  color: white;
   font-weight: 600;
   text-decoration: none;
-  background: var(--color-surface);
-  border: 1px solid var(--color-brand-300);
+  background: var(--color-brand-600);
+  border: 1px solid var(--color-brand-600);
   border-radius: var(--radius-control);
-  transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
 .cta:hover {
-  color: var(--color-brand-800);
-  background: var(--color-brand-50);
+  background: var(--color-brand-700);
 }
 
 /* ---------- Lists ---------- */
 
 .count {
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
 }
 
 .list {
@@ -103,8 +106,8 @@
 
 .filterLabel {
   margin-right: var(--space-1);
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
 }
 
 .chip {
@@ -112,32 +115,25 @@
   padding: 0 var(--space-4);
   color: var(--color-text-primary);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-round);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
   cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard);
 }
 
 .chip:hover {
-  border-color: var(--color-brand-300);
+  border-color: var(--color-brand-700);
+  box-shadow: var(--hover-frame);
 }
 
 .chip[aria-pressed="true"] {
-  color: white;
-  background: var(--color-brand-600);
-  border-color: var(--color-brand-600);
-}
-
-.chip:focus-visible,
-.cta:focus-visible,
-.stretch:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  color: var(--color-brand-700);
+  font-weight: 700;
+  background: var(--color-brand-50);
+  border-color: var(--color-brand-700);
+  box-shadow: inset 0 -3px 0 var(--color-brand-700);
 }
 
 /* A card is one link: the title link covers the whole card (its text stays the accessible name). */
@@ -164,7 +160,7 @@
 .banners,
 .directions {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -190,24 +186,21 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  transition:
-    border-color var(--duration-fast) var(--ease-standard),
-    box-shadow var(--duration-fast) var(--ease-standard);
 }
 
 .tile:hover,
 .wide:hover,
 .directionCard:hover,
 .banner:hover {
-  border-color: var(--color-brand-300);
-  box-shadow: var(--shadow-card);
+  border-color: var(--color-brand-700);
+  box-shadow: var(--hover-frame);
 }
 
 .tile:has(.stretch:focus-visible),
 .wide:has(.stretch:focus-visible),
 .directionCard:has(.stretch:focus-visible),
 .banner:has(.stretch:focus-visible) {
-  outline: 2px solid var(--color-focus);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -229,8 +222,8 @@
 .directionMedia {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(160deg, #f7fafb 0%, #e6eef2 100%);
-  border: 1px solid var(--color-surface-subtle);
+  background: var(--color-surface);
+  border: 0 solid var(--color-border);
 }
 
 .tileMedia {
@@ -242,8 +235,6 @@
 .photo {
   object-fit: contain;
   padding: var(--space-2);
-  /* Photos on a white background melt into the frame; photos with a transparent one are not affected. */
-  mix-blend-mode: multiply;
 }
 
 .photoEmpty {
@@ -268,8 +259,23 @@
   overflow-wrap: anywhere;
 }
 
+.tileTitle,
+.wideTitle,
+.directionTitle {
+  color: var(--color-brand-700);
+}
+
+.tile:hover .tileTitle,
+.wide:hover .wideTitle,
+.banner:hover .bannerTitle,
+.directionCard:hover .directionTitle a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
 .tileTitle {
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -277,9 +283,9 @@
 .tileType,
 .wideType {
   margin: 0;
-  color: var(--color-text-muted);
-  font-size: 0.8125rem;
-  line-height: 1.4;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.5rem;
 }
 
 .tileFacts,
@@ -294,19 +300,23 @@
   display: flex;
   flex-direction: row-reverse;
   justify-content: flex-end;
-  gap: var(--space-1);
+  gap: 0.375rem;
   min-width: 0;
-  font-size: 0.8125rem;
+  font-size: 1rem;
 }
 
 .factLabel {
+  min-width: 0;
   color: var(--color-text-secondary);
+  overflow-wrap: break-word;
 }
 
 .factValue {
+  flex: none;
+  max-width: 60%;
   margin: 0;
   color: var(--color-text-primary);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .more {
@@ -315,7 +325,7 @@
   gap: 0.375rem;
   margin-top: var(--space-2);
   color: var(--color-brand-700);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 
@@ -358,21 +368,8 @@
   min-width: 0;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  height: 1.375rem;
-  padding: 0 0.5rem;
-  color: var(--color-brand-700);
-  white-space: nowrap;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  background: var(--color-brand-50);
-  border-radius: var(--radius-round);
-}
-
 .wideTitle {
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -392,17 +389,7 @@
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-5);
-  border-radius: 1rem;
-}
-
-.banner[data-tone="menu"] {
-  color: white;
-  background: var(--color-brand-950);
-  border-color: var(--color-brand-950);
-}
-
-.banner[data-tone="menu"]:hover {
-  border-color: var(--color-brand-400);
+  border-radius: var(--radius-card);
 }
 
 .bannerIcon {
@@ -412,8 +399,9 @@
   width: 3rem;
   height: 3rem;
   color: var(--color-brand-700);
-  background: var(--color-brand-50);
+  background: none;
   border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
 }
 
 .bannerNumber {
@@ -421,6 +409,7 @@
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
+  color: var(--color-brand-700);
 }
 
 .bannerBody {
@@ -431,15 +420,9 @@
 }
 
 .bannerEyebrow {
-  color: var(--color-brand-700);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.banner[data-tone="menu"] .bannerEyebrow {
-  color: var(--color-brand-300);
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
 }
 
 .bannerTitle {
@@ -451,11 +434,7 @@
 .bannerSub {
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: 0.875rem;
-}
-
-.banner[data-tone="menu"] .bannerSub {
-  color: var(--color-brand-200);
+  font-size: 1rem;
 }
 
 .bannerArrow {
@@ -463,33 +442,23 @@
   color: var(--color-brand-700);
 }
 
-.banner[data-tone="menu"] .bannerArrow {
-  color: white;
-}
-
-/* ---------- Direction cards (group page, home) ---------- */
-
-.directions {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.625rem;
-}
+/* ---------- Direction cards: rows on phones, tiles from 48rem ---------- */
 
 .directionCard {
-  grid-template-rows: auto 1fr;
   overflow: hidden;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: center;
 }
 
 .directionMedia {
   height: 6rem;
-  border-width: 0 0 1px;
 }
 
 .directionBody {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  min-height: 4rem;
-  padding: 0.625rem var(--space-3);
+  padding: var(--space-4);
 }
 
 .directionLogos {
@@ -504,13 +473,13 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-2);
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 1.125rem;
+  font-weight: 700;
   line-height: 1.35;
 }
 
 .directionArrow {
-  display: none;
+  display: block;
   flex: none;
   margin-top: 0.125rem;
   color: var(--color-brand-700);
@@ -518,8 +487,8 @@
 
 .directionCount {
   margin: 0;
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
 }
 
 /* ---------- ≥ 48rem ---------- */
@@ -546,7 +515,7 @@
     gap: 0;
     padding: 0;
     overflow: hidden;
-    border-radius: var(--radius-card);
+    align-items: stretch;
   }
 
   .tileMedia {
@@ -563,23 +532,13 @@
   }
 
   .tileTitle {
-    font-size: 1.25rem;
-    line-height: 1.3;
-  }
-
-  .tileType {
-    min-height: 2.625rem;
-    color: var(--color-text-secondary);
-    font-size: 0.875rem;
-    line-height: 1.5;
-  }
-
-  .tile:not([data-media]) .tileType {
-    min-height: 0;
+    font-size: var(--text-h3-size);
+    line-height: var(--text-h3-line);
   }
 
   .tileFacts {
     margin-top: auto;
+    width: 100%;
     gap: 0;
   }
 
@@ -588,13 +547,13 @@
     justify-content: space-between;
     gap: var(--space-3);
     padding: var(--space-2) 0;
-    font-size: 0.875rem;
-    border-top: 1px solid var(--color-surface-subtle);
+    font-size: 1rem;
+    border-top: 1px solid var(--color-border);
   }
 
   .tileFacts .factLabel {
     min-width: 0;
-    color: var(--color-text-muted);
+    color: var(--color-text-secondary);
   }
 
   .tileFacts .factValue {
@@ -639,13 +598,8 @@
   }
 
   .wideTitle {
-    font-size: 1.375rem;
-    line-height: 1.25;
-  }
-
-  .wideType {
-    color: var(--color-text-secondary);
-    font-size: 0.875rem;
+    font-size: var(--text-h3-size);
+    line-height: var(--text-h3-line);
   }
 
   .wideStats {
@@ -661,7 +615,7 @@
     justify-content: flex-end;
     gap: 0.125rem;
     padding-left: var(--space-5);
-    border-left: 1px solid var(--color-surface-subtle);
+    border-left: 1px solid var(--color-border);
   }
 
   .wideStats .factValue {
@@ -672,9 +626,9 @@
 
   .wideStats .factLabel {
     max-width: 14rem;
-    color: var(--color-text-muted);
-    font-size: 0.8125rem;
-    line-height: 1.35;
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    line-height: 1.375rem;
   }
 
   .banner {
@@ -695,25 +649,19 @@
     gap: var(--space-4);
   }
 
+  .directionCard {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
   .directionMedia {
-    height: 9.375rem;
+    height: 11.25rem;
+    border-width: 0 0 1px;
   }
 
   .directionBody {
-    padding: var(--space-4) var(--space-5);
-    gap: var(--space-2);
-  }
-
-  .directionTitle {
-    font-size: 1.125rem;
-  }
-
-  .directionArrow {
-    display: block;
-  }
-
-  .directionCount {
-    font-size: 0.8125rem;
+    padding: var(--space-5);
   }
 }
 
@@ -729,18 +677,6 @@
 
   .heroCopy {
     gap: var(--space-4);
-  }
-
-  .cta {
-    min-height: var(--control-lg);
-    color: white;
-    background: var(--color-brand-600);
-    border-color: var(--color-brand-600);
-  }
-
-  .cta:hover {
-    color: white;
-    background: var(--color-brand-700);
   }
 
   .tiles[data-cols="3"],
@@ -803,12 +739,24 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .directions[data-count="3"] {
+  .directions[data-count="3"],
+  .directions[data-count="6"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .directions[data-count="5"] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .directions[data-count="1"],
   .directions[data-count="2"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Long words of a label ("напівавтоматичної") are split only where the column is narrow. */
+@media (max-width: 47.99rem) {
+  .factLabel {
+    hyphens: auto;
   }
 }

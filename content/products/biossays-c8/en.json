@@ -1,0 +1,197 @@
+{
+  "slug": "biossays-c8",
+  "url": "/products/biossays-c8",
+  "kind": "instrument",
+  "brand": "Snibe",
+  "seo": {
+    "title": "Biossays C8 — Snibe biochemistry analyzer | LabWell",
+    "description": "Biossays C8 is a Snibe biochemistry analyzer for medium and large laboratories: up to 1,600 tests/h and 300 sample positions. Supplied in Ukraine by LabWell."
+  },
+  "T1_breadcrumbs": [
+    "Home",
+    "Clinical directions",
+    "Biochemistry",
+    "Biossays C8"
+  ],
+  "T2_hero": {
+    "brand": "Snibe",
+    "eyebrow": "Automated biochemistry analyzer",
+    "h1": "Biossays C8 — automated biochemistry analyzer",
+    "lead": "A Snibe analyzer for medium and large laboratories. Up to four modules can be combined to increase throughput.",
+    "keyFacts": [
+      {
+        "value": "up to 1,600",
+        "label": "tests per hour"
+      },
+      {
+        "value": "300",
+        "label": "sample positions"
+      },
+      {
+        "value": "up to 144",
+        "label": "reagent positions"
+      }
+    ],
+    "primaryCta": {
+      "label": "Request a consultation",
+      "href": "#contact"
+    },
+    "secondaryCta": {
+      "label": "Specifications",
+      "href": "#specs"
+    },
+    "image": {
+      "alt": "Biossays C8 automated biochemistry analyzer"
+    }
+  },
+  "T3_about": {
+    "show": true,
+    "h2": "What is Biossays C8 and who is it for?",
+    "text": "Biossays C8 is an automated Snibe biochemistry analyzer for medium and large laboratories. One module processes up to 1,600 tests per hour, and a four-module configuration up to 6,400. It can be combined with a decapper module and the MAGLUMI X8 immunoassay analyzer."
+  },
+  "T4_specs": {
+    "show": true,
+    "h2": "Biossays C8 specifications",
+    "rows": [
+      {
+        "label": "Single-module throughput",
+        "value": "up to 1,600 tests/h"
+      },
+      {
+        "label": "Throughput of a 4-module configuration",
+        "value": "up to 6,400 tests/h"
+      },
+      {
+        "label": "Sample positions",
+        "value": "300"
+      },
+      {
+        "label": "Reagent positions",
+        "value": "up to 144"
+      },
+      {
+        "label": "Reaction cuvettes",
+        "value": "362 permanent quartz cuvettes"
+      },
+      {
+        "label": "Reaction module temperature",
+        "value": "37 ± 0.2 °C"
+      },
+      {
+        "label": "ISE module electrodes",
+        "value": "K⁺, Na⁺, Cl⁻, iCa²⁺, pH and a reference electrode"
+      }
+    ]
+  },
+  "T5_benefits": {
+    "show": true,
+    "h2": "Benefits of Biossays C8",
+    "items": [
+      {
+        "icon": "combine",
+        "h3": "Scalable throughput",
+        "text": "Four combined modules process up to 6,400 tests per hour, so the configuration can match the laboratory workload."
+      },
+      {
+        "icon": "test-tubes",
+        "h3": "Permanent quartz cuvettes",
+        "text": "The 362 quartz cuvettes are maintenance-free."
+      },
+      {
+        "icon": "droplet",
+        "h3": "Lower carry-over risk",
+        "text": "The mixer is washed independently and its speed can be set for each assay. Warm water, acid and alkaline solutions are dispensed automatically for washing."
+      },
+      {
+        "icon": "layout-panel",
+        "h3": "Easy reagent replacement",
+        "text": "Two reagent disks load from the front, and an auxiliary display assists with reagent replacement."
+      }
+    ]
+  },
+  "T6_items": {
+    "show": false
+  },
+  "T7_storage": {
+    "show": false
+  },
+  "T8_related": {
+    "show": true,
+    "testMenu": {
+      "h2": "Snibe biochemistry test menu",
+      "title": "Snibe biochemistry test menu",
+      "text": "The Snibe menu contains 114 biochemistry tests in 13 groups. Ask a manager which tests apply to a specific model.",
+      "cta": {
+        "label": "View the test menu",
+        "href": "/test-menus/snibe-biochemistry-test-menu"
+      },
+      "bigNumber": {
+        "value": "114",
+        "label": "tests in the menu"
+      }
+    },
+    "models": {
+      "h2": "Another Snibe biochemistry analyzer",
+      "allLink": {
+        "label": "All biochemistry products",
+        "href": "/clinical-directions/biochemistry"
+      },
+      "cards": [
+        {
+          "eyebrow": "Snibe · Biochemistry",
+          "title": "Biossays 240 Plus",
+          "href": "/products/biossays-240-plus",
+          "facts": [
+            [
+              "Throughput",
+              "up to 240 tests/h"
+            ],
+            [
+              "Reusable cuvettes",
+              "80"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "T9_documents": {
+    "show": false
+  },
+  "T10_faq": {
+    "show": true,
+    "h2": "Questions and answers about Biossays C8",
+    "items": [
+      {
+        "q": "What is the throughput of Biossays C8?",
+        "a": "One module processes up to 1,600 tests per hour, and a four-module configuration up to 6,400."
+      },
+      {
+        "q": "Which laboratories is Biossays C8 suitable for?",
+        "a": "Medium and large laboratories. The configuration is selected to match the testing workload."
+      },
+      {
+        "q": "How many samples and reagents can be loaded?",
+        "a": "The instrument has 300 sample positions and up to 144 reagent positions."
+      },
+      {
+        "q": "Can Biossays C8 be combined with an immunoassay analyzer?",
+        "a": "Yes, Biossays C8 can be combined with MAGLUMI X8. It can also connect to a laboratory automation system; ask a manager about the options for your project."
+      },
+      {
+        "q": "Who supplies and maintains Biossays C8 in Ukraine?",
+        "a": "LabWell is an official Snibe distributor in Ukraine. It helps select the most effective solution for your needs and provides supply, installation, staff training, warranty and post-warranty maintenance, and application support."
+      }
+    ]
+  },
+  "T11_labwell": {
+    "show": true,
+    "use": "shared.labwell.items"
+  },
+  "T12_contact": {
+    "show": true,
+    "h2": "Request a consultation about Biossays C8",
+    "text": "Tell us about your testing workload and required assays, and we will help assess whether Biossays C8 suits your laboratory.",
+    "messagePrefill": "I am interested in Biossays C8. "
+  }
+}

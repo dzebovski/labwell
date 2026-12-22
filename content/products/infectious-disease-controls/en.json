@@ -9,7 +9,7 @@
   },
   "T1_breadcrumbs": [
     "Home",
-    "Products",
+    "Clinical directions",
     "Quality control",
     "Infectious disease controls"
   ],
@@ -105,7 +105,6 @@
         "name": "VIROTROL III"
       }
     ],
-    "footnote": "Catalog numbers are from the official Bio-Rad catalog. Pack sizes were not collected.",
     "cta": {
       "label": "Request ordering information",
       "href": "#contact"

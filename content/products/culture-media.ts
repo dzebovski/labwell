@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -20,5 +21,6 @@ export default defineProduct({
     uk: "Живильні середовища Bio-Rad: хромогенне UriSelect4 і Columbia Agar з овечою кров’ю — готові чашки по 90 мм та сухі середовища. Постачання в Україні — LabWell.",
   },
   sourceUrl: "https://www.bio-rad.com/en-uk/category/microbiology-testing?ID=M4SXK915",
+  // Колишнє місце в меню: group "reagents".
   catalog: { group: "reagents" },
 });

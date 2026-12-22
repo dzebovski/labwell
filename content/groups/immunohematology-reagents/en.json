@@ -5,23 +5,22 @@
   "brand": "Bio-Rad",
   "seo": {
     "title": "Bio-Rad immunohematology reagents | LabWell",
-    "description": "Bio-Rad immunohematology reagents for gel and tube testing: ID-Cards, test cells and supporting solutions. Selection and supply in Ukraine by LabWell."
+    "description": "Bio-Rad immunohematology reagents: ABO/D grouping, phenotyping, DAT, antibody screening, reagent red cells and controls. Supplied in Ukraine by LabWell."
   },
   "G1_hero": {
     "breadcrumbs": [
       "Home",
-      "Products",
-      "Reagents and tests",
+      "Clinical directions",
       "Immunohematology",
       "Immunohematology reagents"
     ],
-    "eyebrow": "Bio-Rad · Blood typing and screening",
+    "eyebrow": "Bio-Rad · Gel and tube testing",
     "h1": "Bio-Rad reagents for immunohematology testing",
-    "lead": "Bio-Rad immunohematology reagents are product ranges for blood typing, antibody screening and identification. They cover gel and tube testing, ID-Cards, test cells and supporting solutions for manual and automated workflows.",
+    "lead": "ID-Cards, reagent red cells and solutions for gel testing, grouped by test: from blood grouping to antibody identification. Tube testing reagents are listed separately.",
     "keyFacts": [
       {
-        "value": "3 ranges",
-        "label": "on one page"
+        "value": "9 categories",
+        "label": "of gel testing reagents"
       },
       {
         "value": "2 methods",
@@ -33,7 +32,7 @@
       "href": "#contact"
     },
     "secondaryCta": {
-      "label": "View product ranges",
+      "label": "View categories",
       "href": "#lines"
     },
     "image": {
@@ -45,59 +44,97 @@
   },
   "G2_sections": {
     "show": true,
-    "h2": "Reagent ranges",
+    "h2": "Reagent categories",
     "items": [
       {
         "anchor": "gel-testing",
-        "title": "Gel Testing",
-        "text": "ID-Cards, test sera and red-cell test panels for gel agglutination.",
+        "title": "ABO/D blood grouping",
+        "text": "Monoclonal ID-Cards for ABO and RhD typing.",
         "href": "#gel-testing"
       },
       {
-        "anchor": "tube-testing",
-        "title": "Tube Testing",
-        "text": "Seraclone monoclonal reagents for ABO antigen and subgroup typing.",
-        "href": "#tube-testing"
+        "anchor": "titration",
+        "title": "Titration",
+        "text": "A medium for determining antibody titers in patient and donor samples.",
+        "href": "#titration"
+      },
+      {
+        "anchor": "rh-k-phenotyping",
+        "title": "Rh/K phenotyping",
+        "text": "Monoclonal ID-Cards for the Rh phenotype and K antigen.",
+        "href": "#rh-k-phenotyping"
+      },
+      {
+        "anchor": "extended-phenotyping",
+        "title": "Extended phenotyping",
+        "text": "ID-Cards and test sera for antigens of other systems.",
+        "href": "#extended-phenotyping"
+      },
+      {
+        "anchor": "dat-testing",
+        "title": "Direct antiglobulin test (DAT)",
+        "text": "Poly- and monospecific ID-Cards for the direct antiglobulin test.",
+        "href": "#dat-testing"
+      },
+      {
+        "anchor": "antibody-screening",
+        "title": "Antibody screening and identification",
+        "text": "ID-Cards for detecting and identifying antibodies.",
+        "href": "#antibody-screening"
       },
       {
         "anchor": "ih-systems-reagents",
-        "title": "IH-System Reagents",
-        "text": "An overview of reagents, test cells, ID-Cards and solutions for manual and automated systems.",
+        "title": "Reagent red blood cells",
+        "text": "Cells for reverse grouping, screening and identification.",
         "href": "#ih-systems-reagents"
+      },
+      {
+        "anchor": "miscellaneous-solutions",
+        "title": "Miscellaneous solutions",
+        "text": "Diluents and solutions for working with red cells.",
+        "href": "#miscellaneous-solutions"
+      },
+      {
+        "anchor": "quality-control",
+        "title": "Quality control",
+        "text": "Control materials for blood group serology.",
+        "href": "#quality-control"
+      },
+      {
+        "anchor": "tube-testing",
+        "title": "Tube testing reagents",
+        "text": "Seraclone monoclonal reagents for tube or slide testing.",
+        "href": "#tube-testing"
       }
     ]
   },
   "G3_items": {
     "show": true,
-    "eyebrow": "Product ranges",
-    "h2": "Reagents for different workflows",
+    "eyebrow": "Categories",
+    "h2": "Reagents by type of test",
     "items": [
       {
+        "productSlug": "blood-grouping-abo-d",
         "anchor": "gel-testing",
-        "productSlug": "gel-testing",
         "eyebrow": "Gel testing",
-        "h3": "Gel Testing",
-        "text": "Gel Testing is Bio-Rad's immunohematology range for gel agglutination testing with ID-Cards. It includes cards, test sera and red-cell test panels for antigen typing, antibody screening and identification.",
-        "image": {
-          "alt": "Bio-Rad ID gel card and reagent for immunohematology testing"
-        },
+        "h3": "ABO/D blood grouping",
+        "text": "ID-Cards with monoclonal antibodies for ABO and RhD blood grouping. There are cards for patients, donors and newborns, cards with reverse grouping and cards combined with the direct antiglobulin test.",
         "keyFacts": [
           {
-            "value": "ID-Cards",
-            "label": "for antigen typing and antiglobulin testing"
+            "value": "ABO + RhD",
+            "label": "in one procedure"
           },
           {
-            "value": "6 microtubes",
-            "label": "with anti-IgG and anti-C3d in the LISS/Coombs card"
-          },
-          {
-            "value": "7 weeks",
-            "label": "ID-DiaCell I-II-III stability"
+            "value": "3 groups",
+            "label": "patients, donors, newborns"
           }
         ],
+        "image": {
+          "alt": "ID-Cards for ABO/D blood grouping"
+        },
         "ordering": {
           "show": true,
-          "h3": "Gel Testing order items",
+          "h3": "Items to order",
           "columns": [
             "Catalog number",
             "Name",
@@ -105,24 +142,439 @@
           ],
           "rows": [
             {
+              "catalogNumber": "001234",
+              "name": "DiaClon ABO/D + Reverse Grouping (Id-n°: 50092)",
+              "packSize": "48 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "001324",
+              "name": "DiaClon ABO/D (Id-n°: 50481)",
+              "packSize": "48 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "001344",
+              "name": "DiaClon ABO/D + DAT (Id-n°: 50492)",
+              "packSize": "48 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "001044",
+              "name": "DiaClon ABO/Rh for Patients (Id-n°: 50012)",
+              "packSize": "48 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "001037",
+              "name": "DiaClon ABO/Rh for Donors (Id-n°: 51011)",
+              "packSize": "48 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "001027",
+              "name": "DiaClon ABO/Rh for Newborns DVI- (Id-n°: 50071)",
+              "packSize": "48 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "001254",
+              "name": "DiaClon ABD-Confirmation for Patients (Id-n°: 50053)",
+              "packSize": "96 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "001134",
+              "name": "DiaClon ABD-Confirmation for Donors (Id-n°: 51051)",
+              "packSize": "96 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "001811",
+              "name": "Anti-A1 Absorbed",
+              "packSize": "72 tests, 1 × 12"
+            },
+            {
+              "catalogNumber": "001911",
+              "name": "DiaClon Anti-H",
+              "packSize": "72 tests, 1 × 12"
+            },
+            {
+              "catalogNumber": "007531",
+              "name": "ID-DiaClon Anti-D (Id-n°: 09410)",
+              "packSize": "100 tests, 1 × 5 mL"
+            },
+            {
+              "catalogNumber": "001451",
+              "name": "ID-Partial RhD Typing Set (Id-n°: 46170)",
+              "packSize": "12 tests"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about reagents",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "titration",
+        "anchor": "titration",
+        "eyebrow": "Gel testing",
+        "h3": "Titration",
+        "text": "A standardized medium for diluting patient and donor samples when determining antibody titers. With the ID-Titration Rack it is used on an automated system, and the solution also suits manual work.",
+        "keyFacts": [
+          {
+            "value": "2 options",
+            "label": "automated or manual"
+          }
+        ],
+        "image": {
+          "alt": "Antibody titration solution and rack"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Items to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "009360",
+              "name": "ID-Titration Solution (Id-n°: 05780)",
+              "packSize": "10 × 10 mL"
+            },
+            {
+              "catalogNumber": "009390",
+              "name": "ID-Titration Rack (Id-n°: 05770)",
+              "packSize": "10 racks of 60 wells"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about reagents",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "rh-k-phenotyping",
+        "anchor": "rh-k-phenotyping",
+        "eyebrow": "Gel testing",
+        "h3": "Rh/K phenotyping",
+        "text": "ID-Cards with monoclonal antibodies that determine the full Rh phenotype together with the K antigen. A separate card version adds the Cw antigen.",
+        "keyFacts": [
+          {
+            "value": "Rh + K",
+            "label": "full phenotype on one card"
+          },
+          {
+            "value": "+ Cw",
+            "label": "in the extended card version"
+          }
+        ],
+        "image": {
+          "alt": "ID-Card for Rh/K phenotyping"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Items to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "002124",
+              "name": "DiaClon Rh-Subgroups + K (Id-n°: 50110)",
+              "packSize": "48 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "002134",
+              "name": "DiaClon Rh-Subgroups + Cw + K (Id-n°: 52000)",
+              "packSize": "48 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "002224",
+              "name": "DiaClon Rh + K Pheno II (Id-n°: 50710)",
+              "packSize": "48 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "001711",
+              "name": "Control Card A (Id-n°: 52020)",
+              "packSize": "12 profiles, 1 × 12"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about reagents",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "gel-testing",
+        "anchor": "extended-phenotyping",
+        "eyebrow": "Gel testing",
+        "h3": "Extended phenotyping",
+        "text": "ID-Cards and test sera for antigens of other blood group systems: MNS, Kidd, Kell, Lewis, Lutheran and others. Cards with monoclonal antibodies are ready to use, with no added antisera.",
+        "keyFacts": [
+          {
+            "value": "Profile",
+            "label": "several antigens on one card"
+          },
+          {
+            "value": "Single",
+            "label": "cards for one antigen"
+          }
+        ],
+        "image": {
+          "alt": "Gel ID-Card and test serum for s antigen typing"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Items to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "12019315",
+              "name": "DiaClon Antigen Profile I (Id-n°: 50373)",
+              "packSize": "12 profiles, 1 × 12"
+            },
+            {
+              "catalogNumber": "001321",
+              "name": "DiaClon Anti-Cw (Id-n°: 52010)",
+              "packSize": "12 profiles, 1 × 12"
+            },
+            {
+              "catalogNumber": "006051",
+              "name": "DiaClon Anti-Jka/Jkb (Id-n°: 51250)",
+              "packSize": "24 tests, 1 × 12"
+            },
+            {
+              "catalogNumber": "006011",
+              "name": "DiaClon Anti-M/N (Id-n°: 51210)",
+              "packSize": "24 tests, 1 × 12"
+            },
+            {
+              "catalogNumber": "007251",
+              "name": "Anti-k (Id-n°: 50260)",
+              "packSize": "72 tests, 1 × 12"
+            },
+            {
+              "catalogNumber": "007130",
+              "name": "ID-Card S (Id-n°: 50330)",
+              "packSize": "72 tests, 1 × 12"
+            },
+            {
+              "catalogNumber": "007132",
+              "name": "Test serum ID-Anti-S (Id-n°: 09010)",
+              "packSize": "90 tests, 1 × 5 mL"
+            },
+            {
               "catalogNumber": "007140",
-              "name": "ID-Card s: 6 x s (Id-n°: 50340)",
+              "name": "ID-Card s (Id-n°: 50340)",
               "packSize": "72 tests, 1 × 12"
             },
             {
               "catalogNumber": "007142",
               "name": "Test serum ID-Anti-s (Id-n°: 09110)",
               "packSize": "90 tests, 1 × 5 mL"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about reagents",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "dat-testing",
+        "anchor": "dat-testing",
+        "eyebrow": "Gel testing",
+        "h3": "Direct antiglobulin test (DAT)",
+        "text": "Polyspecific and monospecific ID-Cards for the direct antiglobulin test. DC-Screening and DAT IgG cards help clarify a positive result, and DiaCidel solution is used for acid elution of antibodies.",
+        "keyFacts": [
+          {
+            "value": "IgG + C3d",
+            "label": "in the LISS/Coombs card"
+          },
+          {
+            "value": "IgG1 / IgG3",
+            "label": "subclass differentiation"
+          }
+        ],
+        "image": {
+          "alt": "ID-Cards for the direct antiglobulin test"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Items to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "004014",
+              "name": "LISS/Coombs (Id-n°: 50531)",
+              "packSize": "288 profiles, 4 × 12"
             },
             {
-              "catalogNumber": "004043",
-              "name": "IgG subclasses (Id-n°: 50890)",
+              "catalogNumber": "004024",
+              "name": "Coombs Anti-IgG (Id-n°: 50540)",
+              "packSize": "288 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "004851",
+              "name": "DC-Screening I (Id-n°: 50830)",
               "packSize": "12 profiles, 1 × 12"
             },
             {
-              "catalogNumber": "007251",
-              "name": "6 x k (Id-n°: 50260)",
-              "packSize": "72 tests, 1 × 12"
+              "catalogNumber": "004831",
+              "name": "DC-Screening II (Id-n°: 50560)",
+              "packSize": "24 profiles, 1 × 12"
+            },
+            {
+              "catalogNumber": "004033",
+              "name": "DAT IgG-Dilution (Id-n°: 50870)",
+              "packSize": "12 profiles, 1 × 12"
+            },
+            {
+              "catalogNumber": "004043",
+              "name": "DAT IgG1/IgG3 (Id-n°: 50890)",
+              "packSize": "12 profiles, 1 × 12"
+            },
+            {
+              "catalogNumber": "108230",
+              "name": "DiaCidel (Id-n°: 45630)",
+              "packSize": "10 tests"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about reagents",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "antibody-screening",
+        "anchor": "antibody-screening",
+        "eyebrow": "Gel testing",
+        "h3": "Antibody screening and identification",
+        "text": "ID-Cards for detecting and identifying antibodies by the indirect antiglobulin test and in enzyme and saline media. They are also used for compatibility testing.",
+        "keyFacts": [
+          {
+            "value": "IAT and enzyme test",
+            "label": "on one DiaScreen card"
+          },
+          {
+            "value": "Crossmatch",
+            "label": "DiaClon Complete Crossmatch card"
+          }
+        ],
+        "image": {
+          "alt": "ID-Cards for antibody screening and identification"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Items to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "004704",
+              "name": "DiaScreen (Id-n°: 50571)",
+              "packSize": "48 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "004614",
+              "name": "DiaClon Complete Crossmatch (Id-n°: 50601)",
+              "packSize": "48 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "004014",
+              "name": "LISS/Coombs (Id-n°: 50531)",
+              "packSize": "288 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "004024",
+              "name": "Coombs Anti-IgG (Id-n°: 50540)",
+              "packSize": "288 profiles, 4 × 12"
+            },
+            {
+              "catalogNumber": "005014",
+              "name": "NaCl, Enzyme Test and Cold Agglutinins (Id-n°: 50520)",
+              "packSize": "288 profiles, 4 × 12"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about reagents",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "ih-systems-reagents",
+        "anchor": "ih-systems-reagents",
+        "eyebrow": "Gel testing",
+        "h3": "Reagent red blood cells",
+        "text": "Ready-to-use human red cell suspensions for ABO reverse grouping, antibody screening and identification. There are sets for patients, donors and screening after anti-D prophylaxis.",
+        "keyFacts": [
+          {
+            "value": "ID-DiaCell",
+            "label": "antibody screening and reverse grouping"
+          },
+          {
+            "value": "ID-DiaPanel",
+            "label": "11 vials for antibody identification"
+          }
+        ],
+        "image": {
+          "alt": "ID-DiaCell I-II-III reagents"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Items to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "003624",
+              "name": "ID-DiaCell ABO, A1 + B (Id-n°: 45092)",
+              "packSize": "200 tests, 2 × 10 mL"
+            },
+            {
+              "catalogNumber": "003613",
+              "name": "ID-DiaCell I-II (Id-n°: 45151)",
+              "packSize": "200 tests, 2 × 10 mL"
             },
             {
               "catalogNumber": "004310",
@@ -135,19 +587,212 @@
               "packSize": "200 tests, 3 × 10 mL"
             },
             {
+              "catalogNumber": "003630",
+              "name": "ID-DiaCell Pool (Id-n°: 06070)",
+              "packSize": "200 tests, 1 × 10 mL"
+            },
+            {
+              "catalogNumber": "004316",
+              "name": "ID-DiaScreen (Id-n°: 45070)",
+              "packSize": "200 tests, 6 × 10 mL"
+            },
+            {
               "catalogNumber": "004330",
               "name": "ID-DiaScreen Prophylax (Id-n°: 45660)",
               "packSize": "100 tests, 6 × 5 mL"
+            },
+            {
+              "catalogNumber": "004114",
+              "name": "ID-DiaPanel (Id-n°: 45161)",
+              "packSize": "80 tests, 11 × 4 mL"
+            },
+            {
+              "catalogNumber": "004214",
+              "name": "ID-DiaPanel-P (Id-n°: 45171)",
+              "packSize": "80 tests, 11 × 4 mL"
+            },
+            {
+              "catalogNumber": "004414",
+              "name": "ID-DiaPanel Plus 6 (Id-n°: 45670)",
+              "packSize": "80 tests, 6 × 4 mL"
             }
-          ],
-          "footnote": "Selected items from the official Bio-Rad catalog are shown."
+          ]
         },
         "cta": {
-          "label": "Ask about Gel Testing",
+          "label": "Ask about reagents",
           "href": "#contact"
         },
         "backLink": {
-          "label": "↑ Back to product ranges",
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "miscellaneous-solutions",
+        "anchor": "miscellaneous-solutions",
+        "eyebrow": "Gel testing",
+        "h3": "Miscellaneous solutions",
+        "text": "Diluents for red cell suspensions, cell wash and stabilization solutions, papain and albumin. ID-Diluent comes in bottles and in racks for analyzers.",
+        "keyFacts": [
+          {
+            "value": "2 diluents",
+            "label": "with bromelin or low ionic strength"
+          }
+        ],
+        "image": {
+          "alt": "Solutions for the ID-System"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Items to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "009160",
+              "name": "ID-Diluent 1 (Id-n°: 05751)",
+              "packSize": "2 × 100 mL"
+            },
+            {
+              "catalogNumber": "009260",
+              "name": "ID-Diluent 2 (Id-n°: 05761)",
+              "packSize": "2 × 100 mL"
+            },
+            {
+              "catalogNumber": "009280",
+              "name": "ID-Diluent 2 (Id-n°: 05761)",
+              "packSize": "1 × 500 mL"
+            },
+            {
+              "catalogNumber": "009190",
+              "name": "ID-Diluent 1 rack for IH-Analyzers (Id-n°: 05751)",
+              "packSize": "10 racks, 60 × 700 μL"
+            },
+            {
+              "catalogNumber": "009290",
+              "name": "ID-Diluent 2 rack for IH-Analyzers (Id-n°: 05761)",
+              "packSize": "10 racks, 60 × 700 μL"
+            },
+            {
+              "catalogNumber": "005650",
+              "name": "ID-CellStab (Id-n°: 05740)",
+              "packSize": "1 × 500 mL"
+            },
+            {
+              "catalogNumber": "005550",
+              "name": "ID-CellWash-P (Id-n°: 05710)",
+              "packSize": "1 × 500 mL"
+            },
+            {
+              "catalogNumber": "005510",
+              "name": "ID-Papain (Id-n°: 06311)",
+              "packSize": "1 × 10 mL"
+            },
+            {
+              "catalogNumber": "105519",
+              "name": "Bovine Albumin 6% (Id-n°: 13030)",
+              "packSize": "1 × 10 mL"
+            },
+            {
+              "catalogNumber": "105500",
+              "name": "Anti-D Reference Reagent (Id-n°: 13010)",
+              "packSize": "6 × 0.5 mL"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about reagents",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "ih-quality-control",
+        "anchor": "quality-control",
+        "eyebrow": "Gel testing",
+        "h3": "Quality control",
+        "text": "Control materials for blood group serology. IH-QC Modular System consists of eight tubes with red cell suspensions that are combined to suit the laboratory. ID-Internal Quality Control contains both red cells and sera.",
+        "keyFacts": [
+          {
+            "value": "8 tubes",
+            "label": "in the IH-QC modular system"
+          },
+          {
+            "value": "5 + 3",
+            "label": "red cells and sera in ID-Internal QC"
+          }
+        ],
+        "image": {
+          "alt": "Immunohematology control materials"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Items to order",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "009321",
+              "name": "IH-QC 1 (Id-n°: 08710)",
+              "packSize": "4 × 6 mL"
+            },
+            {
+              "catalogNumber": "009322",
+              "name": "IH-QC 2 (Id-n°: 08720)",
+              "packSize": "4 × 6 mL"
+            },
+            {
+              "catalogNumber": "009323",
+              "name": "IH-QC 3 (Id-n°: 08730)",
+              "packSize": "4 × 6 mL"
+            },
+            {
+              "catalogNumber": "009324",
+              "name": "IH-QC 4 (Id-n°: 08740)",
+              "packSize": "4 × 6 mL"
+            },
+            {
+              "catalogNumber": "009325",
+              "name": "IH-QC 5 (Id-n°: 08750)",
+              "packSize": "4 × 6 mL"
+            },
+            {
+              "catalogNumber": "009326",
+              "name": "IH-QC 6 (Id-n°: 08760)",
+              "packSize": "1 × 6 mL"
+            },
+            {
+              "catalogNumber": "009327",
+              "name": "IH-QC 7 (Id-n°: 08770)",
+              "packSize": "1 × 6 mL"
+            },
+            {
+              "catalogNumber": "009328",
+              "name": "IH-QC 8 (Id-n°: 08780)",
+              "packSize": "1 × 6 mL"
+            },
+            {
+              "catalogNumber": "009925",
+              "name": "ID-Internal Quality Control (Id-n°: 45341)",
+              "packSize": "80 tests: 5 × 4 mL and 3 × 3 mL"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about reagents",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
           "href": "#lines"
         }
       },
@@ -155,7 +800,7 @@
         "anchor": "tube-testing",
         "productSlug": "tube-testing",
         "eyebrow": "Tube testing",
-        "h3": "Tube Testing",
+        "h3": "Tube testing reagents",
         "text": "Tube Testing is Bio-Rad's range of reagents for immunohematology testing in tubes. Seraclone monoclonal reagents are used to determine ABO antigens and subgroups on human red blood cells by tube or slide testing.",
         "image": {
           "alt": "Bio-Rad reagents for tube blood grouping"
@@ -218,84 +863,14 @@
               "name": "Seraclone Anti-H (H1) - clones A46/B.B10",
               "packSize": "5 mL"
             }
-          ],
-          "footnote": "Selected items from the official Bio-Rad catalog are shown."
+          ]
         },
         "cta": {
           "label": "Ask about Tube Testing",
           "href": "#contact"
         },
         "backLink": {
-          "label": "↑ Back to product ranges",
-          "href": "#lines"
-        }
-      },
-      {
-        "anchor": "ih-systems-reagents",
-        "productSlug": "ih-systems-reagents",
-        "eyebrow": "IH system reagents",
-        "h3": "IH-System Reagents",
-        "text": "IH-System Reagents is an overview range of Bio-Rad products for immunohematology testing in manual and automated systems using ID-Cards. It covers gel and tube testing reagents, test cells, ID-Cards and supporting solutions.",
-        "image": {
-          "alt": "ID-DiaCell I-II-III reagents for Bio-Rad IH systems"
-        },
-        "keyFacts": [
-          {
-            "value": "2 formats",
-            "label": "manual and automated systems"
-          },
-          {
-            "value": "ID-Cards",
-            "label": "Bio-Rad system format"
-          },
-          {
-            "value": "5 items",
-            "label": "in the representative list"
-          }
-        ],
-        "ordering": {
-          "show": true,
-          "h3": "IH-System Reagents order items",
-          "columns": [
-            "Catalog number",
-            "Name",
-            "Pack size"
-          ],
-          "rows": [
-            {
-              "catalogNumber": "009260",
-              "name": "ID-Diluent 2",
-              "packSize": "2 × 100 mL"
-            },
-            {
-              "catalogNumber": "004310",
-              "name": "ID-DiaCell I-II-III",
-              "packSize": "200 tests, 3 × 10 mL"
-            },
-            {
-              "catalogNumber": "004330",
-              "name": "ID-DiaScreen Prophylax",
-              "packSize": "100 tests, 6 × 5 mL"
-            },
-            {
-              "catalogNumber": "007140",
-              "name": "ID-Card s",
-              "packSize": "72 tests, 1 × 12"
-            },
-            {
-              "catalogNumber": "801320",
-              "name": "Seraclone Anti-A (ABO1)",
-              "packSize": "10 mL"
-            }
-          ],
-          "footnote": "This representative list overlaps with Gel Testing and Tube Testing."
-        },
-        "cta": {
-          "label": "Ask about IH-System Reagents",
-          "href": "#contact"
-        },
-        "backLink": {
-          "label": "↑ Back to product ranges",
+          "label": "↑ Back to the list",
           "href": "#lines"
         }
       }
@@ -306,16 +881,24 @@
     "h2": "Questions about immunohematology reagents",
     "items": [
       {
-        "q": "Which Bio-Rad reagent ranges are shown on this page?",
-        "a": "Gel Testing for gel agglutination, Tube Testing for tube methods and the IH-System Reagents overview range for manual and automated systems using ID-Cards."
+        "q": "Which reagents are needed for blood grouping?",
+        "a": "DiaClon ID-Cards for ABO and RhD, and ID-DiaCell ABO reagent red cells for reverse grouping."
       },
       {
-        "q": "How do Gel Testing and Tube Testing differ?",
-        "a": "Gel Testing covers ID-Cards, test sera and test cells for gel agglutination. Tube Testing includes Seraclone monoclonal reagents for ABO antigen typing by tube or slide testing."
+        "q": "How do gel and tube testing differ?",
+        "a": "In gel testing, agglutination takes place in the gel microtubes of an ID-Card. In tube testing, it takes place in a regular tube or on a slide with liquid Seraclone reagents."
       },
       {
-        "q": "Does the page list the complete Bio-Rad reagent range?",
-        "a": "No. The page lists selected or representative catalog items."
+        "q": "Which equipment is used with ID-Cards?",
+        "a": "Bio-Rad manual and semi-automated equipment — a centrifuge, incubator and reader — or the automated IH-500 NEXT system.",
+        "link": {
+          "label": "View equipment",
+          "href": "/products/id-card-equipment"
+        }
+      },
+      {
+        "q": "Is this the complete range?",
+        "a": "No, the page shows selected items from each category. A LabWell manager can advise on other items and pack sizes."
       },
       {
         "q": "Who supplies Bio-Rad immunohematology reagents in Ukraine?",

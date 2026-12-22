@@ -1,11 +1,13 @@
 .footer {
-  width: min(100% - (var(--container-gutter) * 2), var(--container-max));
-  margin: var(--space-8) auto var(--space-4);
-  padding: var(--space-10) var(--space-6) var(--space-6);
+  padding: var(--space-8) 0 var(--space-4);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  border-top: 2px solid var(--color-border-strong);
+}
+
+.inner {
+  width: min(100%, var(--container-max));
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
 }
 
 .grid {
@@ -27,16 +29,17 @@
 }
 
 .logo {
-  width: 8.5rem;
+  width: 10.5rem;
   height: auto;
+  margin-left: -0.6875rem;
 }
 
-.tagline {
+.address {
   max-width: 24rem;
-  margin: 0;
+  font-style: normal;
   color: var(--color-text-secondary);
-  font-size: var(--text-small-size);
-  line-height: var(--text-small-line);
+  font-size: 1rem;
+  line-height: 1.625rem;
 }
 
 /* The mock-up puts phone and e-mail at the right end of the bottom row. */
@@ -53,8 +56,8 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
-  color: var(--color-text-secondary);
-  font-size: var(--text-small-size);
+  color: var(--color-text-primary);
+  font-size: 1rem;
   text-decoration: none;
 }
 
@@ -70,39 +73,22 @@
 }
 
 .heading {
-  margin: 0 0 var(--space-3);
-  font-size: var(--text-label-size);
-  line-height: var(--text-label-line);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: var(--text-label-tracking);
-  text-transform: uppercase;
-}
-
-.heading,
-.heading a {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  margin: 0;
   color: var(--color-text-primary);
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5rem;
 }
 
-/* Keep the heading aligned while making its link a full touch target. */
 .heading a {
   display: inline-flex;
   align-items: center;
-  min-height: var(--touch-target);
-  min-width: var(--touch-target);
-  padding-block: 0.5rem;
-  margin-block: -0.5rem;
+  min-height: inherit;
+  color: inherit;
   text-decoration: none;
-}
-
-/* Phones: the heading link is a full 44 px touch target. */
-@media (max-width: 63.9375rem) {
-  .heading a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--touch-target);
-    padding-block: 0;
-    margin-block: -0.625rem;
-  }
 }
 
 .heading a:hover {
@@ -124,9 +110,9 @@
   /* Touch target on phones; on desktop the rows are tighter, see below. */
   min-height: var(--touch-target);
   min-width: var(--touch-target);
-  color: var(--color-text-secondary);
-  font-size: var(--text-small-size);
-  line-height: var(--text-small-line);
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  line-height: 1.5rem;
   text-decoration: none;
 }
 
@@ -144,7 +130,7 @@
   margin-top: var(--space-8);
   padding-top: var(--space-5);
   border-top: 1px solid var(--color-border);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: var(--text-meta-size);
   line-height: var(--text-meta-line);
 }
@@ -155,7 +141,7 @@
 
 @media (min-width: 64rem) {
   .footer {
-    padding: var(--space-12) var(--space-10) var(--space-8);
+    padding-top: var(--space-12);
   }
 
   .grid {
@@ -164,13 +150,14 @@
   }
 
   .columns {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   /* Phones keep the 44 px touch target; on desktop the link rows are tighter, as in the design. */
+  .heading,
   .link,
   .contactLink {
-    min-height: 2rem;
+    min-height: 2.125rem;
   }
 }
 
@@ -185,7 +172,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
-  color: inherit;
+  color: var(--color-text-primary);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }

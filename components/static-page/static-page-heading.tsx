@@ -5,7 +5,7 @@ import type { Trail } from "@/lib/breadcrumbs";
 
 import styles from "./static-page.module.css";
 
-/** PageHeading's existing panel, inside the page's single main landmark. */
+/** Same heading as PageHeading, inside the page's single main landmark. */
 export function StaticPageHeading({ trail, labels, title, lead, note }: {
   trail: Trail;
   labels: CrumbLabels;

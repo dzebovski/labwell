@@ -1,0 +1,318 @@
+/* Test menu page (_design/v1.3/project/V13-T1-TestMenu, phones: V13-S10). Mobile-first. */
+
+.hero {
+  padding-bottom: var(--space-8);
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  padding-top: var(--space-2);
+}
+
+.logo {
+  display: block;
+  align-self: flex-start;
+  width: auto;
+  height: 1.625rem;
+}
+
+.h1 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--text-h1-size);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--text-h1-tracking);
+  line-height: var(--text-h1-line);
+  overflow-wrap: break-word;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.figure {
+  display: flex;
+  flex-shrink: 0;
+  align-items: baseline;
+  gap: 0.875rem;
+  margin: 0;
+}
+
+.figureValue {
+  color: var(--color-brand-700);
+  font-size: 4.5rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.figureLabel {
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.875rem;
+}
+
+.lead {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.625rem;
+}
+
+/* ---------- Index of categories ---------- */
+
+.index {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 1.75rem 0 2.25rem;
+  border-top: 2px solid var(--color-border-strong);
+}
+
+.indexTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.01em;
+  line-height: 2.125rem;
+}
+
+.indexList {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--color-border);
+  list-style: none;
+}
+
+.indexItem {
+  break-inside: avoid;
+  border-top: 1px solid var(--color-border);
+}
+
+.indexLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  color: var(--color-brand-700);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.375rem;
+  text-decoration: none;
+}
+
+.indexLink:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.indexLink:focus-visible {
+  outline-offset: -3px;
+}
+
+.indexLink > svg,
+.groupTitle > svg {
+  flex-shrink: 0;
+}
+
+/* ---------- Categories ---------- */
+
+/* One column on phones: the two column boxes dissolve and `--order` restores the original order. */
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  padding: var(--space-8) 0 var(--space-12);
+  border-top: 2px solid var(--color-border-strong);
+}
+
+.column {
+  display: contents;
+}
+
+.group {
+  order: var(--order);
+  min-width: 0;
+  padding: var(--space-1) var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  scroll-margin-top: var(--space-4);
+}
+
+.groupTitle {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 0;
+  padding: var(--space-3) 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.75rem;
+}
+
+.groupTitle > svg {
+  color: var(--color-brand-600);
+}
+
+.tests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.test {
+  min-height: 2.75rem;
+  padding: 0.625rem 0 0.5625rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+/* The test a link or the search points to: line, weight and colour, the tint is an extra. */
+.test[aria-current] {
+  padding-left: 0.875rem;
+  background: var(--color-brand-50);
+  box-shadow: inset 3px 0 0 var(--color-brand-700);
+  color: var(--color-brand-700);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Focus is moved here by a link, and the mark above already shows the place. */
+.test[aria-current]:focus {
+  outline: none;
+}
+
+/* ---------- Analyzers ---------- */
+
+.analyzers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-8) 0;
+  border-top: 2px solid var(--color-border-strong);
+}
+
+.analyzersCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.analyzersText {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.analyzersLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .indexList {
+    columns: 2;
+    column-gap: var(--space-8);
+  }
+
+  .analyzers {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+    padding: var(--space-10) 0;
+  }
+
+  .analyzersLinks {
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    padding-bottom: 3.5rem;
+  }
+
+  .heroCopy {
+    gap: var(--space-6);
+    padding-top: var(--space-8);
+  }
+
+  .summary {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-12);
+  }
+
+  .figureValue {
+    font-size: 6.5rem;
+    line-height: 6rem;
+  }
+
+  .figureLabel {
+    font-size: 1.5rem;
+  }
+
+  .lead {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  .index {
+    gap: var(--space-5);
+    padding: var(--space-10) 0 3.5rem;
+  }
+
+  .indexTitle {
+    font-size: 1.75rem;
+  }
+
+  .indexList {
+    columns: 3;
+  }
+
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-6);
+    align-items: start;
+    padding: 3.5rem 0 4.5rem;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .group {
+    padding: var(--space-2) 1.75rem 1.75rem;
+  }
+
+  .groupTitle {
+    font-size: 1.375rem;
+  }
+
+  .tests {
+    column-gap: var(--space-6);
+  }
+}

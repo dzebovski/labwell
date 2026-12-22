@@ -9,7 +9,7 @@ import { hasClinicalContent, loadClinicalContent } from "@/lib/clinical-content"
 import { routeMetadata } from "@/lib/content-route";
 import { contentMetadata } from "@/lib/site-content/metadata";
 
-/** A clinical page or a section of a direction (/clinical-directions/diabetes-and-metabolism/hba1c-analyzers). */
+/** A clinical page (/clinical-directions/oncology/oncopanel-maglumi-oncomarkers); all of them are hidden, see content/hidden.ts. */
 type Props = { params: Promise<{ locale: string; directionSlug: string; slug: string }> };
 
 export const dynamicParams = false;

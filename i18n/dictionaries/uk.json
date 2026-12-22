@@ -14,20 +14,11 @@
     "currentLabel": "Мова: {name}"
   },
   "navigation": {
-    "products": "Каталог продукції",
     "clinicalDirections": "Клінічні напрямки",
     "brands": "Бренди",
     "about": "Про компанію",
     "services": "Послуги та сервіс",
     "contacts": "Контакти",
-    "otherSolutions": "Інші рішення",
-    "itemCount": {
-      "one": "{n} позиція",
-      "few": "{n} позиції",
-      "many": "{n} позицій",
-      "other": "{n} позиції"
-    },
-    "showAll": "Ще {hidden} · показати всі {total}",
     "allBrandProducts": "Усі продукти {brand}"
   },
   "accessibility": {
@@ -43,7 +34,6 @@
   },
   "pages": {
     "home": "Головна",
-    "products": "Каталог продукції",
     "clinicalDirections": "Клінічні напрямки",
     "brands": "Бренди",
     "about": "Про компанію",
@@ -59,7 +49,6 @@
     "phone": "Телефон",
     "email": "Email",
     "documentBadge": "PDF",
-    "positionLabel": "{n} / {total} на сторінці",
     "groupFilter": "Фільтр за групою",
     "askPrefill": "Цікавить {name}. ",
     "compareCorner": "Показник",
@@ -75,47 +64,14 @@
     "showHidden": "Показати приховані рівні",
     "up": "На рівень вище: {name}"
   },
-  "contentPage": {
-    "viewSource": "Переглянути джерело",
-    "todoHeading": "Що потрібно допрацювати"
-  },
   "header": {
-    "contact": "Зв’язатися",
-    "searchLabel": "Пошук по каталогу",
-    "searchSoon": "Пошук з’явиться згодом"
+    "contact": "Зв’язатися"
   },
   "megaMenu": {
-    "viewing": "Ви переглядаєте",
-    "catalog": {
-      "railTitle": "Тип продукції",
-      "sectionTitle": "Категорія",
-      "all": "Весь каталог",
-      "otherWays": [
-        "За клінічним напрямком",
-        "За брендом"
-      ]
-    },
-    "clinical": {
-      "railTitle": "Напрям",
-      "sectionTitle": "Підгрупа",
-      "all": "Усі клінічні напрямки",
-      "otherWays": [
-        "За типом продукції",
-        "За брендом"
-      ]
-    },
-    "brands": {
-      "all": "Усі бренди",
-      "linesTitle": "Напрями портфеля",
-      "about": "Про бренд",
-      "itemsInCatalog": "у каталозі"
-    },
-    "searchOtherWay": "Шукати інакше",
+    "allDirections": "Усі клінічні напрямки",
+    "allBrands": "Усі бренди",
     "details": "Детальніше",
-    "requestPrice": "Запит ціни",
-    "consultationText": "Не знайшли потрібне? Підберемо рішення під навантаження та тест-меню вашої лабораторії.",
-    "consultationCta": "Отримати консультацію",
-    "previewLabel": "Попередній перегляд"
+    "consultation": "Отримати консультацію"
   },
   "breadcrumbs": {
     "allIn": "Усе в розділі «{name}»"
@@ -123,7 +79,6 @@
   "mobileMenu": {
     "menu": "Меню",
     "contact": "Зв’язатися з нами",
-    "language": "Мова",
     "back": "Назад: {name}",
     "allIn": "Усе в розділі «{name}»"
   },
@@ -132,35 +87,9 @@
     "contactHeading": "Отримати консультацію",
     "faqHeading": "Питання й відповіді",
     "listDirection": "У цьому напрямі",
-    "listGroup": "У цій групі",
-    "listDirections": "Напрями групи",
     "details": "Детальніше",
-    "badgeProduct": "Сторінка товару",
-    "badgeGroup": "Групова сторінка",
     "overviewBadge": "Огляд серії",
     "menuBadge": "Меню тестів",
-    "filterLabel": "Фільтр за брендом",
-    "filterBrand": "Бренд:",
-    "filterAll": "Усі",
-    "filterStatus": "Показано {shown} з {total}",
-    "pagesInDirection": {
-      "one": "{n} сторінка у напрямі",
-      "few": "{n} сторінки у напрямі",
-      "many": "{n} сторінок у напрямі",
-      "other": "{n} сторінки у напрямі"
-    },
-    "pagesInGroup": {
-      "one": "{n} сторінка в групі",
-      "few": "{n} сторінки в групі",
-      "many": "{n} сторінок у групі",
-      "other": "{n} сторінки в групі"
-    },
-    "directionsInGroup": {
-      "one": "{n} напрям",
-      "few": "{n} напрями",
-      "many": "{n} напрямів",
-      "other": "{n} напряму"
-    },
     "modelsInSeries": {
       "one": "{n} модель у серії",
       "few": "{n} моделі в серії",
@@ -171,11 +100,44 @@
   "homePage": {
     "consult": "Отримати консультацію",
     "official": "Офіційний дистриб’ютор",
-    "startHeading": "З чого почати",
-    "directionsHeading": "{name} за напрямами",
-    "allCatalog": "Увесь каталог",
+    "directionsHeading": "Клінічні напрямки",
     "brandsHeading": "Бренди",
     "contactHeading": "Отримати консультацію",
     "heroPhotos": "Аналізатори Snibe і Bio-Rad"
+  },
+  "siteSearch": {
+    "title": "Пошук",
+    "inputLabel": "Пошук по сайту",
+    "placeholder": "Прилад, реагент, тест або розділ",
+    "placeholderShort": "Прилад, тест або розділ",
+    "clear": "Очистити",
+    "close": "Закрити",
+    "quick": "Перейти до розділу",
+    "groups": {
+      "product": "Обладнання, реагенти й меню тестів",
+      "test": "Тести",
+      "section": "Розділи сайту"
+    },
+    "more": "Показати ще {count}",
+    "found": "Знайдено: {count}",
+    "empty": {
+      "title": "Нічого не знайдено",
+      "text": "Перевірте назву або запитайте нас: допоможемо підібрати прилад, реагент чи тест.",
+      "cta": "Отримати консультацію"
+    },
+    "loading": "Завантажуємо…",
+    "failed": "Не вдалося завантажити пошук.",
+    "retry": "Спробувати ще раз",
+    "keys": {
+      "select": "вибрати",
+      "open": "відкрити",
+      "close": "закрити"
+    },
+    "kinds": {
+      "direction": "Клінічний напрямок",
+      "brand": "Бренд",
+      "page": "Сторінка"
+    },
+    "testCategories": "Категорії"
   }
 }

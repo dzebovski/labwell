@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test, { afterEach, beforeEach, describe } from "node:test";
 
+import { categories } from "../catalog.ts";
 import { directionIds } from "./schema-directions.ts";
 import {
   hasDirectionContent,
@@ -70,7 +71,7 @@ describe("content/directions and content/home (temporary folder)", () => {
 
     assert.throws(
       () => loadDirection("not-a-direction", "uk"),
-      /directions\/not-a-direction\/uk\.json[\s\S]*not a group or direction[\s\S]*clia/,
+      /directions\/not-a-direction\/uk\.json[\s\S]*not a direction [\s\S]*clia/,
     );
   });
 
@@ -114,10 +115,11 @@ describe("content/directions and content/home (temporary folder)", () => {
 });
 
 describe("content/directions and content/home (the real files)", () => {
-  test("every group and direction of the catalog has both languages and nothing else is there", () => {
-    assert.deepEqual([...listDirectionIds()].sort(), [...directionIds].sort());
-    assert.equal(directionIds.length, 13);
-    for (const id of directionIds) loadDirectionAllLocales(id);
+  test("every live direction and every retired text has both languages", () => {
+    const ids = listDirectionIds();
+    for (const id of ids) loadDirectionAllLocales(id);
+    for (const { group } of categories) assert.ok(ids.includes(group.id), group.id);
+    assert.ok(ids.every((id) => directionIds.includes(id)));
   });
 
   test("the home page loads in both languages", () => {

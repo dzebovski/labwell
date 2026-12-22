@@ -3,6 +3,15 @@ import { ImageIcon } from "lucide-react";
 
 import styles from "../templates.module.css";
 
+/** Square Snibe photos with wide empty margins around the instrument: they are shown closer. */
+const wideMargins = new Set(
+  ["maglumi-x3", "maglumi-x6", "maglumi-x8", "biossays-240-plus"].map((slug) => `/products/${slug}/main.webp`),
+);
+
+export function hasWideMargins(src: string) {
+  return wideMargins.has(src);
+}
+
 /**
  * A photo that fills its (relatively positioned) parent, or a quiet placeholder of the same size
  * when the file has not been added yet. The parent decides the frame and the proportions.

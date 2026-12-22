@@ -214,7 +214,7 @@ export function loadShared(locale: ContentLocale): SharedContent {
   return shared;
 }
 
-/** Folders of `content/directions/`; each must be a group or direction of the catalog taxonomy. */
+/** Folders of `content/directions/`; each must be a direction of the taxonomy or a retired one. */
 export function listDirectionIds(): string[] {
   return listSlugs("directions");
 }
@@ -223,18 +223,25 @@ export function hasDirectionContent(id: string): boolean {
   return listDirectionIds().includes(id);
 }
 
-/** Text of a catalog group or direction (template D): `content/directions/{id}/{locale}.json`. */
+/** Text of a clinical direction (template D): `content/directions/{id}/{locale}.json`. */
 export function loadDirection(id: string, locale: ContentLocale): DirectionContent {
   return cached(`direction/${id}/${locale}/${contentRoot()}`, () => {
     const file = path.join(contentRoot(), "directions", id, `${locale}.json`);
     if (!directionIds.includes(id)) {
       throw new SiteContentError(
         file,
-        `"${id}" is not a group or direction of the catalog taxonomy (content/taxonomy.ts). Known ids: ${directionIds.join(", ")}`,
+        `"${id}" is not a direction of the taxonomy (content/taxonomy.ts). Known ids: ${directionIds.join(", ")}`,
       );
     }
     return readJson(file, directionSchema);
   });
+}
+
+/** Text of a brand page, same format as a direction: `content/brand-pages/{brand}/{locale}.json`. */
+export function loadBrandPage(brand: string, locale: ContentLocale): DirectionContent {
+  return cached(`brand/${brand}/${locale}/${contentRoot()}`, () =>
+    readJson(path.join(contentRoot(), "brand-pages", brand, `${locale}.json`), directionSchema),
+  );
 }
 
 /** Text of the home page: `content/home/{locale}.json`. */

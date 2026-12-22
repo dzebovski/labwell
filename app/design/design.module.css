@@ -81,7 +81,6 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-card);
 }
 
 .intro::before {
@@ -455,7 +454,6 @@
 
 .tokenCard:hover {
   border-color: var(--color-brand-300);
-  box-shadow: var(--shadow-card);
 }
 
 .tokenSwatch {
@@ -873,7 +871,6 @@
   background: var(--color-canvas);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
 }
 
 .desktopViewportInner {

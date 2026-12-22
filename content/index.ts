@@ -39,6 +39,11 @@ import cultureMedia from "./products/culture-media.ts";
 import bioRadSoftware from "./products/bio-rad-software.ts";
 import snibeCliaTestMenu from "./products/snibe-clia-test-menu.ts";
 import snibeBiochemistryTestMenu from "./products/snibe-biochemistry-test-menu.ts";
+import biossaysC8 from "./products/biossays-c8.ts";
+import d10Reagents from "./products/d-10-reagents.ts";
+import d100Reagents from "./products/d-100-reagents.ts";
+import externalQualityControl from "./products/external-quality-control.ts";
+import unity from "./products/unity.ts";
 import metabolicPanel from "./clinical/metabolic-panel.ts";
 import maglumiThyroidPanel from "./clinical/maglumi-thyroid-panel.ts";
 import oncopanelMaglumiOncomarkers from "./clinical/oncopanel-maglumi-oncomarkers.ts";
@@ -59,45 +64,53 @@ import snibeSatlarsAutomation from "./brand-pages/snibe-satlars-automation.ts";
 import snibeMolecisionMolecularDiagnostics from "./brand-pages/snibe-molecision-molecular-diagnostics.ts";
 
 export const products = [
+  maglumiX3,
+  maglumiX6,
+  maglumiX8,
+  snibeCliaTestMenu,
+  biossays240Plus,
+  biossaysC8,
+  snibeBiochemistryTestMenu,
+  d10,
+  d10Reagents,
+  d100,
+  d100Reagents,
+  idCardEquipment,
+  ih500NextSystem,
+  immunohematologyReagents,
+  chemistryControls,
+  immunoassayControls,
+  infectiousDiseaseControls,
+  molecularControls,
+  inteliq,
+  liquichekSerumIndices,
+  externalQualityControl,
+  unity,
+
+  // ПРИХОВАНО: видалити після затвердження сайту (content/hidden.ts).
   maglumi,
   maglumiMSeries,
   maglumiX10,
-  maglumiX8,
-  maglumiX6,
-  maglumiX3,
   biossaysC10,
-  biossays240Plus,
   biossaysE6Plus,
-  d100,
-  d10,
   variantIi,
   variantIiTurbo,
   variantNbs,
-  ih500NextSystem,
   ih1000,
-  idCardEquipment,
+  hemolumiH6,
+  molecisionMp,
+  molecisionS6,
+  molecisionR8,
+  satlars,
   bioplex2200System,
   phdLxSystem,
   geeniusSystem,
   evolisSystem,
-  satlars,
-  molecisionMp,
-  molecisionS6,
-  molecisionR8,
-  hemolumiH6,
-  immunohematologyReagents,
   cultureMedia,
-  snibeCliaTestMenu,
-  snibeBiochemistryTestMenu,
-  inteliq,
-  immunoassayControls,
-  infectiousDiseaseControls,
-  liquichekSerumIndices,
-  chemistryControls,
-  molecularControls,
   bioRadSoftware,
 ] as const;
 
+// ПРИХОВАНО: видалити після затвердження сайту (усі вісім сторінок у content/hidden.ts).
 export const clinicalPages = [
   metabolicPanel,
   maglumiThyroidPanel,
@@ -109,6 +122,7 @@ export const clinicalPages = [
   maglumiCardiacMarkers,
 ] as const;
 
+// ПРИХОВАНО: видалити після затвердження сайту (усі, крім bioRad і snibe: content/hidden.ts).
 export const brandPages = [
   bioRad,
   bioRadDiabetes,

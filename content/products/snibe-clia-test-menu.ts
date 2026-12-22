@@ -12,6 +12,10 @@ export default defineProduct({
     en: "Test menu",
     uk: "Меню тестів",
   },
+  keySpec: {
+    en: "278 parameters",
+    uk: "278 параметрів",
+  },
   seoTitle: {
     en: "MAGLUMI CLIA test menu by Snibe",
     uk: "Меню CLIA-тестів MAGLUMI від Snibe",
@@ -21,5 +25,5 @@ export default defineProduct({
     uk: "Меню CLIA-тестів MAGLUMI від Snibe: 278 параметрів у 22 групах із пошуком за назвою. Перегляньте гормони, онкомаркери й інші маркери з LabWell.",
   },
   sourceUrl: "https://www.snibe.com/en/product/CLIA_menu/",
-  catalog: { group: "reagents" },
+  catalog: { group: "immunoassay", section: "test-menu" },
 });

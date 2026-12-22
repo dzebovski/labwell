@@ -26,14 +26,16 @@ export type ProductEntry = EntryBase & {
   itemType: LocalizedText;
   /** Where the page lives: /products/{slug} by default, /test-menus/{slug} for test menus. */
   basePath?: "/test-menus";
-  /** Canonical place in the "Product catalog" menu. */
+  /** The one place in "Clinical directions": direction and section. */
   catalog: CatalogPlacement;
-  /** Extra links from "Clinical directions" to this same product page. */
-  clinical?: readonly (ClinicalPlacement & { note?: LocalizedText })[];
+  /** Menu only: slug of the product this page belongs to (reagents of an analyzer); it is listed under it. */
+  parent?: string;
+  /** Menu only: second line under the name, e.g. the instruments a group page presents. */
+  note?: LocalizedText;
 };
 
 export type ClinicalEntry = EntryBase & {
-  /** Menu place; the page lives at /clinical-directions/{direction}/{slug}. */
+  /** Direction; the page lives at /clinical-directions/{direction}/{slug}. */
   clinical: ClinicalPlacement;
 };
 

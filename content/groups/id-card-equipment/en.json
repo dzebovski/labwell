@@ -4,32 +4,31 @@
   "kind": "group-lines",
   "brand": "Bio-Rad",
   "seo": {
-    "title": "Bio-Rad ID-Card equipment | LabWell",
-    "description": "Bio-Rad ID-Card equipment: the ID-Centrifuge L centrifuge, the ID-Incubator L incubator and the semi-automated IH-Reader 24. Supplied in Ukraine by LabWell."
+    "title": "Manual and semi-automated ID-Card testing | LabWell",
+    "description": "Bio-Rad ID-Card equipment: ID-Centrifuge L, ID-Incubator L and the Saxo ID-Reader II and IH-Reader 24 readers. Supply and maintenance in Ukraine by LabWell."
   },
   "G1_hero": {
     "breadcrumbs": [
       "Home",
-      "Products",
-      "Laboratory equipment",
+      "Clinical directions",
       "Immunohematology",
-      "ID-Card equipment"
+      "Manual and semi-automated testing"
     ],
-    "eyebrow": "Bio-Rad · Manual and semi-automated procedures",
-    "h1": "Bio-Rad equipment for ID-Card testing",
-    "lead": "Bio-Rad ID-Card equipment is a centrifuge, an incubator and a reading instrument for immunohematology testing with gel cards. ID-Centrifuge L and ID-Incubator L are designed for manual procedures with ID-Cards and tubes, while IH-Reader 24 centrifuges ID-Cards and reads their gel images in a semi-automated workflow.",
+    "eyebrow": "Bio-Rad · ID-Card equipment",
+    "h1": "Manual and semi-automated testing",
+    "lead": "Four Bio-Rad instruments for immunohematology testing with gel cards. The centrifuge and incubator support the manual method, while the readers centrifuge prepared cards and read the result themselves.",
     "keyFacts": [
       {
+        "value": "4 instruments",
+        "label": "for manual and semi-automated work"
+      },
+      {
+        "value": "24 cards",
+        "label": "in the centrifuge and the Saxo reader"
+      },
+      {
         "value": "up to 36",
-        "label": "ID-Cards in ID-Incubator L"
-      },
-      {
-        "value": "4",
-        "label": "rotor heads compatible with ID-Centrifuge L"
-      },
-      {
-        "value": "IH-Com",
-        "label": "result interpretation for IH-Reader 24"
+        "label": "ID-Cards in the incubator"
       }
     ],
     "primaryCta": {
@@ -49,51 +48,57 @@
   },
   "G2_sections": {
     "show": true,
-    "h2": "Equipment for ID-Cards",
+    "h2": "Instruments on this page",
     "items": [
       {
         "anchor": "ih-centrifuge-l",
         "title": "ID-Centrifuge L",
-        "href": "#ih-centrifuge-l",
-        "text": "A centrifuge for manual procedures with ID-Cards and tubes."
+        "text": "Manual method: a centrifuge for ID-Cards and tubes.",
+        "href": "#ih-centrifuge-l"
       },
       {
         "anchor": "ih-incubator-l",
         "title": "ID-Incubator L",
-        "href": "#ih-incubator-l",
-        "text": "An incubator for up to 36 ID-Cards and 24 tubes with independent zones."
+        "text": "Manual method: an incubator for 36 ID-Cards and 24 tubes.",
+        "href": "#ih-incubator-l"
+      },
+      {
+        "anchor": "saxo-id-reader-ii",
+        "title": "Saxo ID-Reader II",
+        "text": "Semi-automated method: a centrifuge and reader in one instrument.",
+        "href": "#saxo-id-reader-ii"
       },
       {
         "anchor": "ih-reader-24",
         "title": "IH-Reader 24",
-        "href": "#ih-reader-24",
-        "text": "A semi-automated instrument for centrifugation and digital reading of ID-Cards."
+        "text": "Semi-automated method: centrifugation and digital reading of gel cards.",
+        "href": "#ih-reader-24"
       }
     ]
   },
   "G3_items": {
     "show": true,
     "eyebrow": "Equipment",
-    "h2": "Equipment for working with ID-Cards",
+    "h2": "Equipment for working with gel cards",
     "items": [
       {
         "productSlug": "ih-centrifuge-l",
         "anchor": "ih-centrifuge-l",
         "eyebrow": "Centrifuge",
         "h3": "ID-Centrifuge L",
-        "text": "ID-Centrifuge L is a Bio-Rad centrifuge for manual immunohematology procedures with ID-Cards and tubes. The instrument automatically detects the installed rotor head and selects the matching program. Heads are available for 24 ID-Cards, 28 or 12 tubes, and two racks.",
+        "text": "ID-Centrifuge L is a Bio-Rad centrifuge for manual immunohematology procedures with ID-Cards and tubes. It detects the installed rotor head and selects the matching program. There are four interchangeable heads: for 24 ID-Cards, for 28 or 12 tubes, and for two card racks, used to remove bubbles and splashes in the gel after transport.",
         "keyFacts": [
           {
             "value": "4",
-            "label": "compatible rotor heads"
-          },
-          {
-            "value": "2 formats",
-            "label": "ID-Cards and tubes in one instrument"
+            "label": "interchangeable rotor heads"
           },
           {
             "value": "24 ID-Cards",
-            "label": "in the ID-Card head"
+            "label": "per run"
+          },
+          {
+            "value": "up to 1,000 g",
+            "label": "for tubes; 85 g for ID-Cards"
           }
         ],
         "image": {
@@ -110,28 +115,28 @@
           "rows": [
             {
               "catalogNumber": "009201",
-              "name": "ID-Centrifuge L, 1 unit",
-              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+              "name": "ID-Centrifuge L",
+              "packSize": "1 unit"
             },
             {
               "catalogNumber": "009410",
-              "name": "Head 24 ID-Cards, 1 unit",
-              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+              "name": "Head 24 ID-Cards",
+              "packSize": "1 unit"
             },
             {
               "catalogNumber": "009415",
-              "name": "Head 28 tubes, 1 unit",
-              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+              "name": "Head 28 tubes",
+              "packSize": "1 unit"
             },
             {
               "catalogNumber": "009413",
-              "name": "Head 12 tubes, 1 unit",
-              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+              "name": "Head 12 tubes",
+              "packSize": "1 unit"
             },
             {
               "catalogNumber": "009414",
-              "name": "Head 2 racks, 1 unit",
-              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+              "name": "Head 2 racks",
+              "packSize": "1 unit"
             }
           ],
           "footnote": "Ask a LabWell manager about configuration."
@@ -141,7 +146,7 @@
           "href": "#contact"
         },
         "backLink": {
-          "label": "↑ Back to equipment",
+          "label": "↑ Back to the list",
           "href": "#lines"
         }
       },
@@ -179,8 +184,8 @@
           "rows": [
             {
               "catalogNumber": "009203",
-              "name": "ID-Incubator L, 1 unit",
-              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+              "name": "ID-Incubator L",
+              "packSize": "1 unit"
             }
           ],
           "footnote": "Ask a LabWell manager about configuration."
@@ -190,20 +195,73 @@
           "href": "#contact"
         },
         "backLink": {
-          "label": "↑ Back to equipment",
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "saxo-id-reader-ii",
+        "anchor": "saxo-id-reader-ii",
+        "eyebrow": "Centrifuge and reader",
+        "h3": "Saxo ID-Reader II",
+        "text": "Saxo ID-Reader II combines a centrifuge and a reader for ID-Cards: after pipetting, the instrument centrifuges the cards, reads them and interprets the result. A high-resolution camera provides clear images for the user to validate the result. It works on its own or with Bio-Rad pipetting systems. Dimensions: 54 × 54.5 × 38 cm; weight: 27 kg.",
+        "keyFacts": [
+          {
+            "value": "24 ID-Cards",
+            "label": "per run"
+          },
+          {
+            "value": "2 in 1",
+            "label": "centrifugation and reading"
+          },
+          {
+            "value": "IH-Com",
+            "label": "software kit for the reader"
+          }
+        ],
+        "image": {
+          "alt": "Saxo ID-Reader II for ID-Cards"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Saxo ID-Reader II ordering information",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "009951",
+              "name": "Saxo ID-Reader II",
+              "packSize": "1 unit"
+            },
+            {
+              "catalogNumber": "009010",
+              "name": "IH-Com Kit for Reader",
+              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about Saxo ID-Reader II",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
           "href": "#lines"
         }
       },
       {
         "productSlug": "ih-reader-24",
         "anchor": "ih-reader-24",
-        "eyebrow": "Semi-automated reading",
+        "eyebrow": "Centrifuge and reader",
         "h3": "IH-Reader 24",
-        "text": "IH-Reader 24 is a semi-automated Bio-Rad instrument that centrifuges ID-Cards and reads their gel images after manual preparation. Results are interpreted using IH-Com. According to the manufacturer, results can be transferred to the LIS or viewed remotely via IH-Web.",
+        "text": "IH-Reader 24 is a semi-automated Bio-Rad instrument that centrifuges gel cards and reads their images after manual preparation. Results are interpreted by IH-Com software and can be transferred to the LIS or reviewed remotely through IH-Web.",
         "keyFacts": [
           {
-            "value": "2 steps",
-            "label": "centrifugation and reading of ID-Cards"
+            "value": "2 in 1",
+            "label": "centrifugation and reading"
           },
           {
             "value": "IH-Com",
@@ -211,7 +269,7 @@
           },
           {
             "value": "LIS",
-            "label": "result transfer, according to the manufacturer"
+            "label": "result transfer"
           }
         ],
         "image": {
@@ -225,7 +283,7 @@
           "href": "#contact"
         },
         "backLink": {
-          "label": "↑ Back to equipment",
+          "label": "↑ Back to the list",
           "href": "#lines"
         }
       }
@@ -233,31 +291,31 @@
   },
   "T10_faq": {
     "show": true,
-    "h2": "Questions and answers about ID-Card equipment",
+    "h2": "Questions about the equipment",
     "items": [
       {
-        "q": "Which ID-Card equipment is shown on this page?",
-        "a": "ID-Centrifuge L, ID-Incubator L and IH-Reader 24 — Bio-Rad instruments for immunohematology testing with ID-Cards."
+        "q": "What does the manual method need?",
+        "a": "The ID-Incubator L incubator and the ID-Centrifuge L centrifuge. Both work with ID-Cards and with tubes."
+      },
+      {
+        "q": "How does semi-automated testing differ from manual testing?",
+        "a": "Laboratory staff prepare the cards, and the instrument — Saxo ID-Reader II or IH-Reader 24 — centrifuges and reads them. Card images are available for checking the result."
       },
       {
         "q": "How many ID-Cards and tubes does ID-Incubator L hold?",
-        "a": "ID-Incubator L holds up to 36 ID-Cards and up to 24 tubes. The ID-Card and tube zones can be used independently."
+        "a": "Up to 36 ID-Cards and up to 24 tubes. The card and tube zones work independently."
       },
       {
-        "q": "Which rotor heads are available for ID-Centrifuge L?",
-        "a": "Four heads are available: for 24 ID-Cards, for 28 tubes, for 12 tubes and for two racks. The centrifuge automatically detects the installed head."
-      },
-      {
-        "q": "What does IH-Reader 24 do and how does it work with IH-Com?",
-        "a": "IH-Reader 24 centrifuges ID-Cards and captures digital images of their gels after manual preparation. Results are interpreted using IH-Com software.",
+        "q": "Which reagents are used with this equipment?",
+        "a": "Bio-Rad ID-Cards, reagent red blood cells and solutions for gel testing.",
         "link": {
-          "label": "View IH-Com",
-          "href": "/products/bio-rad-software#ih-com"
+          "label": "View reagents",
+          "href": "/products/immunohematology-reagents"
         }
       },
       {
-        "q": "Who supplies Bio-Rad ID-Card equipment in Ukraine?",
-        "a": "LabWell is an official Bio-Rad distributor in Ukraine. The company helps select the most effective solution for your needs, supplies equipment and provides application support."
+        "q": "Who supplies and maintains this equipment in Ukraine?",
+        "a": "LabWell is an official Bio-Rad distributor in Ukraine. It helps select the most effective solution for your needs and provides supply, installation, staff training, warranty and post-warranty maintenance, and application support."
       }
     ]
   },
@@ -268,7 +326,7 @@
   "T12_contact": {
     "show": true,
     "h2": "Select ID-Card equipment",
-    "text": "Tell us whether your procedures are manual or semi-automated, and we will help you select the most effective solution for your needs.",
+    "text": "Tell us how many tests you run per day and whether you need automatic reading, and we will help you select the most effective solution for your needs.",
     "messagePrefill": "I am interested in Bio-Rad ID-Card equipment. "
   }
 }

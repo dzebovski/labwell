@@ -4,7 +4,7 @@ import test from "node:test";
 import { product, shared } from "./fixtures.ts";
 import { buildJsonLd, serializeJsonLd } from "./jsonld.ts";
 import { resolveHref } from "./links.ts";
-import { buildProductPage } from "./model.ts";
+import { buildProductPage, previewTestGroups } from "./model.ts";
 import { hasPlaceholder, linkedText } from "./placeholders.ts";
 
 function build(overrides: Parameters<typeof product>[0] = {}, sharedOverrides = {}) {
@@ -85,16 +85,18 @@ test("a CTA that points at a hidden block is dropped", () => {
 test("pages from content/ are linked directly; unknown pages lose the link", () => {
   // Pages of templates C1, C2 and G exist in content/: no mapping, anchors are kept.
   assert.equal(resolveHref("/test-menus/snibe-clia-test-menu", "uk"), "/uk/test-menus/snibe-clia-test-menu");
-  assert.equal(resolveHref("/products/maglumi", "en"), "/en/products/maglumi");
-  assert.equal(resolveHref("/products/maglumi-m-series#maglumi-600", "uk"), "/uk/products/maglumi-m-series#maglumi-600");
+  assert.equal(resolveHref("/products/id-card-equipment", "en"), "/en/products/id-card-equipment");
+  assert.equal(resolveHref("/products/immunohematology-reagents#gel-testing", "uk"), "/uk/products/immunohematology-reagents#gel-testing");
   assert.equal(
     resolveHref("/test-menus/snibe-biochemistry-test-menu", "uk"),
     "/uk/test-menus/snibe-biochemistry-test-menu",
   );
-  assert.equal(resolveHref("/products/satlars#satlars-t8", "en"), "/en/products/satlars#satlars-t8");
+  // Hidden pages are never linked; retired listings lead to their direction.
+  assert.equal(resolveHref("/products/satlars#satlars-t8", "en"), null);
+  assert.equal(resolveHref("/products/equipment/clia", "en"), "/en/clinical-directions/immunoassay");
+  assert.equal(resolveHref("/products", "uk"), "/uk/clinical-directions");
   assert.equal(resolveHref("/services", "en"), "/en/services");
   assert.equal(resolveHref("/products/maglumi-x3", "uk"), "/uk/products/maglumi-x3");
-  assert.equal(resolveHref("/products/molecision-mp", "uk"), "/uk/products/molecision-mp");
   // An old address with a redirect is not a page: no link.
   assert.equal(resolveHref("/products/satlars-t8", "uk"), null);
   assert.equal(resolveHref("/products/not-built-yet", "uk"), null);
@@ -103,13 +105,14 @@ test("pages from content/ are linked directly; unknown pages lose the link", () 
   assert.equal(resolveHref("https://example.com/a.pdf", "uk"), "https://example.com/a.pdf");
 });
 
-test("related cards without a page are kept as plain text", () => {
+test("related cards to hidden pages are dropped, cards without a page are kept as plain text", () => {
   const page = build({
     T8_related: {
       show: true,
       h2: "Інші",
       cards: [
         { eyebrow: "Snibe", title: "Exists", href: "/products/maglumi-x3" },
+        { eyebrow: "Snibe", title: "Hidden", href: "/products/maglumi-x10" },
         { eyebrow: "Snibe", title: "Not built", href: "/products/not-built-yet" },
       ],
     },
@@ -117,6 +120,7 @@ test("related cards without a page are kept as plain text", () => {
 
   assert.equal(page.related?.cards[0].href, "/uk/products/maglumi-x3");
   assert.equal(page.related?.cards[1].href, undefined);
+  assert.deepEqual(page.related?.cards.map((card) => card.title), ["Exists", "Not built"]);
 });
 
 test("JSON-LD has Product and BreadcrumbList; FAQPage only with visible questions", () => {
@@ -163,4 +167,31 @@ test("a Markdown link in the form consent becomes a link, a bare [placeholder] s
 
   const page = build({}, { form: { ...shared().contact.form, consent } });
   assert.equal(page.contact?.consent?.link?.href, "/privacy");
+});
+
+function menuTests(sizes: Record<string, number>) {
+  return {
+    groups: Object.entries(sizes).map(([id, size]) => ({
+      id,
+      name: { uk: `${id} uk`, en: `${id} en` },
+      tests: Array.from({ length: size }, (_, index) => ({ id: `test-${id}-${index}`, name: `${id} ${index}` })),
+    })),
+  };
+}
+
+test("the test preview shows the four usual categories in order, eight tests in each", () => {
+  const tests = menuTests({ "infectious-disease": 9, thyroid: 12, fertility: 9, cardiac: 5, "tumor-markers": 8 });
+  const groups = previewTestGroups(tests, "en");
+
+  assert.deepEqual(groups.map((group) => group.id), ["thyroid", "tumor-markers", "cardiac", "infectious-disease"]);
+  assert.deepEqual(groups.map((group) => group.tests.length), [8, 8, 5, 8]);
+  assert.equal(groups[0].name, "thyroid en");
+  assert.equal(groups[0].tests[0].name, "thyroid 0");
+});
+
+test("a menu without the usual categories previews the first ones with enough tests", () => {
+  const tests = menuTests({ cardiac: 16, diabetes: 7, hepatic: 25, lipids: 10, renal: 14, immune: 10 });
+
+  assert.deepEqual(previewTestGroups(tests, "uk").map((group) => group.id), ["cardiac", "hepatic", "lipids", "renal"]);
+  assert.deepEqual(previewTestGroups(undefined, "uk"), []);
 });

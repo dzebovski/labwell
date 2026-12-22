@@ -20,6 +20,5 @@ export default defineProduct({
     uk: "Реагенти Bio-Rad для імуногематології: гелеве й пробіркове тестування, ID-карти, тест-клітини та розчини. Підбір і постачання в Україні — LabWell.",
   },
   sourceUrl: "https://www.bio-rad.com/category/instruments-for-id-system?ID=LO2Q1IFCN",
-  catalog: { group: "reagents" },
-  clinical: [{ direction: "blood-banks" }],
+  catalog: { group: "immunohematology", section: "reagents" },
 });

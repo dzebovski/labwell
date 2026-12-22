@@ -28,27 +28,29 @@ export function Specs({
   labels: { fullTechnicalData: string };
 }) {
   return (
-    <Section id="specs" labelledBy="specs-title">
+    <Section id="specs" labelledBy="specs-title" className={styles.split}>
       <SectionHead
         id="specs-title"
         title={specs.h2}
         aside={specs.caption ? <span className={styles.caption}>{specs.caption}</span> : undefined}
       />
-      <div className={`${styles.card} ${styles.specsCard}`}>
-        <SpecRows rows={specs.rows} />
+      <div className={styles.splitBody}>
+        <div className={`${styles.card} ${styles.specsCard}`}>
+          <SpecRows rows={specs.rows} />
+        </div>
+        {specs.fullRows ? (
+          // Native <details>: the full table is in the HTML while collapsed and needs no client JS.
+          <details className={styles.fullData}>
+            <summary className={styles.fullDataSummary}>
+              {labels.fullTechnicalData}
+              <ChevronDown className={styles.chevron} size={18} aria-hidden="true" />
+            </summary>
+            <div className={styles.fullDataBody}>
+              <SpecRows rows={specs.fullRows} />
+            </div>
+          </details>
+        ) : null}
       </div>
-      {specs.fullRows ? (
-        // Native <details>: the full table is in the HTML while collapsed and needs no client JS.
-        <details className={styles.fullData}>
-          <summary className={styles.fullDataSummary}>
-            {labels.fullTechnicalData}
-            <ChevronDown className={styles.chevron} size={18} aria-hidden="true" />
-          </summary>
-          <div className={styles.fullDataBody}>
-            <SpecRows rows={specs.fullRows} />
-          </div>
-        </details>
-      ) : null}
     </Section>
   );
 }

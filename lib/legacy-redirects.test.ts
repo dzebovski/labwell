@@ -1,79 +1,97 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { getProduct, getRouteTarget } from "./catalog.ts";
-import { legacyRedirectRules, legacyRedirects } from "./legacy-redirects.ts";
+import { awaitingContent, hiddenPages } from "../content/hidden.ts";
+import { allPages, categories, getBrandSections, getPageByPath, getRouteTarget } from "./catalog.ts";
+import { isRedirectedPath, redirectRules, redirects } from "./legacy-redirects.ts";
+import { buildLlmsTxt } from "./llms.ts";
 import { listPublicPaths } from "./metadata-routes.ts";
-import { loadGroup, loadTests, productsRouteKind } from "./site-content/load.ts";
+import { resolveHref } from "./site-content/links.ts";
+import { loadGroup } from "./site-content/load.ts";
 
-const expected: Record<string, string> = {
-  "/products/satlars-t8": "/products/satlars#satlars-t8",
-  "/products/satlars-tca": "/products/satlars#satlars-tca",
-  "/products/satlars-mini-t8": "/products/satlars#satlars-mini-t8",
-  "/products/molecision-mp-32": "/products/molecision-mp#molecision-mp-32",
-  "/products/molecision-mp-96": "/products/molecision-mp#molecision-mp-96",
-  "/products/ih-reader-24": "/products/id-card-equipment#ih-reader-24",
-  "/products/gel-testing": "/products/immunohematology-reagents#gel-testing",
-  "/products/tube-testing": "/products/immunohematology-reagents#tube-testing",
-  "/products/ih-systems-reagents": "/products/immunohematology-reagents#ih-systems-reagents",
-  "/products/chromogenic-culture-media": "/products/culture-media#chromogenic-culture-media",
-  "/products/blood-agar-media": "/products/culture-media#blood-agar-media",
-  "/products/unityweb": "/products/bio-rad-software#unityweb",
-  "/products/unity-real-time": "/products/bio-rad-software#unity-real-time",
-  "/products/unity-next-peer-qc": "/products/bio-rad-software#unity-next-peer-qc",
-  "/products/bricare": "/products/bio-rad-software#bricare",
-  "/products/ih-com": "/products/bio-rad-software#ih-com",
-  "/products/maglumi-clia-test-menu-278-parameters": "/test-menus/snibe-clia-test-menu",
-  "/products/biochemistry-test-menu": "/test-menus/snibe-biochemistry-test-menu",
-  "/clinical-directions/blood-banks/gel-tube-testing": "/products/immunohematology-reagents",
-  "/clinical-directions/cardiology/cardiac-advance-qc": "/clinical-directions/cardiology",
-};
+const target = (from: string) => redirects.find((entry) => entry.from === from);
 
-test("the redirect table matches section 5 of the plan", () => {
-  assert.deepEqual(legacyRedirects, expected);
+test("addresses replaced by a live page redirect permanently, with the anchor", () => {
+  assert.deepEqual(target("/products/gel-testing"), {
+    from: "/products/gel-testing",
+    to: "/products/immunohematology-reagents#gel-testing",
+    permanent: true,
+  });
+  assert.deepEqual(target("/products/maglumi-clia-test-menu-278-parameters"), {
+    from: "/products/maglumi-clia-test-menu-278-parameters",
+    to: "/test-menus/snibe-clia-test-menu",
+    permanent: true,
+  });
 });
 
-test("D-10 is not redirected: the HbA1c category page does not exist yet", () => {
-  assert.equal("/products/d-10" in legacyRedirects, false);
-  assert.ok(getProduct("d-10"));
+test("an address whose replacement is hidden goes straight to a live page, temporarily", () => {
+  assert.deepEqual(target("/products/satlars-t8"), { from: "/products/satlars-t8", to: "/clinical-directions", permanent: false });
+  assert.deepEqual(target("/products/unityweb"), { from: "/products/unityweb", to: "/products/unity#unityweb", permanent: false });
+  assert.equal(target("/products/ih-com")?.to, "/clinical-directions/immunohematology");
+  assert.equal(target("/clinical-directions/cardiology/cardiac-advance-qc")?.to, "/clinical-directions/immunoassay");
 });
 
-test("every target is a built page and every anchor exists on it", () => {
-  for (const destination of Object.values(legacyRedirects)) {
-    const [path, anchor] = destination.split("#");
-    const [, section, slug] = path.split("/");
-    if (section === "clinical-directions") {
-      assert.ok(getRouteTarget(path), destination);
-      continue;
+test("retired listings lead to the nearest direction, temporarily", () => {
+  for (const [from, to] of [
+    ["/products", "/clinical-directions"],
+    ["/brands/snibe/products", "/brands/snibe"],
+    ["/brands/bio-rad/products", "/brands/bio-rad"],
+    ["/products/equipment/clia", "/clinical-directions/immunoassay"],
+    ["/products/equipment/hba1c", "/clinical-directions/diabetes"],
+    ["/products/qc-software", "/clinical-directions/quality-control"],
+    ["/clinical-directions/blood-banks", "/clinical-directions/immunohematology"],
+    ["/clinical-directions/diabetes-and-metabolism/hba1c-analyzers", "/clinical-directions/diabetes"],
+  ]) assert.deepEqual(target(from), { from, to, permanent: false });
+});
+
+test("no address redirects twice or to a redirect, and every target is live with its anchor", () => {
+  const sources = redirects.map(({ from }) => from);
+  assert.equal(new Set(sources).size, sources.length);
+  for (const { from, to } of redirects) {
+    const [path, anchor] = to.split("#");
+    assert.equal(sources.includes(path), false, `${from} → ${to}`);
+    // A page that waits for its texts is the only allowed gap: the list is empty before the release.
+    if (awaitingContent.includes(path)) continue;
+    assert.ok(path === "/clinical-directions" || getRouteTarget(path), `${from} → ${to}`);
+    if (anchor) {
+      const items = loadGroup(path.split("/")[2], "uk").G3_items;
+      assert.ok(items.show && items.items.some((item) => item.anchor === anchor), `${from} → ${to}`);
     }
-    if (section === "test-menus") {
-      assert.ok(loadTests(slug).groups.length > 0, destination);
-      assert.equal(anchor, undefined, destination);
-      continue;
-    }
-    assert.equal(productsRouteKind(slug), "group", destination);
-    if (anchor === undefined) continue;
-    const items = loadGroup(slug, "uk").G3_items;
-    assert.ok(items.show, destination);
-    const anchors = items.items.map((item) => item.anchor);
-    assert.ok(anchors.includes(anchor), `${destination}: no #${anchor}`);
   }
 });
 
-test("old addresses are gone from the catalog and the sitemap", () => {
+test("a redirect never shadows a live page or direction", () => {
+  for (const { from } of redirects) assert.equal(getRouteTarget(from), undefined, from);
+});
+
+test("rules cover both locales", () => {
+  const rules = redirectRules();
+  assert.equal(rules.length, redirects.length);
+  assert.deepEqual(rules.find((rule) => rule.source.endsWith("/products/maglumi-x10")), {
+    source: "/:locale(uk|en)/products/maglumi-x10",
+    destination: "/:locale/clinical-directions/immunoassay",
+    permanent: false,
+  });
+});
+
+test("hidden pages have an entry and redirect temporarily", () => {
+  const known = new Set(allPages.map((page) => page.path));
+  for (const path of [...Object.keys(hiddenPages), ...awaitingContent]) assert.ok(known.has(path), path);
+  for (const path of Object.keys(hiddenPages)) assert.equal(target(path)?.permanent, false, path);
+});
+
+test("hidden pages are absent from the catalog, brand listings, sitemap, llms.txt and content links", () => {
   const publicPaths = new Set(listPublicPaths());
-  for (const source of Object.keys(legacyRedirects)) {
-    assert.equal(getProduct(source.replace("/products/", "")), undefined, source);
-    assert.equal(publicPaths.has(source), false, source);
+  const llms = buildLlmsTxt("https://labwell.com.ua");
+  const listed = new Set(["snibe", "bio-rad"].flatMap((id) => getBrandSections(id).flatMap((block) => block.pages.map((page) => page.path))));
+  for (const path of [...Object.keys(hiddenPages), ...awaitingContent]) {
+    assert.equal(getPageByPath(path), undefined, path);
+    assert.equal(isRedirectedPath(path), true, path);
+    assert.equal(publicPaths.has(path), false, path);
+    assert.equal(listed.has(path), false, path);
+    assert.equal(new RegExp(`${path}(?![\\w-])`).test(llms), false, path);
+    assert.equal(resolveHref(path, "uk"), null, path);
   }
-});
-
-test("rules are permanent and cover both locales", () => {
-  const rules = legacyRedirectRules();
-  assert.equal(rules.length, Object.keys(legacyRedirects).length);
-  for (const rule of rules) {
-    assert.equal(rule.permanent, true);
-    assert.match(rule.source, /^\/:locale\(uk\|en\)\/(products|clinical-directions)\//);
-    assert.match(rule.destination, /^\/:locale\/(products|test-menus|clinical-directions)\//);
-  }
+  for (const { path } of categories) assert.ok(publicPaths.has(path), path);
+  for (const { from } of redirects) assert.equal(publicPaths.has(from), false, from);
 });

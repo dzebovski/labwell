@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -20,5 +21,6 @@ export default defineProduct({
     uk: "Molecision MP — автоматичні системи Snibe для виділення нуклеїнових кислот: MP-32 обробляє до 32 зразків за цикл, MP-96 — до 96. Постачання в Україні — LabWell.",
   },
   sourceUrl: "https://www.snibe.com/en/product/Molecular/539.html",
-  catalog: { group: "equipment", section: "molecular" },
+  // Колишнє місце в меню: group "equipment", section "molecular".
+  catalog: { group: "molecular" },
 });

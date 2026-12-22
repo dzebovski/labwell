@@ -27,7 +27,7 @@ export default async function ClinicalDirectionsPage({ params }: Props) {
       locale={locale}
       title={dictionary.pages.clinicalDirections}
       trail={getRootTrail("clinical", locale)}
-      blocks={getListingBlocks("clinical", locale, dictionary.navigation.otherSolutions)}
+      blocks={getListingBlocks(locale)}
     />
   );
 }

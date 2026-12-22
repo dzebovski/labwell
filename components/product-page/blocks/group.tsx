@@ -13,7 +13,7 @@ import { HeroShell } from "./hero";
 import { OrderTable } from "./items-table";
 import { Photo } from "./photo";
 import { PrefillLink } from "./prefill";
-import { Section } from "./shared";
+import { keepModelNames, Section } from "./shared";
 
 export function GroupHero({
   page,
@@ -36,7 +36,6 @@ export function GroupHero({
       primaryCta={hero.primaryCta}
       secondaryCta={hero.secondaryCta}
       labels={labels}
-      mediaWidth="35rem"
       extra={
         hero.chips ? (
           <div className={t.chips}>
@@ -76,35 +75,42 @@ export function GroupHero({
               </span>
             ))}
           </div>
-        ) : (
-          <div className={`${styles.heroMedia} ${t.heroPlaceholder}`}>
-            <Photo alt={media.alt} sizes="100vw" />
-          </div>
-        )
+        ) : null
       }
     />
   );
 }
 
+/** Columns of the section cards: up to five in a row, without a lonely last card where possible. */
+function sectionColumns(count: number) {
+  if (count <= 5) return count;
+  if (count % 4 === 0 || count === 7) return 4;
+  return count % 5 === 0 ? 5 : 3;
+}
+
 /** G2 for a page of lines: cards that lead to the sub-sections below. */
 export function GroupSections({ sections }: { sections: NonNullable<GroupPageModel["sections"]> }) {
+  // Photos only when most cards have one: a row of empty frames says nothing.
+  const showPhotos = sections.items.filter((item) => item.imageSrc).length * 2 > sections.items.length;
   return (
     <Section id="lines" labelledBy="lines-title">
       <div className={t.head}>
         <div className={t.headCopy}>
           {sections.eyebrow ? <span className={styles.eyebrow}>{sections.eyebrow}</span> : null}
           <h2 id="lines-title" className={styles.h2}>
-            {sections.h2}
+            {keepModelNames(sections.h2)}
           </h2>
         </div>
       </div>
-      <ul className={t.sectionGrid} style={{ "--count": sections.items.length } as CSSProperties}>
+      <ul className={t.sectionGrid} style={{ "--count": sectionColumns(sections.items.length) } as CSSProperties}>
         {sections.items.map((item) => (
           <li key={item.anchor}>
             <Link href={item.href} className={t.sectionCard}>
-              <span className={t.sectionPhoto}>
-                <Photo src={item.imageSrc} alt={item.imageAlt ?? item.title} sizes="(min-width: 64rem) 22rem, 90vw" decorative />
-              </span>
+              {showPhotos ? (
+                <span className={t.sectionPhoto}>
+                  <Photo src={item.imageSrc} alt={item.imageAlt ?? item.title} sizes="(min-width: 64rem) 22rem, 90vw" decorative />
+                </span>
+              ) : null}
               <span className={t.sectionBody}>
                 {item.eyebrow ? <span className={styles.eyebrow}>{item.eyebrow}</span> : null}
                 {/* h3 is reserved for the sub-sections below: the card title is a styled span inside the link. */}
@@ -128,7 +134,7 @@ export function GroupItems({
   labels,
 }: {
   items: NonNullable<GroupPageModel["items"]>;
-  labels: { positionLabel: string; askPrefill: string };
+  labels: { askPrefill: string };
 }) {
   return (
     <Section id="items" labelledBy="items-title">
@@ -136,7 +142,7 @@ export function GroupItems({
         <div className={t.headCopy}>
           {items.eyebrow ? <span className={styles.eyebrow}>{items.eyebrow}</span> : null}
           <h2 id="items-title" className={styles.h2}>
-            {items.h2}
+            {keepModelNames(items.h2)}
           </h2>
         </div>
       </div>
@@ -154,22 +160,22 @@ function GroupItem({
   labels,
 }: {
   item: GroupItemModel;
-  labels: { positionLabel: string; askPrefill: string };
+  labels: { askPrefill: string };
 }) {
   return (
-    <article id={item.anchor} className={`${styles.card} ${t.article}`} aria-labelledby={`${item.anchor}-title`}>
-      <div className={t.articleMedia}>
-        <div className={t.articlePhoto}>
-          <Photo src={item.imageSrc} alt={item.imageAlt} sizes="(min-width: 64rem) 25rem, 90vw" />
+    <article id={item.anchor} className={`${styles.card} ${t.article}`}
+      data-media={item.imageSrc ? "true" : undefined}
+      aria-labelledby={`${item.anchor}-title`}>
+      {item.imageSrc ? (
+        <div className={t.articleMedia}>
+          <div className={t.articlePhoto}>
+            <Photo src={item.imageSrc} alt={item.imageAlt} sizes="(min-width: 64rem) 25rem, 90vw" />
+          </div>
         </div>
-        <span className={t.position}>
-          {labels.positionLabel.replace("{n}", String(item.position)).replace("{total}", String(item.total))}
-        </span>
-      </div>
+      ) : null}
 
       <div className={t.articleBody}>
         <div className={t.articleHead}>
-          <span className={t.anchorChip}>#{item.anchor}</span>
           <span className={styles.eyebrow}>{item.eyebrow}</span>
         </div>
         <h3 id={`${item.anchor}-title`} className={t.articleTitle}>

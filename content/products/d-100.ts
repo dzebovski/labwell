@@ -11,6 +11,10 @@ export default defineProduct({
     en: "Hemoglobin testing system",
     uk: "Система визначення гемоглобіну",
   },
+  keySpec: {
+    en: "80 tests/h",
+    uk: "80 тестів/год",
+  },
   seoTitle: {
     en: "D-100 Hemoglobin Testing System | Bio-Rad",
     uk: "D-100 Система визначення гемоглобіну | Bio-Rad",
@@ -24,16 +28,5 @@ export default defineProduct({
     uk: "Джерелом є сторінка сімейства продуктів; підтвердьте конфігурацію та доступність у Великій Британії.",
   },
   sourceUrl: "https://www.bio-rad.com/en-us/category/d-100-hemoglobin-testing-solution?ID=NVVIN015",
-  catalog: { group: "equipment", section: "hba1c" },
-  clinical: [
-    {
-      direction: "diabetes-and-metabolism",
-      section: "hba1c-analyzers",
-      // Editorial note from the source sheet; "row N" refers to that sheet.
-      note: {
-        en: "Same model as row 9; consider one shared Labwell product page.",
-        uk: "Та сама модель, що й у рядку 9; розгляньте одну спільну сторінку продукту Labwell.",
-      },
-    },
-  ],
+  catalog: { group: "diabetes", section: "d-100" },
 });

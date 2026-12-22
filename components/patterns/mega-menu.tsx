@@ -1,58 +1,34 @@
 "use client";
 
-import { ArrowRight, ChevronRight, MessageSquare, X } from "lucide-react";
+import { ArrowRight, ChevronRight, CornerDownRight, ImageIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useState, type KeyboardEvent, type PointerEvent } from "react";
 
-import { IconButton } from "@/components/ui/primitives";
-import type { HeaderBrand, HeaderMegaLeaf, HeaderNavigationItem } from "@/lib/site-navigation";
+import { hasWideMargins } from "@/components/product-page/blocks/photo";
+import type { HeaderNavigationItem, NavigationBrand, NavigationBrandPanel, NavigationPage } from "@/lib/site-navigation";
 import styles from "./mega-menu.module.css";
 
-type PanelId = "catalog" | "clinical" | "brands";
-
-type TaxonomyLabels = {
-  railTitle: string;
-  sectionTitle: string;
-  all: string;
-  /** Two labels, in the order of `otherPanels[panel]`. */
-  otherWays: string[];
-};
-
 export type MegaMenuLabels = {
-  viewing: string;
-  catalog: TaxonomyLabels;
-  clinical: TaxonomyLabels;
-  brands: { all: string; linesTitle: string; about: string; itemsInCatalog: string };
-  searchOtherWay: string;
+  allDirections: string;
+  allBrands: string;
   details: string;
-  requestPrice: string;
-  consultationText: string;
-  consultationCta: string;
-};
-
-const otherPanels: Record<"catalog" | "clinical", PanelId[]> = {
-  catalog: ["clinical", "brands"],
-  clinical: ["catalog", "brands"],
+  consultation: string;
 };
 
 type MegaItem = Extract<HeaderNavigationItem, { type: "mega" }>;
-type TaxonomyItem = Extract<MegaItem, { panel: "catalog" | "clinical" }>;
+type DirectionsItem = Extract<MegaItem, { panel: "directions" }>;
 type BrandsItem = Extract<MegaItem, { panel: "brands" }>;
 
 export type MegaPanelProps = {
   item: MegaItem;
   id: string;
   labels: MegaMenuLabels;
-  closeLabel: string;
   contactHref: string;
+  /** The panel opens on the direction and the page the visitor is looking at. */
+  pathname: string;
   /** A link inside the panel was followed. */
   onNavigate: () => void;
-  /** The close button: the header restores focus to the tab. */
-  onClose: () => void;
-  onSwitch: (panel: PanelId) => void;
-  /** Move focus into the panel once it is shown (after "Search another way"). */
-  autoFocus?: boolean;
 };
 
 /** Hover selects items for a mouse only; touch and keyboard select through click and focus. */
@@ -62,7 +38,7 @@ function onMouse(action: () => void) {
   };
 }
 
-/** Up/Down/Home/End move focus between the buttons of a list; focus selects the item. */
+/** Up/Down/Home/End move focus between the direction buttons; focus selects the direction. */
 function moveFocus(event: KeyboardEvent<HTMLElement>) {
   if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
   const items = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("button[data-roving]"));
@@ -75,310 +51,185 @@ function moveFocus(event: KeyboardEvent<HTMLElement>) {
   items[next].focus();
 }
 
-function BrandLogo({ brand, logo }: { brand: string; logo?: { src: string; width: number; height: number } }) {
-  return logo ? <Image src={logo.src} alt={brand} width={logo.width} height={logo.height} /> : <span className={styles.columnName}>{brand}</span>;
+/** The preview has room for one sentence; descriptions of pages have two or three. */
+function firstSentence(text: string) {
+  return text.split(/(?<=[.!?])\s+(?=\p{Lu})/u)[0];
 }
 
-function PanelHeader({
-  item,
-  labels,
-  trail,
-  allLabel,
-  closeLabel,
-  onNavigate,
-  onClose,
-}: {
-  item: MegaItem;
-  labels: MegaMenuLabels;
-  trail: { label: string; current: boolean }[];
-  allLabel: string;
-  closeLabel: string;
-  onNavigate: () => void;
-  onClose: () => void;
-}) {
-  return (
-    <div className={styles.header}>
-      <nav className={styles.trail} aria-label={labels.viewing}>
-        <ol className={styles.trailList}>
-          <li className={styles.trailItem}>
-            <Link href={item.href} className={styles.trailRoot} onClick={onNavigate}>
-              {item.label}
-            </Link>
-          </li>
-          {trail.map((crumb) => (
-            <li key={crumb.label} className={`${styles.trailItem} ${crumb.current ? styles.trailItemCurrent : ""}`}>
-              <ChevronRight size={14} aria-hidden="true" />
-              <span aria-current={crumb.current ? "location" : undefined}>{crumb.label}</span>
-            </li>
-          ))}
-        </ol>
-      </nav>
-      <Link href={item.href} className={styles.allLink} onClick={onNavigate}>
-        {allLabel}
-        <ArrowRight size={15} aria-hidden="true" />
-      </Link>
-      <IconButton label={closeLabel} className={styles.closeButton} onClick={onClose}>
-        <X size={18} aria-hidden="true" />
-      </IconButton>
-    </div>
+function BrandMark({ brand }: { brand: NavigationBrand }) {
+  return brand.logo ? (
+    <Image src={brand.logo.src} alt={brand.name} width={brand.logo.width} height={brand.logo.height} className={styles.logo} />
+  ) : (
+    <span className={styles.brandName}>{brand.name}</span>
   );
 }
 
-function Consultation({ labels, href, onNavigate }: { labels: MegaMenuLabels; href: string; onNavigate: () => void }) {
+function Preview({ page, labels, contactHref, onNavigate }: { page: NavigationPage } & Pick<MegaPanelProps, "labels" | "contactHref" | "onNavigate">) {
   return (
-    <div className={styles.consultation}>
-      <MessageSquare size={18} aria-hidden="true" />
-      <span className={styles.consultationText}>{labels.consultationText}</span>
-      <Link href={href} className={styles.consultationLink} onClick={onNavigate}>
-        {labels.consultationCta}
-        <ArrowRight size={15} aria-hidden="true" />
-      </Link>
-    </div>
-  );
-}
-
-function Preview({
-  leaf,
-  labels,
-  contactHref,
-  onNavigate,
-}: {
-  leaf: HeaderMegaLeaf;
-  labels: MegaMenuLabels;
-  contactHref: string;
-  onNavigate: () => void;
-}) {
-  return (
-    <aside className={`${styles.preview} ${leaf.photo ? "" : styles.previewNoPhoto}`} aria-live="polite">
-      {leaf.photo ? (
-        <div className={styles.previewPhoto}>
-          <Image src={leaf.photo} alt="" fill sizes="200px" />
-        </div>
-      ) : null}
+    <aside className={styles.preview} aria-live="polite">
+      <BrandMark brand={page.brand} />
+      <div className={styles.photo} data-empty={page.photo ? undefined : "true"}>
+        {page.photo ? (
+          <Image src={page.photo} alt="" fill sizes="400px" data-closer={hasWideMargins(page.photo) ? "true" : undefined} />
+        ) : (
+          <ImageIcon size={32} strokeWidth={1.4} aria-hidden="true" />
+        )}
+      </div>
       <div className={styles.previewText}>
-        <span className={styles.previewBrand}>{leaf.brand}</span>
-        <h3 className={styles.previewName}>{leaf.label}</h3>
-        {leaf.itemType ? <span className={styles.previewKind}>{leaf.itemType}</span> : null}
-        <p className={styles.previewDescription}>{leaf.description}</p>
+        <h3 className={styles.previewName}>{page.label}</h3>
+        <p className={styles.previewDescription}>{firstSentence(page.description)}</p>
       </div>
       <div className={styles.previewActions}>
-        <Link href={leaf.href} className={styles.buttonPrimary} onClick={onNavigate}>
+        <Link href={page.href} className={styles.buttonPrimary} onClick={onNavigate}>
           {labels.details}
-          <ArrowRight size={15} aria-hidden="true" />
         </Link>
-        <Link href={contactHref} className={styles.buttonGhost} onClick={onNavigate}>
-          {labels.requestPrice}
+        <Link href={contactHref} className={styles.buttonSecondary} onClick={onNavigate}>
+          {labels.consultation}
         </Link>
       </div>
     </aside>
   );
 }
 
-function TaxonomyPanel({ item, labels, closeLabel, contactHref, onNavigate, onClose, onSwitch, autoFocus }: MegaPanelProps & { item: TaxonomyItem }) {
-  const text = labels[item.panel];
-  const [groupId, setGroupId] = useState<string | null>(null);
-  const [sectionId, setSectionId] = useState<string | null>(null);
-  const [leafId, setLeafId] = useState<string | null>(null);
-  const railRef = useRef<HTMLDivElement>(null);
+function DirectionsPanel({ item, labels, contactHref, pathname, onNavigate }: MegaPanelProps & { item: DirectionsItem }) {
+  const [directionId, setDirectionId] = useState(
+    () =>
+      item.directions.find(
+        (entry) =>
+          entry.href === pathname ||
+          entry.sections.some((section) => section.pages.some((page) => [page, ...page.children].some((leaf) => leaf.href === pathname))),
+      )?.id,
+  );
+  const [pageId, setPageId] = useState<string | null>(null);
 
-  const group = item.groups.find((entry) => entry.id === groupId) ?? item.groups[0];
-  const section = group?.sections.find((entry) => entry.id === sectionId) ?? group?.sections[0];
-  const results = section?.results ?? group?.results;
-  const leaves = results?.columns.flatMap((column) => column.links) ?? [];
-  const leaf = leaves.find((entry) => entry.id === leafId) ?? leaves[0];
+  const direction = item.directions.find((entry) => entry.id === directionId) ?? item.directions[0];
+  if (!direction) return null;
 
-  useEffect(() => {
-    if (autoFocus) railRef.current?.querySelector<HTMLButtonElement>('button[tabindex="0"]')?.focus();
-  }, [autoFocus]);
+  const pages = direction.sections.flatMap((section) => section.pages.flatMap((page) => [page, ...page.children]));
+  const selected = pages.find((page) => page.id === pageId) ?? pages.find((page) => page.href === pathname) ?? pages[0];
 
-  if (!group || !results) return null;
-
-  function selectGroup(id: string) {
-    if (id === group.id) return;
-    setGroupId(id);
-    setSectionId(null);
-    setLeafId(null);
+  function selectDirection(id: string) {
+    if (id === direction.id) return;
+    setDirectionId(id);
+    setPageId(null);
   }
 
-  function selectSection(id: string) {
-    if (id === section?.id) return;
-    setSectionId(id);
-    setLeafId(null);
-  }
-
-  const trail = section
-    ? [
-        { label: group.label, current: false },
-        { label: section.label, current: true },
-      ]
-    : [{ label: group.label, current: true }];
+  const row = (page: NavigationPage, nested = false) => (
+    <Link
+      href={page.href}
+      className={styles.page}
+      data-selected={page.id === selected?.id ? "true" : undefined}
+      data-nested={nested ? "true" : undefined}
+      aria-current={page.href === pathname ? "page" : undefined}
+      onPointerEnter={onMouse(() => setPageId(page.id))}
+      onFocus={() => setPageId(page.id)}
+      onClick={onNavigate}
+    >
+      {nested ? <CornerDownRight size={18} aria-hidden="true" /> : null}
+      <span className={styles.pageText}>
+        {page.label}
+        {page.note ? <span className={styles.pageNote}>{page.note}</span> : null}
+      </span>
+      {page.keySpec ? <span className={styles.pageFact}>{page.keySpec}</span> : null}
+    </Link>
+  );
 
   return (
-    <>
-      <PanelHeader item={item} labels={labels} trail={trail} allLabel={text.all} closeLabel={closeLabel} onNavigate={onNavigate} onClose={onClose} />
-      <div className={`${styles.body} ${section ? "" : styles.bodyFlat}`}>
-        <div className={styles.rail} ref={railRef} onKeyDown={moveFocus}>
-          <div className={styles.listTitle}>{text.railTitle}</div>
-          {item.groups.map((entry) => {
-            const active = entry.id === group.id;
-            return (
-              <button
-                key={entry.id}
-                type="button"
-                data-roving=""
-                tabIndex={active ? 0 : -1}
-                aria-pressed={active}
-                className={`${styles.row} ${active ? styles.rowActive : ""}`}
-                onPointerEnter={onMouse(() => selectGroup(entry.id))}
-                onFocus={() => selectGroup(entry.id)}
-                onClick={() => selectGroup(entry.id)}
-              >
-                <span className={styles.rowLabel}>{entry.label}</span>
-                <span className={styles.rowCount} aria-hidden="true">{entry.count}</span>
-                <span className={styles.srOnly}>{entry.countLabel}</span>
-                <ChevronRight size={16} aria-hidden="true" />
-              </button>
-            );
-          })}
-          <div className={styles.alternatives}>
-            <div className={styles.listTitle}>{labels.searchOtherWay}</div>
-            {otherPanels[item.panel].map((target, index) => (
-              <button key={target} type="button" className={styles.alternative} onClick={() => onSwitch(target)}>
-                {text.otherWays[index]}
-                <ArrowRight size={14} aria-hidden="true" />
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {section ? (
-          <div className={styles.sections} onKeyDown={moveFocus}>
-            <div className={styles.listTitle}>{text.sectionTitle}</div>
-            {group.sections.map((entry) => {
-              const active = entry.id === section.id;
-              return (
-                <button
-                  key={entry.id}
-                  type="button"
-                  data-roving=""
-                  tabIndex={active ? 0 : -1}
-                  aria-pressed={active}
-                  className={`${styles.row} ${active ? styles.rowActive : ""}`}
-                  onPointerEnter={onMouse(() => selectSection(entry.id))}
-                  onFocus={() => selectSection(entry.id)}
-                  onClick={() => selectSection(entry.id)}
-                >
-                  <span className={styles.rowLabel}>{entry.label}</span>
-                  <span className={styles.rowCount} aria-hidden="true">{entry.count}</span>
-                  <span className={styles.srOnly}>{entry.countLabel}</span>
-                  <ChevronRight size={16} aria-hidden="true" />
-                </button>
-              );
-            })}
-          </div>
-        ) : null}
-
-        <div className={styles.results}>
-          <div className={styles.columns} style={{ "--mega-columns": Math.max(2, results.columns.length) } as CSSProperties}>
-            {results.columns.map((column) => (
-              <section key={column.brandId} className={styles.column} aria-label={`${column.brand}, ${column.countLabel}`}>
-                <div className={styles.columnHead}>
-                  <BrandLogo brand={column.brand} logo={column.logo} />
-                  <span className={styles.columnCount}>{column.countLabel}</span>
-                </div>
-                {column.links.map((link) => (
-                  <Link
-                    key={link.id}
-                    href={link.href}
-                    className={`${styles.leaf} ${leaf?.id === link.id ? styles.leafActive : ""}`}
-                    onPointerEnter={onMouse(() => setLeafId(link.id))}
-                    onFocus={() => setLeafId(link.id)}
-                    onClick={onNavigate}
-                  >
-                    <span className={styles.leafText}>
-                      <span className={styles.leafLabel}>{link.label}</span>
-                      {link.meta ? <span className={styles.leafMeta}>{link.meta}</span> : null}
-                    </span>
-                    <ChevronRight size={16} aria-hidden="true" />
-                  </Link>
-                ))}
-                {column.more ? (
-                  <Link href={column.more.href} className={styles.more} onClick={onNavigate}>
-                    {column.more.label} →
-                  </Link>
-                ) : null}
-              </section>
-            ))}
-          </div>
-          {leaf ? <Preview leaf={leaf} labels={labels} contactHref={contactHref} onNavigate={onNavigate} /> : null}
-        </div>
+    <div className={styles.directions}>
+      <div className={styles.rail} onKeyDown={moveFocus}>
+        {item.directions.map((entry) => {
+          const active = entry.id === direction.id;
+          return (
+            <button
+              key={entry.id}
+              type="button"
+              data-roving=""
+              tabIndex={active ? 0 : -1}
+              aria-pressed={active}
+              className={styles.direction}
+              onPointerEnter={onMouse(() => selectDirection(entry.id))}
+              onFocus={() => selectDirection(entry.id)}
+              onClick={() => selectDirection(entry.id)}
+            >
+              <span className={styles.label} data-label={entry.label}>{entry.label}</span>
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
+          );
+        })}
+        <Link href={item.href} className={styles.railLink} onClick={onNavigate}>
+          {labels.allDirections}
+          <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </div>
-      <Consultation labels={labels} href={contactHref} onNavigate={onNavigate} />
-    </>
+
+      <div className={styles.pages}>
+        <Link href={direction.href} className={styles.directionLink} aria-current={direction.href === pathname ? "page" : undefined} onClick={onNavigate}>
+          {direction.label}
+          <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+        {direction.sections.map((section) => (
+          <section key={section.id} aria-label={section.label ?? direction.label}>
+            {section.label ? <div className={styles.sectionLabel}>{section.label}</div> : null}
+            <ul className={styles.pageList}>
+              {section.pages.map((page) => (
+                <li key={page.id}>
+                  {row(page)}
+                  {page.children.length ? (
+                    <ul className={styles.nestedList}>
+                      {page.children.map((child) => (
+                        <li key={child.id}>{row(child, true)}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      {selected ? <Preview page={selected} labels={labels} contactHref={contactHref} onNavigate={onNavigate} /> : null}
+    </div>
   );
 }
 
-function BrandCard({ brand, labels, onNavigate }: { brand: HeaderBrand; labels: MegaMenuLabels["brands"]; onNavigate: () => void }) {
+function BrandColumn({ brand, onNavigate }: { brand: NavigationBrandPanel; onNavigate: () => void }) {
   return (
-    <section className={styles.brand} aria-label={brand.label}>
-      <div className={styles.brandHead}>
-        <div className={styles.brandIdentity}>
-          {brand.logo ? <Image src={brand.logo.src} alt={brand.label} width={brand.logo.width} height={brand.logo.height} /> : <span className={styles.brandName}>{brand.label}</span>}
-          <span className={styles.brandCount}>
-            {brand.countLabel} {labels.itemsInCatalog}
-          </span>
-        </div>
-        <Link href={brand.allHref} className={styles.buttonGhost} onClick={onNavigate}>
-          {brand.allLabel}
-          <ArrowRight size={15} aria-hidden="true" />
-        </Link>
-      </div>
-      <div className={styles.listTitle}>{labels.linesTitle}</div>
-      <ul className={styles.brandLines}>
-        {brand.lines.map((line) => (
-          <li key={line.id}>
-            <Link href={line.href} className={styles.brandLine} onClick={onNavigate}>
-              <span className={styles.brandLineTitle}>
-                {line.label}
-                <ChevronRight size={16} aria-hidden="true" />
-              </span>
-              <span className={styles.brandLineText}>{line.description}</span>
+    <section className={styles.brand} aria-label={brand.name}>
+      <Link href={brand.href} className={styles.brandLink} onClick={onNavigate}>
+        <BrandMark brand={brand} />
+        <ArrowRight size={20} aria-hidden="true" />
+      </Link>
+      <ul className={styles.brandDirections}>
+        {brand.directions.map((direction) => (
+          <li key={direction.id}>
+            <Link href={direction.href} className={styles.brandDirection} onClick={onNavigate}>
+              <span>{direction.label}</span>
+              <span className={styles.brandSummary}>{direction.summary}</span>
             </Link>
           </li>
         ))}
       </ul>
-      {brand.about ? (
-        <Link href={brand.about.href} className={styles.brandAbout} onClick={onNavigate}>
-          <span className={styles.brandAboutTitle}>
-            {brand.about.label}
-            <ArrowRight size={15} aria-hidden="true" />
-          </span>
-          <span className={styles.brandAboutText}>{brand.about.description}</span>
-        </Link>
-      ) : null}
     </section>
   );
 }
 
-function BrandsPanel({ item, labels, closeLabel, contactHref, onNavigate, onClose }: MegaPanelProps & { item: BrandsItem }) {
+function BrandsPanel({ item, onNavigate }: MegaPanelProps & { item: BrandsItem }) {
   return (
-    <>
-      <PanelHeader item={item} labels={labels} trail={[]} allLabel={labels.brands.all} closeLabel={closeLabel} onNavigate={onNavigate} onClose={onClose} />
-      <div className={styles.brands} style={{ "--mega-columns": Math.max(2, item.brands.length) } as CSSProperties}>
-        {item.brands.map((brand) => (
-          <BrandCard key={brand.id} brand={brand} labels={labels.brands} onNavigate={onNavigate} />
-        ))}
-      </div>
-      <Consultation labels={labels} href={contactHref} onNavigate={onNavigate} />
-    </>
+    <div className={styles.brands}>
+      {item.brands.map((brand) => (
+        <BrandColumn key={brand.id} brand={brand} onNavigate={onNavigate} />
+      ))}
+    </div>
   );
 }
 
+/** Panel under the header (mockups V13-B1, B2, B3 and B5). */
 export function MegaPanel(props: MegaPanelProps) {
   const { item, id } = props;
   return (
     <div id={id} role="region" aria-label={item.label} className={styles.panel}>
-      {item.panel === "brands" ? <BrandsPanel {...props} item={item} /> : <TaxonomyPanel {...props} item={item} />}
+      {item.panel === "brands" ? <BrandsPanel {...props} item={item} /> : <DirectionsPanel {...props} item={item} />}
     </div>
   );
 }

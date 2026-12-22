@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { TestMenuPage } from "@/components/product-page/test-menu-page";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { isRedirectedPath } from "@/lib/legacy-redirects";
 import { hasTestMenuContent, listTestMenuSlugs } from "@/lib/site-content/load";
 import { getTestMenuMetadata, getTestMenuPageModel } from "@/lib/site-content/pages";
 
@@ -13,7 +14,9 @@ type Props = { params: Promise<{ locale: string; slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return listTestMenuSlugs().map((slug) => ({ slug }));
+  return listTestMenuSlugs()
+    .filter((slug) => !isRedirectedPath(`/test-menus/${slug}`))
+    .map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

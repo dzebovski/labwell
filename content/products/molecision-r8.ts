@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -20,5 +21,6 @@ export default defineProduct({
     uk: "Прилад Molecision для молекулярної діагностики в клінічних дослідженнях.",
   },
   sourceUrl: "https://www.snibe.com/en/product/Molecular/87.html",
-  catalog: { group: "equipment", section: "molecular" },
+  // Колишнє місце в меню: group "equipment", section "molecular".
+  catalog: { group: "molecular" },
 });

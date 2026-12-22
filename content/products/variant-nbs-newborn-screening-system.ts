@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -20,5 +21,6 @@ export default defineProduct({
     uk: "VARIANT nbs — ВЕРХ-система Bio-Rad для скринінгу гемоглобінопатій новонароджених: до 1 128 зразків за запуск. Постачання й обслуговування — LabWell.",
   },
   sourceUrl: "https://www.bio-rad.com/",
-  catalog: { group: "equipment", section: "hba1c" },
+  // Колишнє місце в меню: group "equipment", section "hba1c".
+  catalog: { group: "diabetes", section: "variant" },
 });

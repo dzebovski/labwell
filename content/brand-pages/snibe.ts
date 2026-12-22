@@ -1,23 +1,19 @@
 import { defineBrandPage } from "../define.ts";
 
-// Brand overview page: no slug, served at /brands/{brand}.
+// Brand overview page: no slug, served at /brands/{brand}; its texts are in {brand}/{uk,en}.json.
 export default defineBrandPage({
   brand: "snibe",
   navLabel: {
-    en: "About Snibe",
-    uk: "Про компанію Snibe",
+    en: "Snibe",
+    uk: "Snibe",
   },
   seoTitle: {
-    en: "About Snibe",
-    uk: "Про Snibe",
+    en: "Snibe: MAGLUMI and Biossays analyzers, test menus",
+    uk: "Snibe: аналізатори MAGLUMI і Biossays та меню тестів",
   },
   description: {
-    en: "Learn about Snibe, a manufacturer of clinical laboratory instruments and in vitro diagnostic reagents.",
-    uk: "Дізнайтеся про Snibe — виробника приладів для клінічних лабораторій і реагентів для діагностики in vitro.",
-  },
-  todoNote: {
-    en: "Create Labwell’s own About Snibe page; confirm partner status, UK offering and approved brand wording.",
-    uk: "Створіть власну сторінку Labwell про Snibe; підтвердьте статус партнерства, пропозицію для Великої Британії та схвалені формулювання щодо бренду.",
+    en: "LabWell is an official distributor of Snibe in Ukraine: MAGLUMI immunoassay analyzers, Biossays chemistry analyzers and test menus. Selection and supply.",
+    uk: "LabWell — офіційний дистриб'ютор Snibe в Україні: аналізатори MAGLUMI для імуноаналізу, Biossays для біохімії та меню тестів. Підбір і постачання.",
   },
   sourceUrl: "https://www.snibe.com/en/about/",
 });

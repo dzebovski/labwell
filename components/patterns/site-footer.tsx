@@ -32,57 +32,63 @@ export function SiteFooter({ locale, homeHref, privacyHref, model, labels }: Sit
 
   return (
     <footer className={styles.footer}>
-      <div className={styles.grid}>
-        <div className={styles.about}>
-          <Link href={homeHref} className={styles.logoLink} aria-label={labels.home}>
-            <Image src={company.logo.src} alt={company.name} width={180} height={40} className={styles.logo} />
-          </Link>
-          <p className={styles.tagline}>{company.description[locale]}</p>
+      <div className={styles.inner}>
+        <div className={styles.grid}>
+          <div className={styles.about}>
+            <Link href={homeHref} className={styles.logoLink} aria-label={labels.home}>
+              <Image src={company.logo.src} alt={company.name} width={180} height={40} className={styles.logo} />
+            </Link>
+            <address className={styles.address}>
+              {company.legalName[locale]}
+              <br />
+              {company.address[locale]}
+            </address>
+          </div>
+
+          <nav aria-label={labels.navigation} className={styles.columns}>
+            {model.columns.map((column) => (
+              <div key={column.id}>
+                <h2 className={styles.heading}>
+                  {column.href ? <Link href={column.href}>{column.title}</Link> : column.title}
+                </h2>
+                <ul className={styles.list}>
+                  {column.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className={styles.link}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
 
-        <nav aria-label={labels.navigation} className={styles.columns}>
-          {model.columns.map((column) => (
-            <div key={column.id}>
-              <h2 className={styles.heading}>
-                {column.href ? <Link href={column.href}>{column.title}</Link> : column.title}
-              </h2>
-              <ul className={styles.list}>
-                {column.links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className={styles.link}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
-      </div>
-
-      <div className={styles.bottom}>
-        <p className={styles.legal}>
-          <span>{labels.copyright}</span>
-          <Link href={privacyHref} className={styles.legalLink}>{labels.privacy}</Link>
-        </p>
-        {contacts ? (
-          <ul className={styles.contacts} aria-label={labels.contacts}>
-            {contacts.phone ? (
-              <li>
-                <a href={contacts.phone.href} className={styles.contactLink}>
-                  {contacts.phone.label}
-                </a>
-              </li>
-            ) : null}
-            {contacts.email ? (
-              <li>
-                <a href={contacts.email.href} className={styles.contactLink}>
-                  {contacts.email.label}
-                </a>
-              </li>
-            ) : null}
-          </ul>
-        ) : null}
+        <div className={styles.bottom}>
+          <p className={styles.legal}>
+            <span>{labels.copyright}</span>
+            <Link href={privacyHref} className={styles.legalLink}>{labels.privacy}</Link>
+          </p>
+          {contacts ? (
+            <ul className={styles.contacts} aria-label={labels.contacts}>
+              {contacts.phone ? (
+                <li>
+                  <a href={contacts.phone.href} className={styles.contactLink}>
+                    {contacts.phone.label}
+                  </a>
+                </li>
+              ) : null}
+              {contacts.email ? (
+                <li>
+                  <a href={contacts.email.href} className={styles.contactLink}>
+                    {contacts.email.label}
+                  </a>
+                </li>
+              ) : null}
+            </ul>
+          ) : null}
+        </div>
       </div>
     </footer>
   );

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { buildLlmsTxt } from "./llms.ts";
-import { legacyRedirects, pendingRedirects } from "./legacy-redirects.ts";
+import { isRedirectedPath } from "./legacy-redirects.ts";
 import { listGroupSlugs, listOverviewSlugs, listProductSlugs, listTestMenuSlugs } from "./site-content/load.ts";
 
 const siteUrl = "https://labwell.com.ua";
@@ -21,14 +21,14 @@ test("llms.txt follows the llmstxt.org shape: H1, summary quote, H2 sections of 
   assert.ok((text.match(/^## /gm)?.length ?? 0) >= 6);
 });
 
-test("every T, G, C1 and C2 page is listed in both languages", () => {
+test("every live T, G, C1 and C2 page is listed in both languages", () => {
   const paths = [
     ...listProductSlugs().map((slug) => `/products/${slug}`),
     ...listGroupSlugs().map((slug) => `/products/${slug}`),
     ...listOverviewSlugs().map((slug) => `/products/${slug}`),
     ...listTestMenuSlugs().map((slug) => `/test-menus/${slug}`),
-  ];
-  assert.ok(paths.length >= 30);
+  ].filter((path) => !isRedirectedPath(path));
+  assert.ok(paths.length >= 15);
 
   for (const path of paths) {
     for (const locale of ["uk", "en"]) {
@@ -39,17 +39,14 @@ test("every T, G, C1 and C2 page is listed in both languages", () => {
 });
 
 test("links are absolute, unique, have a short description and never point at a redirect", () => {
-  const redirected = new Set([...Object.keys(legacyRedirects), ...pendingRedirects]);
-
   assert.equal(new Set(links.map((link) => link.url)).size, links.length);
   for (const link of links) {
     assert.ok(link.url.startsWith(`${siteUrl}/`), link.url);
     assert.ok(link.description.length > 40, link.url);
     assert.equal(link.title.endsWith("LabWell"), false, link.title);
     const path = link.url.replace(/^https:\/\/labwell\.com\.ua\/(?:uk|en)/, "");
-    assert.equal(redirected.has(path), false, link.url);
+    assert.equal(isRedirectedPath(path), false, link.url);
   }
   // Specific pages that used to be separate addresses now live on group pages.
   assert.equal(/\/products\/gel-testing(?![\w-])/.test(text), false);
-  assert.equal(/\/products\/d-10(?![\w-])/.test(text), false);
 });

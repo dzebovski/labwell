@@ -24,5 +24,5 @@ export default defineProduct({
     uk: "Підтвердьте обрані рівні контролю та аналіти для асортименту Labwell.",
   },
   sourceUrl: "https://www.qcnet.com/quality-controls/inteliq",
-  catalog: { group: "qc-software", section: "qc" },
+  catalog: { group: "quality-control", section: "internal" },
 });

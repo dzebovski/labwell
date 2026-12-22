@@ -9,7 +9,7 @@
   },
   "T1_breadcrumbs": [
     "Home",
-    "Products",
+    "Clinical directions",
     "Quality control",
     "InteliQ"
   ],
@@ -59,7 +59,7 @@
       {
         "icon": "barcode",
         "h3": "Barcoded control tubes",
-        "text": "The controls can be loaded into an analyzer without manually transferring target value data, according to the manufacturer."
+        "text": "The controls can be loaded into an analyzer without manually transferring target value data."
       },
       {
         "icon": "flask",
@@ -130,7 +130,6 @@
         ]
       }
     ],
-    "footnote": "Catalog numbers are from the official Bio-Rad catalog.",
     "cta": {
       "label": "Request these products",
       "href": "#contact"
@@ -139,7 +138,7 @@
   "T7_storage": {
     "show": true,
     "h2": "InteliQ storage and stability",
-    "caption": "Data for Assayed Multiqual Control and most analytes. According to the manufacturer.",
+    "caption": "Data for Assayed Multiqual Control and most analytes.",
     "rows": [
       {
         "label": "Matrix",
@@ -168,7 +167,7 @@
     "h2": "Other Bio-Rad quality controls",
     "allLink": {
       "label": "All quality control products",
-      "href": "/brands/bio-rad/quality-control-qc"
+      "href": "/clinical-directions/quality-control"
     },
     "cards": [
       {
@@ -223,7 +222,7 @@
       },
       {
         "q": "How should InteliQ controls be stored?",
-        "a": "Closed vials remain stable for 3 years at −20…−70 °C. Once opened, stability is 7 days at 2–8 °C, according to manufacturer data for Assayed Multiqual and most analytes."
+        "a": "Closed vials remain stable for 3 years at −20…−70 °C. Once opened, stability is 7 days at 2–8 °C, for Assayed Multiqual and most analytes."
       },
       {
         "q": "Is InteliQ compatible with our analyzer?",

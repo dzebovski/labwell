@@ -5,24 +5,24 @@
   "brand": "Snibe",
   "seo": {
     "title": "Меню CLIA-тестів MAGLUMI від Snibe | LabWell",
-    "description": "Меню CLIA-тестів MAGLUMI від Snibe: 278 параметрів у 22 групах із пошуком за назвою. Перегляньте перелік досліджень і аналізатори MAGLUMI у каталозі LabWell."
+    "description": "Меню CLIA-тестів MAGLUMI від Snibe: 278 параметрів у 22 групах із пошуком за назвою. Тести для аналізаторів MAGLUMI X3, X6 і X8 — LabWell."
   },
   "C1_hero": {
     "show": true,
     "breadcrumbs": [
       "Головна",
-      "Продукція",
-      "Реагенти й тести",
+      "Клінічні напрямки",
+      "Імуноаналіз",
       "Меню CLIA-тестів MAGLUMI"
     ],
     "brand": "Snibe",
     "eyebrow": "Меню тестів · CLIA",
     "h1": "Меню CLIA-тестів MAGLUMI — 278 параметрів Snibe",
-    "lead": "Меню CLIA-тестів MAGLUMI — це перелік параметрів Snibe для хемілюмінесцентного імуноаналізу. За даними Snibe, меню охоплює 278 параметрів у 22 групах; назви тестів наведено дослівно, як у виробника.",
+    "lead": "Меню CLIA-тестів MAGLUMI — це 278 параметрів для хемілюмінесцентного імуноаналізу у 22 групах. Назви тестів наведено англійською.",
     "stats": [
       {
         "value": "278",
-        "label": "параметрів, за даними Snibe"
+        "label": "параметрів у меню"
       },
       {
         "value": "22",
@@ -52,8 +52,18 @@
     "eyebrow": "Аналізатори MAGLUMI",
     "title": "Тести меню CLIA MAGLUMI виконують на аналізаторах MAGLUMI; перелік тестів для конкретної моделі уточнює менеджер",
     "links": [
-      { "label": "MAGLUMI", "href": "/products/maglumi" },
-      { "label": "MAGLUMI M Series", "href": "/products/maglumi-m-series" }
+      {
+        "label": "MAGLUMI X3",
+        "href": "/products/maglumi-x3"
+      },
+      {
+        "label": "MAGLUMI X6",
+        "href": "/products/maglumi-x6"
+      },
+      {
+        "label": "MAGLUMI X8",
+        "href": "/products/maglumi-x8"
+      }
     ]
   },
   "T10_faq": {

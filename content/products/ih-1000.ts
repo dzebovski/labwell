@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -20,15 +21,6 @@ export default defineProduct({
     uk: "Повністю автоматизована система з гелевими картками для серологічних досліджень груп крові з безперервним завантаженням зразків і реагентів.",
   },
   sourceUrl: "https://www.bio-rad.com/en-uk/product/ih-1000-system?ID=M0FPV8IVK",
-  catalog: { group: "equipment", section: "blood-group" },
-  clinical: [
-    {
-      direction: "blood-banks",
-      // Editorial note from the source sheet; "row N" refers to that sheet.
-      note: {
-        en: "Same model as row 14; consider one shared Labwell product page.",
-        uk: "Та сама модель, що й у рядку 14; розгляньте одну спільну сторінку продукту Labwell.",
-      },
-    },
-  ],
+  // Колишнє місце в меню: group "equipment", section "blood-group"; клінічні напрямки: direction "blood-banks".
+  catalog: { group: "immunohematology", section: "equipment" },
 });

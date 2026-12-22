@@ -9,7 +9,7 @@
   },
   "T1_breadcrumbs": [
     "Home",
-    "Products",
+    "Clinical directions",
     "Quality control",
     "Molecular controls"
   ],
@@ -59,7 +59,7 @@
       {
         "icon": "chart-no-axes-combined",
         "h3": "Characterized target values",
-        "text": "According to the manufacturer, ddPCR establishes target values for some products, while selected values are calibrated to WHO international standards."
+        "text": "ddPCR establishes target values for some products, while selected values are calibrated to WHO international standards."
       }
     ]
   },

@@ -28,7 +28,6 @@ export type ProductPageLabels = {
   phone: string;
   email: string;
   documentBadge: string;
-  positionLabel: string;
   groupFilter: string;
   askPrefill: string;
   compareCorner: string;
@@ -64,10 +63,10 @@ export function ProductPage({
       {page.items ? <ItemsTable items={page.items} /> : null}
       {page.storage ? <Storage storage={page.storage} /> : null}
       {page.documents ? <Documents documents={page.documents} labels={labels} /> : null}
+      {page.related ? <Related related={page.related} /> : null}
       {page.faq ? <Faq faq={page.faq} /> : null}
       {page.labwell ? <Labwell labwell={page.labwell} /> : null}
       {page.contact ? <Contact contact={page.contact} labels={labels} /> : null}
-      {page.related ? <Related related={page.related} /> : null}
     </main>
   );
 }

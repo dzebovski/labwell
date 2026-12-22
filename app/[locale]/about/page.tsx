@@ -18,7 +18,6 @@ import { JsonLdScripts } from "@/components/product-page/blocks/json-ld";
 import { Section } from "@/components/product-page/blocks/shared";
 import productStyles from "@/components/product-page/product-page.module.css";
 import { buttonClassName } from "@/components/ui/primitives";
-import { catalogGroups } from "@/content/taxonomy";
 import { getStaticTrail, trailCrumbs } from "@/lib/breadcrumbs";
 import { getCategory } from "@/lib/catalog";
 import { isLocale } from "@/i18n/config";
@@ -39,12 +38,6 @@ export async function generateMetadata({ params }: AboutPageProps): Promise<Meta
   return contentMetadata(content.seo, "/about", locale);
 }
 
-/** Catalog path of a direction id, e.g. "clia" → /products/equipment/clia. */
-function areaPath(id: string) {
-  const group = catalogGroups.find((entry) => entry.sections.some((section) => section.id === id));
-  return group ? getCategory("catalog", group.id, id)?.path : undefined;
-}
-
 export default async function AboutPage({ params }: AboutPageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -53,7 +46,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const trail = getStaticTrail(dictionary.pages.about, locale);
   const url = `${SITE_URL}/${locale}/about`;
   const areas = content.areas.items.map((item) => {
-    const path = areaPath(item.id);
+    const path = getCategory(item.id)?.path;
     return { ...item, href: path ? withLocale(locale, path) : undefined };
   });
 

@@ -31,7 +31,6 @@ export function OverviewHero({
       lead={hero.lead}
       primaryCta={hero.primaryCta}
       labels={labels}
-      mediaWidth="35rem"
       media={
         <ul className={t.lineup} style={{ "--count": hero.tiles.length } as CSSProperties}>
           {hero.tiles.map((tile) => (
@@ -71,7 +70,6 @@ function ModelCard({ model }: { model: ModelCardModel }) {
 }
 
 function RelatedWide({ item }: { item: RelatedWideModel }) {
-  const dark = item.kind === "test-menu";
   const body = (
     <>
       {item.bigNumber ? (
@@ -85,20 +83,19 @@ function RelatedWide({ item }: { item: RelatedWideModel }) {
         </span>
       ) : null}
       <span className={t.wideCopy}>
-        <span className={dark ? t.wideEyebrowDark : styles.eyebrow}>{item.eyebrow}</span>
+        <span className={styles.eyebrow}>{item.eyebrow}</span>
         <span className={t.wideTitle}>{item.title}</span>
-        <span className={dark ? t.wideTextDark : t.wideText}>{item.text}</span>
+        <span className={t.wideText}>{item.text}</span>
       </span>
       {item.href ? <ArrowUpRight className={t.wideArrow} size={22} aria-hidden="true" /> : null}
     </>
   );
-  const className = `${t.wide} ${dark ? t.wideDark : ""}`;
   return item.href ? (
-    <Link href={item.href} className={className} data-has-media={item.bigNumber || item.imageSrc ? "true" : undefined}>
+    <Link href={item.href} className={t.wide} data-has-media={item.bigNumber || item.imageSrc ? "true" : undefined}>
       {body}
     </Link>
   ) : (
-    <div className={className} data-has-media={item.bigNumber || item.imageSrc ? "true" : undefined}>
+    <div className={t.wide} data-has-media={item.bigNumber || item.imageSrc ? "true" : undefined}>
       {body}
     </div>
   );

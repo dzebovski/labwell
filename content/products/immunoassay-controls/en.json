@@ -9,7 +9,7 @@
   },
   "T1_breadcrumbs": [
     "Home",
-    "Products",
+    "Clinical directions",
     "Quality control",
     "Immunoassay quality controls"
   ],
@@ -59,7 +59,7 @@
       {
         "icon": "chart-line",
         "h3": "Precision monitoring",
-        "text": "According to the manufacturer, the materials are intended to monitor the precision of applicable methods. Laboratories can select controls for routine or specialty immunoassays, including tumor marker and infectious disease testing."
+        "text": "The materials are intended to monitor the precision of applicable methods. Laboratories can select controls for routine or specialty immunoassays, including tumor marker and infectious disease testing."
       }
     ]
   },
@@ -117,7 +117,6 @@
         "name": "Specialty Immunoassay Plus Control (Liquichek), Level 3"
       }
     ],
-    "footnote": "Catalog numbers are from the official Bio-Rad catalog.",
     "cta": {
       "label": "Request ordering information",
       "href": "#contact"

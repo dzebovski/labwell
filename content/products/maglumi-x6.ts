@@ -24,5 +24,5 @@ export default defineProduct({
     uk: "Масштабована система хемілюмінесцентного імуноаналізу для лабораторій із великим навантаженням; продуктивність до 450 тестів на годину.",
   },
   sourceUrl: "https://www.snibe.com/en/product/CLIA_analyzer/42.html",
-  catalog: { group: "equipment", section: "clia" },
+  catalog: { group: "immunoassay", section: "equipment" },
 });

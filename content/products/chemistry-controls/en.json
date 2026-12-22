@@ -9,7 +9,7 @@
   },
   "T1_breadcrumbs": [
     "Home",
-    "Products",
+    "Clinical directions",
     "Quality control",
     "Chemistry quality controls"
   ],
@@ -64,7 +64,7 @@
       {
         "icon": "layers",
         "h3": "Broad analyte coverage",
-        "text": "Multi-analyte materials cover a broad range of chemistry tests. For individual products, Bio-Rad provides assigned values across numerous methods and instruments."
+        "text": "Multi-analyte materials cover a broad range of chemistry tests. Individual products have assigned values across numerous methods and instruments."
       }
     ]
   },
@@ -109,7 +109,6 @@
         "packSize": "2 × 5 mL"
       }
     ],
-    "footnote": "Catalog numbers and pack sizes are from the official Bio-Rad catalog.",
     "cta": {
       "label": "Request ordering information",
       "href": "#contact"

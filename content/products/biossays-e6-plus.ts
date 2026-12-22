@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -20,5 +21,6 @@ export default defineProduct({
     uk: "Автоматизований біохімічний аналізатор та аналізатор електролітів для клінічних лабораторій.",
   },
   sourceUrl: "https://www.snibe.com/en/product/biochemistry_analyzer/86.html",
-  catalog: { group: "equipment", section: "biochemistry" },
+  // Колишнє місце в меню: group "equipment", section "biochemistry".
+  catalog: { group: "biochemistry", section: "equipment" },
 });

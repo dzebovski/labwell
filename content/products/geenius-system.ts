@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -24,8 +25,6 @@ export default defineProduct({
     uk: "Джерелом є категорія інфекційних захворювань; для сторінки Labwell оберіть точні сторінки приладу Geenius і відповідних тестів.",
   },
   sourceUrl: "https://www.bio-rad.com/en-uk/category/infectious-disease-testing?ID=NA00OK15",
-  catalog: { group: "equipment", section: "autoimmune-infectious" },
-  clinical: [
-    { direction: "infectious-diseases" },
-  ],
+  // Колишнє місце в меню: group "equipment", section "autoimmune-infectious"; клінічні напрямки: direction "infectious-diseases".
+  catalog: { group: "autoimmune-infectious" },
 });

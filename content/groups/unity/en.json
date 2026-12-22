@@ -1,0 +1,235 @@
+{
+  "slug": "unity",
+  "url": "/products/unity",
+  "kind": "group-lines",
+  "brand": "Bio-Rad",
+  "seo": {
+    "title": "Unity — quality control software | LabWell",
+    "description": "Unity is Bio-Rad software for quality control data: UnityWeb, Unity Real Time and Unity Next Peer QC. Selection for laboratories in Ukraine by LabWell."
+  },
+  "G1_hero": {
+    "breadcrumbs": [
+      "Home",
+      "Clinical directions",
+      "Quality control",
+      "Unity"
+    ],
+    "eyebrow": "Bio-Rad · Software",
+    "h1": "Unity — quality control software",
+    "lead": "Unity applications collect internal quality control data, highlight deviations and compare the laboratory’s results with other participants in the Bio-Rad interlaboratory program.",
+    "keyFacts": [
+      {
+        "value": "3 applications",
+        "label": "for different quality control needs"
+      },
+      {
+        "value": "Peer reports",
+        "label": "comparison with other laboratories"
+      }
+    ],
+    "primaryCta": {
+      "label": "Request a consultation",
+      "href": "#contact"
+    },
+    "secondaryCta": {
+      "label": "View applications",
+      "href": "#lines"
+    },
+    "image": {
+      "alt": "Unity quality control software"
+    }
+  },
+  "G2_compare": {
+    "show": false
+  },
+  "G2_sections": {
+    "show": true,
+    "h2": "Unity applications",
+    "items": [
+      {
+        "anchor": "unityweb",
+        "title": "UnityWeb",
+        "text": "Basic quality control rules, charts and reports in a browser.",
+        "href": "#unityweb"
+      },
+      {
+        "anchor": "unity-real-time",
+        "title": "Unity Real Time",
+        "text": "Advanced statistical process control and trend analysis.",
+        "href": "#unity-real-time"
+      },
+      {
+        "anchor": "unity-next-peer-qc",
+        "title": "Unity Next Peer QC",
+        "text": "Peer group comparison and reports at any time.",
+        "href": "#unity-next-peer-qc"
+      }
+    ]
+  },
+  "G3_items": {
+    "show": true,
+    "eyebrow": "Applications",
+    "h2": "What each Unity application does",
+    "items": [
+      {
+        "productSlug": "unityweb",
+        "anchor": "unityweb",
+        "eyebrow": "Quality control",
+        "h3": "UnityWeb",
+        "text": "UnityWeb is a Bio-Rad web application for managing quality control data in a medical laboratory. It supports access to quality control data, analysis, review, storage and report generation. The application also provides tools for peer comparison within the Unity Interlaboratory Program.",
+        "keyFacts": [
+          {
+            "value": "Web",
+            "label": "access to quality control data"
+          },
+          {
+            "value": "Reports",
+            "label": "analysis, review, storage and report generation"
+          },
+          {
+            "value": "Peer",
+            "label": "comparison within the Unity Interlaboratory Program"
+          }
+        ],
+        "image": {
+          "alt": "UnityWeb software product image"
+        },
+        "ordering": {
+          "show": false
+        },
+        "cta": {
+          "label": "Ask about UnityWeb",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "unity-real-time",
+        "anchor": "unity-real-time",
+        "eyebrow": "Quality control",
+        "h3": "Unity Real Time",
+        "text": "Unity Real Time is Bio-Rad software for working with internal quality control data and peer comparison. It supports statistical process control, trend analysis and peer reports; data can arrive manually or through Bio-Rad connectivity solutions. It is aimed at laboratories that need advanced tools for daily control and process analysis.",
+        "keyFacts": [
+          {
+            "value": "SPC",
+            "label": "statistical process control"
+          },
+          {
+            "value": "Trends",
+            "label": "trend analysis and peer reports"
+          },
+          {
+            "value": "2 ways",
+            "label": "of data entry: manually or through Bio-Rad connectivity solutions"
+          }
+        ],
+        "image": {
+          "alt": "Unity Real Time software product image"
+        },
+        "ordering": {
+          "show": false
+        },
+        "cta": {
+          "label": "Ask about Unity Real Time",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "unity-next-peer-qc",
+        "anchor": "unity-next-peer-qc",
+        "eyebrow": "Quality control",
+        "h3": "Unity Next Peer QC",
+        "text": "Unity Next Peer QC is a Bio-Rad web tool for comparing quality control results with peer groups and viewing reports. Users submit quality control data and receive comparison reports. Peer reports are available without a monthly data submission deadline.",
+        "keyFacts": [
+          {
+            "value": "Peer reports",
+            "label": "based on submitted quality control data"
+          },
+          {
+            "value": "No deadline",
+            "label": "for monthly data submission"
+          },
+          {
+            "value": "2 items",
+            "label": "of annual subscription in the order list"
+          }
+        ],
+        "image": {
+          "alt": "Unity Next Peer QC software product image"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Unity Next Peer QC order items",
+          "columns": [
+            "Catalog number",
+            "Name",
+            "Pack size"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "11000517",
+              "name": "Unity Next Peer QC",
+              "packSize": "annual subscription"
+            },
+            {
+              "catalogNumber": "11001897",
+              "name": "Unity Next File Upload",
+              "packSize": "annual subscription"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Ask about Unity Next Peer QC",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ Back to the list",
+          "href": "#lines"
+        }
+      }
+    ]
+  },
+  "T10_faq": {
+    "show": true,
+    "h2": "Questions about Unity",
+    "items": [
+      {
+        "q": "How do the Unity applications differ?",
+        "a": "UnityWeb is a basic web tool for quality control data. Unity Real Time adds advanced statistical process control and trend analysis. Unity Next Peer QC focuses on comparison with peer groups."
+      },
+      {
+        "q": "What is peer comparison?",
+        "a": "It compares the laboratory’s quality control results with those of other laboratories using the same controls and instruments."
+      },
+      {
+        "q": "Does Unity replace external quality assessment?",
+        "a": "No. Unity works with internal control data, while EQAS programs provide external assessment using samples with unknown values.",
+        "link": {
+          "label": "External quality assessment programs",
+          "href": "/products/external-quality-control"
+        }
+      },
+      {
+        "q": "Who supplies Unity software in Ukraine?",
+        "a": "LabWell is an official Bio-Rad distributor in Ukraine. The company helps select the most effective solution for your needs, supplies products and provides application support."
+      }
+    ]
+  },
+  "T11_labwell": {
+    "show": true,
+    "use": "shared.labwell.items"
+  },
+  "T12_contact": {
+    "show": true,
+    "h2": "Choose a Unity application",
+    "text": "Tell us how many instruments and controls you have and how you manage the data today, and we will help select the most effective solution for your needs.",
+    "messagePrefill": "I am interested in Unity software. "
+  }
+}

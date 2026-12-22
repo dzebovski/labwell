@@ -1,0 +1,219 @@
+{
+  "slug": "d-10",
+  "url": "/products/d-10",
+  "kind": "instrument",
+  "brand": "Bio-Rad",
+  "seo": {
+    "title": "D-10 — HPLC system for HbA1c and HbA2/F | LabWell",
+    "description": "D-10 is a compact Bio-Rad HPLC system: HbA1c in 3 minutes and HbA2/F/A1c in 6.5 minutes on one instrument. Supply and maintenance in Ukraine by LabWell."
+  },
+  "T1_breadcrumbs": [
+    "Home",
+    "Clinical directions",
+    "Diabetes",
+    "D-10"
+  ],
+  "T2_hero": {
+    "brand": "Bio-Rad",
+    "eyebrow": "Compact HPLC system",
+    "h1": "D-10 — system for HbA1c and HbA2/F/A1c testing",
+    "lead": "An automated benchtop Bio-Rad system that combines diabetes monitoring and β-thalassemia testing on one instrument.",
+    "keyFacts": [
+      {
+        "value": "3 min",
+        "label": "for an HbA1c test"
+      },
+      {
+        "value": "6.5 min",
+        "label": "for an HbA2/F/A1c profile"
+      },
+      {
+        "value": "up to 50",
+        "label": "samples with the Rack Loader"
+      }
+    ],
+    "primaryCta": {
+      "label": "Request a consultation",
+      "href": "#contact"
+    },
+    "secondaryCta": {
+      "label": "Specifications",
+      "href": "#specs"
+    },
+    "image": {
+      "alt": "D-10 Hemoglobin Testing System"
+    }
+  },
+  "T3_about": {
+    "show": true,
+    "h2": "What D-10 is and who it is for",
+    "text": "D-10 is an automated Bio-Rad system that separates hemoglobin fractions by ion-exchange high-performance liquid chromatography (HPLC). It measures HbA1c for diabetes diagnosis and monitoring, and the HbA2/F/A1c program adds the fractions needed for β-thalassemia testing. Its small footprint suits clinics and laboratories that need both tests on one instrument."
+  },
+  "T4_specs": {
+    "show": true,
+    "h2": "D-10 specifications",
+    "rows": [
+      {
+        "label": "HbA1c test time",
+        "value": "3 min"
+      },
+      {
+        "label": "HbA2/F/A1c test time",
+        "value": "6.5 min"
+      },
+      {
+        "label": "Sample capacity",
+        "value": "10 samples; 50 samples and continuous loading with the optional Rack Loader"
+      },
+      {
+        "label": "Dimensions (W × D × H)",
+        "value": "402 × 534 × 495 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "30 kg"
+      },
+      {
+        "label": "Power input requirements",
+        "value": "100–240 V~, 50–60 Hz; 220 VA maximum"
+      },
+      {
+        "label": "Operating conditions",
+        "value": "15–30 °C; 20–80% relative humidity, non-condensing; altitude up to 2,000 m"
+      },
+      {
+        "label": "Sound level",
+        "value": "below 70 dBA"
+      }
+    ]
+  },
+  "T5_benefits": {
+    "show": true,
+    "h2": "Benefits of D-10",
+    "items": [
+      {
+        "icon": "combine",
+        "h3": "Two tests on one instrument",
+        "text": "With the Dual Program pack, the laboratory switches between HbA1c and HbA2/F/A1c on the touchscreen without changing reagents or the cartridge."
+      },
+      {
+        "icon": "shield-check",
+        "h3": "HbA1c in the presence of hemoglobin variants",
+        "text": "The Dual Program can report HbA1c in samples with heterozygous HbS, HbC, HbD and HbE."
+      },
+      {
+        "icon": "barcode",
+        "h3": "Fewer manual steps",
+        "text": "The system reads tube barcodes, runs a start-up checklist and monitors quality control results automatically."
+      },
+      {
+        "icon": "database",
+        "h3": "LIS connection",
+        "text": "Results are transferred to the laboratory information system, and chromatograms can be exported. Remote instrument support is available."
+      }
+    ]
+  },
+  "T6_items": {
+    "show": true,
+    "h2": "D-10 ordering information",
+    "columns": [
+      "Catalog number",
+      "Name",
+      "Pack size"
+    ],
+    "rows": [
+      {
+        "catalogNumber": "12010405",
+        "name": "D-10 Hemoglobin Testing System",
+        "packSize": "1 unit"
+      },
+      {
+        "catalogNumber": "220-0600",
+        "name": "D-10 Rack Loader",
+        "packSize": "1 unit"
+      },
+      {
+        "catalogNumber": "12000949",
+        "name": "D-10 Hemoglobin A1c Program",
+        "packSize": "400 HbA1c tests"
+      },
+      {
+        "catalogNumber": "220-0201",
+        "name": "D-10 Dual Program Reorder Pack",
+        "packSize": "400 HbA1c or 200 HbA2/F/A1c tests"
+      }
+    ],
+    "cta": {
+      "label": "All reagents for D-10",
+      "href": "/products/d-10-reagents"
+    }
+  },
+  "T7_storage": {
+    "show": false
+  },
+  "T8_related": {
+    "show": true,
+    "h2": "Reagents and other systems",
+    "cards": [
+      {
+        "eyebrow": "Bio-Rad · Reagents",
+        "title": "Reagents for D-10",
+        "href": "/products/d-10-reagents"
+      },
+      {
+        "eyebrow": "Bio-Rad · HPLC",
+        "title": "D-100",
+        "href": "/products/d-100",
+        "facts": [
+          [
+            "Throughput",
+            "80 tests/hour"
+          ]
+        ]
+      }
+    ]
+  },
+  "T9_documents": {
+    "show": false
+  },
+  "T10_faq": {
+    "show": true,
+    "h2": "D-10 questions and answers",
+    "items": [
+      {
+        "q": "Which tests does D-10 perform?",
+        "a": "D-10 measures HbA1c, and also HbA2, HbF and HbA1c in a single run for β-thalassemia testing."
+      },
+      {
+        "q": "How long does one test take?",
+        "a": "HbA1c takes 3 minutes and HbA2/F/A1c takes 6.5 minutes."
+      },
+      {
+        "q": "How many samples can be loaded at once?",
+        "a": "10 in the standard configuration. The optional Rack Loader raises this to 50 samples and allows continuous loading."
+      },
+      {
+        "q": "Which reagents does D-10 need?",
+        "a": "The D-10 Hemoglobin A1c Program pack is for HbA1c only; the D-10 Dual Program pack covers HbA1c and HbA2/F/A1c.",
+        "link": {
+          "label": "View reagents",
+          "href": "/products/d-10-reagents"
+        }
+      },
+      {
+        "q": "Who supplies and maintains D-10 in Ukraine?",
+        "a": "LabWell is an official Bio-Rad distributor in Ukraine. It helps select the most effective solution for your needs and provides supply, installation, staff training, warranty and post-warranty maintenance, and application support."
+      }
+    ]
+  },
+  "T11_labwell": {
+    "show": true,
+    "use": "shared.labwell.items"
+  },
+  "T12_contact": {
+    "show": true,
+    "h2": "Request a consultation about D-10",
+    "text": "Tell us which hemoglobin tests you run and how many samples you have per day, and we will help choose the configuration and reagent packs.",
+    "messagePrefill": "I am interested in D-10. "
+  }
+}

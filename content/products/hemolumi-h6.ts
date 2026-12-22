@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -20,5 +21,6 @@ export default defineProduct({
     uk: "Автоматизований коагулологічний аналізатор, що поєднує клотинговий та оптичний методи детекції для дослідження гемостазу.",
   },
   sourceUrl: "https://www.snibe.com/en/product/coagulation_analyzer/658.html",
-  catalog: { group: "equipment", section: "hemostasis" },
+  // Колишнє місце в меню: group "equipment", section "hemostasis".
+  catalog: { group: "hemostasis" },
 });

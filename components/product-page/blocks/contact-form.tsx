@@ -192,6 +192,9 @@ export function ContactForm({
       })}
 
       <div className={`${styles.formWide} ${styles.formFoot}`}>
+        <Button type="submit" size="lg" className={styles.submit} disabled={pending}>
+          {pending ? messages.sending : submitLabel}
+        </Button>
         {consent ? (
           <p className={styles.consent}>
             {consent.before}
@@ -199,9 +202,6 @@ export function ContactForm({
             {consent.after}
           </p>
         ) : null}
-        <Button type="submit" size="lg" className={styles.submit} disabled={pending}>
-          {pending ? messages.sending : submitLabel}
-        </Button>
         <p
           role="status"
           className={styles.formStatus}

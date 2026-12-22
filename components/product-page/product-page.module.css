@@ -1,4 +1,7 @@
-/* Product page (template T). Mobile-first; tokens come from app/globals.css. */
+/*
+ * Product page (template T) and the blocks shared by every page. Mobile-first; tokens come from app/globals.css.
+ * Sections are separated by a 2px line and spacing, not by cards: a frame is only for a separate object.
+ */
 
 .page {
   display: flex;
@@ -6,67 +9,100 @@
   flex: 1;
   width: min(100%, var(--container-max));
   margin-inline: auto;
-  padding: var(--space-6) var(--container-gutter) var(--space-16);
+  padding: var(--space-2) var(--container-gutter) 0;
 }
 
 .section {
-  padding-top: clamp(var(--space-12), 6vw, var(--space-16));
+  padding: var(--section-top) 0 var(--section-bottom);
+  border-top: 2px solid var(--color-border-strong);
   scroll-margin-top: var(--space-4);
 }
 
 .h2 {
+  min-width: 0;
   margin: 0;
   color: var(--color-text-primary);
-  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  font-size: var(--text-h2-size);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.17;
+  letter-spacing: var(--text-h2-tracking);
+  line-height: var(--text-h2-line);
   text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.h3 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--text-h3-size);
+  font-weight: 700;
+  line-height: var(--text-h3-line);
 }
 
 .sectionHead {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--space-2) var(--space-8);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--section-gap);
+}
+
+/* Heading on the left (400px), content on the right; one column below 64rem. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--section-gap);
+}
+
+.splitHead,
+.split > .sectionHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.splitBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  min-width: 0;
 }
 
 .caption {
   color: var(--color-text-secondary);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
 }
 
 .card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-card);
 }
 
 /* ---------- Breadcrumbs + hero ---------- */
 
-.heroCard {
-  padding: var(--space-3) clamp(var(--space-4), 4vw, var(--space-10)) clamp(var(--space-6), 4vw, var(--space-10));
+.hero {
+  padding-bottom: var(--section-bottom);
 }
 
 .heroGrid {
   display: grid;
-  gap: var(--space-8);
-  margin-top: var(--space-4);
+  gap: var(--space-6);
+  margin-top: var(--space-3);
 }
 
 .heroCopy {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: 1.375rem;
   min-width: 0;
 }
 
 .brandLine {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.875rem;
 }
@@ -74,56 +110,53 @@
 .brandLogo {
   display: block;
   width: auto;
-  height: 1.5rem;
+  height: 1.375rem;
+  flex-shrink: 0;
 }
 
 .brandDivider {
-  display: none;
+  flex-shrink: 0;
   width: 1px;
-  height: 1.25rem;
-  background: var(--color-border);
+  height: 1.375rem;
+  background: var(--color-border-control);
 }
 
 .eyebrow {
-  color: var(--color-brand-700);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.375rem;
 }
 
 .titleGroup {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: 1.375rem;
 }
 
 .h1 {
   margin: 0;
   color: var(--color-text-primary);
-  font-size: clamp(1.875rem, 4.4vw, 2.75rem);
+  font-size: var(--text-h1-size);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.18;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-
-.h1Accent {
-  color: var(--color-brand-700);
+  letter-spacing: var(--text-h1-tracking);
+  line-height: var(--text-h1-line);
+  overflow-wrap: break-word;
 }
 
 .lead {
-  max-width: 37.5rem;
+  max-width: 45rem;
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: clamp(1.0625rem, 2vw, 1.1875rem);
-  line-height: 1.58;
+  font-size: var(--text-body-lg-size);
+  line-height: var(--text-body-lg-line);
 }
 
+/* Phones: a framed list, value on the left. From 40rem: a strip with vertical dividers. */
 .facts {
   display: grid;
   margin: 0;
+  padding: 0 var(--space-4);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -131,62 +164,64 @@
 
 .fact {
   display: flex;
-  flex-direction: column-reverse;
-  gap: var(--space-1);
-  padding: var(--space-4) var(--space-5);
-  border-top: 1px solid var(--color-border);
+  flex-direction: row-reverse;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
 }
 
-.fact:first-child {
-  border-top: 0;
+.fact + .fact {
+  border-top: 1px solid var(--color-border);
 }
 
 .factLabel {
   color: var(--color-text-secondary);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: 1rem;
+  line-height: 1.375rem;
 }
 
 .factValue {
+  flex: 0 0 auto;
+  min-width: 7.375rem;
+  max-width: 55%;
   margin: 0;
   color: var(--color-text-primary);
-  font-size: clamp(1.5rem, 2.4vw, 1.75rem);
+  font-size: 2rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 2.25rem;
 }
 
 .ctaRow {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-5);
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .textLink {
-  min-height: 2.75rem;
-  font-size: 0.9375rem;
+  min-height: var(--touch-target);
 }
 
 .heroMedia {
   position: relative;
-  aspect-ratio: 520 / 440;
+  aspect-ratio: 620 / 457;
   width: 100%;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 70% 25%, rgb(99 200 210 / 0.16), transparent 18.75rem),
-    linear-gradient(160deg, var(--color-surface), var(--color-surface-subtle));
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: calc(var(--radius-panel) - 0.25rem);
+  border-radius: var(--radius-card);
 }
 
 .heroPhoto {
-  position: absolute;
-  inset: var(--space-6);
-  width: calc(100% - 2 * var(--space-6));
-  height: calc(100% - 2 * var(--space-6));
+  padding: var(--space-3);
   object-fit: contain;
+}
+
+.heroPhoto[data-closer] {
+  padding: 0;
+  object-fit: cover;
+  object-position: 50% 34%;
 }
 
 .photoPlaceholder {
@@ -203,33 +238,23 @@
 }
 
 .photoPlaceholderTitle {
-  font-size: 0.75rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .photoPlaceholderAlt {
   max-width: 20rem;
-  font-size: 0.8125rem;
-  line-height: 1.5;
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
 }
 
 /* ---------- About ---------- */
 
-.about {
-  display: grid;
-  gap: var(--space-4);
-  padding: var(--space-8) 0;
-  border-block: 1px solid var(--color-border);
-}
-
 .aboutText {
-  max-width: 47.5rem;
   margin: 0;
   color: var(--color-text-primary);
-  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.75rem;
 }
 
 /* ---------- Tables ---------- */
@@ -240,32 +265,35 @@
 }
 
 .specsCard {
-  padding: 0 clamp(var(--space-4), 3vw, var(--space-8)) var(--space-2);
+  padding: 0 var(--space-4);
 }
 
 .specsTable th,
 .specsTable td {
   padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--color-surface-subtle);
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.5rem;
   text-align: left;
   vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.specsTable tr + tr {
+  border-top: 1px solid var(--color-border);
 }
 
 .specsTable th {
-  width: 38%;
-  padding-right: var(--space-4);
+  width: 52%;
+  padding-right: var(--space-3);
   color: var(--color-text-secondary);
   font-weight: 400;
 }
 
 .specsTable td {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .fullData {
-  margin-top: var(--space-4);
   overflow: hidden;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -277,14 +305,19 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  min-height: 3.5rem;
-  padding: 0 var(--space-5);
-  color: var(--color-text-primary);
-  background: var(--color-canvas);
-  font-size: 0.9375rem;
+  min-height: 4rem;
+  padding: 0 var(--space-4);
+  color: var(--color-brand-700);
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   list-style: none;
+}
+
+.fullDataSummary:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .fullDataSummary::-webkit-details-marker {
@@ -292,8 +325,6 @@
 }
 
 .fullData[open] > .fullDataSummary {
-  color: var(--color-brand-700);
-  background: var(--color-brand-50);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -307,14 +338,13 @@
 }
 
 .fullDataBody {
-  padding: 0 clamp(var(--space-4), 3vw, var(--space-5)) var(--space-2);
+  padding: 0 var(--space-4);
 }
 
-/* ---------- Benefits ---------- */
+/* ---------- Benefits: columns split by lines ---------- */
 
 .benefitGrid {
   display: grid;
-  gap: var(--space-4);
   padding: 0;
   margin: 0;
   list-style: none;
@@ -322,118 +352,129 @@
 
 .benefit {
   display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: var(--space-5);
-  padding: var(--space-5);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-}
-
-.benefitIcon {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  color: var(--color-brand-700);
-  background: var(--color-brand-50);
-  border-radius: var(--radius-card);
-}
-
-.benefitBody {
-  display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 0.625rem;
   min-width: 0;
+  padding: var(--space-5) 0 var(--space-6);
+  border-top: 1px solid var(--color-border);
 }
 
-.h3 {
-  margin: 0;
-  color: var(--color-text-primary);
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.37;
+.benefit:last-child {
+  padding-bottom: 0;
 }
 
 .benefitText {
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: 0.9375rem;
-  line-height: 1.6;
 }
 
-/* ---------- Test menu banner ---------- */
+/* ---------- Test menu: the big number ---------- */
 
 .banner {
-  display: grid;
-  gap: var(--space-5);
-  align-items: center;
-  padding: clamp(var(--space-6), 4vw, 2.25rem);
-  color: white;
-  background: var(--color-brand-950);
-  border-radius: var(--radius-panel);
-  text-decoration: none;
-  transition: box-shadow var(--duration-base) var(--ease-standard);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--section-gap);
 }
 
-.banner:hover {
-  box-shadow: var(--shadow-elevated);
+.bannerSummary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .bannerNumber {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  flex-shrink: 0;
+  align-items: baseline;
+  gap: 0.875rem;
+  margin: 0;
 }
 
 .bannerValue {
-  font-size: clamp(3rem, 8vw, 4.5rem);
+  color: var(--color-brand-700);
+  font-size: var(--text-display-size);
   font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  letter-spacing: var(--text-display-tracking);
+  line-height: var(--text-display-line);
 }
 
 .bannerLabel {
-  color: var(--color-brand-200);
-  font-size: 0.875rem;
-  line-height: 1.45;
-}
-
-.bannerCopy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.bannerTitle {
-  font-size: 1.375rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  line-height: 1.27;
+  line-height: 1.875rem;
 }
 
 .bannerText {
-  max-width: 38.75rem;
-  color: var(--color-brand-200);
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  max-width: 40rem;
+  margin: 0;
+  color: var(--color-text-secondary);
 }
 
 .bannerCta {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: var(--space-2);
-  min-height: 3rem;
-  padding: 0 var(--space-5);
-  color: var(--color-brand-950);
-  background: var(--color-surface);
-  border-radius: var(--radius-control);
-  font-size: 0.9375rem;
+  min-height: var(--touch-target);
+  color: var(--color-brand-700);
   font-weight: 600;
-  text-align: center;
+  text-decoration: none;
+}
+
+.bannerCta:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.testCards {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.testCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.testCardTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+}
+
+.testCardTitle > svg {
+  flex-shrink: 0;
+  color: var(--color-brand-600);
+}
+
+.testCardList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--color-border);
+  list-style: none;
+}
+
+.testCardList > li {
+  min-height: 2.75rem;
+  padding: 0.5625rem 0;
+  border-top: 1px solid var(--color-border);
+  line-height: 1.5625rem;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Items (order table) ---------- */
@@ -450,24 +491,22 @@
 }
 
 .itemsTable thead th {
-  color: var(--color-text-secondary);
-  background: var(--color-canvas);
-  font-size: 0.75rem;
+  color: var(--color-text-primary);
+  font-size: var(--text-small-size);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  line-height: var(--text-small-line);
 }
 
 .itemsTable tbody tr {
-  border-top: 1px solid var(--color-surface-subtle);
+  border-top: 1px solid var(--color-border);
 }
 
 .rowName {
   display: block;
   color: var(--color-text-primary);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.5rem;
   overflow-wrap: break-word;
 }
 
@@ -475,29 +514,21 @@
   display: block;
   margin-top: 2px;
   color: var(--color-text-secondary);
-  font-size: 0.8125rem;
+  font-size: var(--text-small-size);
   font-weight: 400;
 }
 
 .chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.875rem;
-  padding: 0 0.625rem;
   color: var(--color-text-primary);
-  background: var(--color-canvas);
-  border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
-  font-size: 0.8125rem;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .packSize {
   color: var(--color-text-primary);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 .tableFoot {
@@ -508,10 +539,9 @@
   gap: var(--space-2) var(--space-6);
   padding: var(--space-4) var(--space-5);
   color: var(--color-text-secondary);
-  background: var(--color-canvas);
   border-top: 1px solid var(--color-border);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
 }
 
 .footnote {
@@ -540,7 +570,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
-  padding: 1.375rem;
+  padding: var(--space-6);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -548,29 +578,28 @@
 
 .storageLabel {
   color: var(--color-text-secondary);
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.5rem;
 }
 
 .storageValue {
   margin: 0;
-  font-size: 1.375rem;
+  font-size: var(--text-h3-size);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.27;
+  line-height: var(--text-h3-line);
 }
 
 .storageDetail {
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 /* ---------- Documents ---------- */
 
 .docGrid {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   padding: 0;
   margin: 0;
   list-style: none;
@@ -587,11 +616,11 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   text-decoration: none;
-  transition: border-color var(--duration-fast) var(--ease-standard);
 }
 
 .doc:hover {
-  border-color: var(--color-brand-300);
+  border-color: var(--color-brand-700);
+  box-shadow: var(--hover-frame);
 }
 
 .docBadge {
@@ -603,10 +632,10 @@
   height: 3.25rem;
   padding-bottom: 0.4375rem;
   color: var(--color-danger);
-  background: var(--color-canvas);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 0.375rem;
-  font-size: 0.6875rem;
+  font-size: var(--text-small-size);
   font-weight: 700;
 }
 
@@ -619,14 +648,15 @@
 }
 
 .docTitle {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   overflow-wrap: anywhere;
+  color: var(--color-brand-700);
 }
 
 .docMeta {
   color: var(--color-text-secondary);
-  font-size: 0.8125rem;
+  font-size: var(--text-small-size);
 }
 
 .docIcon {
@@ -636,43 +666,26 @@
 
 /* ---------- FAQ ---------- */
 
-.faqLayout {
-  display: grid;
-  gap: var(--space-6);
-}
-
-.faqAside {
-  display: flex;
-  flex-direction: column;
-  gap: 0.875rem;
-}
-
 .faqAsideText {
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: 0.9375rem;
-  line-height: 1.6;
 }
 
 .faqList {
-  overflow: hidden;
+  padding: 0 var(--space-4);
 }
 
-.faqItem {
-  border-top: 1px solid var(--color-surface-subtle);
-}
-
-.faqItem:first-child {
-  border-top: 0;
+.faqItem + .faqItem {
+  border-top: 1px solid var(--color-border);
 }
 
 .faqSummary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
-  min-height: 3.5rem;
-  padding: 0.875rem var(--space-5);
+  gap: var(--space-5);
+  min-height: 4rem;
+  padding: 1.125rem 0;
   cursor: pointer;
   list-style: none;
 }
@@ -681,26 +694,20 @@
   display: none;
 }
 
-.faqSummary::after {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  color: var(--color-brand-700);
-  background: var(--color-canvas);
-  border-radius: var(--radius-round);
-  content: "+";
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: 1;
+.faqSummary:hover .faqQuestion {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
-.faqItem[open] > .faqSummary::after {
-  color: white;
-  background: var(--color-brand-600);
-  content: "−";
+.faqSummary svg {
+  flex: none;
+  color: var(--color-brand-700);
+}
+
+.faqItem[open] .faqPlus,
+.faqItem:not([open]) .faqMinus {
+  display: none;
 }
 
 .faqQuestion {
@@ -708,204 +715,138 @@
   color: var(--color-text-primary);
   font-size: 1.0625rem;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.5rem;
 }
 
 .faqAnswer {
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
-  padding: 0 var(--space-5) 1.375rem;
+  padding-bottom: var(--space-6);
 }
 
 .faqAnswer p {
-  max-width: 42.5rem;
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: 1rem;
-  line-height: 1.6;
 }
 
-/* ---------- LabWell ---------- */
+/* ---------- What LabWell does ---------- */
 
-.labwell {
-  display: grid;
-  gap: var(--space-6);
-  padding: clamp(var(--space-6), 4vw, var(--space-10)) clamp(var(--space-5), 4vw, 3rem);
-  color: white;
-  background: var(--color-brand-950);
-  border-radius: var(--radius-panel);
-}
-
-.labwellHead {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.labwellTitle {
+.labwellList {
+  padding: 0 var(--space-4);
   margin: 0;
-  font-size: clamp(1.625rem, 2.6vw, 2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-
-.labwellLink {
-  color: white;
-  min-height: 2.75rem;
-}
-
-.labwellLink:hover {
-  color: var(--color-brand-200);
-}
-
-.labwellGrid {
-  display: grid;
-  gap: var(--space-3);
-  padding: 0;
-  margin: 0;
-  list-style: none;
 }
 
 .labwellItem {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-  padding: var(--space-5);
-  background: rgb(255 255 255 / 0.06);
-  border: 1px solid color-mix(in srgb, var(--color-brand-200) 16%, transparent);
-  border-radius: var(--radius-card);
-}
-
-.labwellIcon {
-  color: var(--color-brand-300);
-}
-
-.labwellItemTitle {
-  font-size: 1.0625rem;
-  font-weight: 600;
-}
-
-.labwellItemText {
-  color: var(--color-brand-200);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.labwellCompact {
   display: grid;
-  gap: var(--space-6);
-  padding: clamp(var(--space-5), 4vw, var(--space-8)) clamp(var(--space-5), 4vw, var(--space-10));
-}
-
-.labwellCompactTitle {
-  margin: 0;
-  font-size: clamp(1.5rem, 2.4vw, 1.75rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-
-.labwellCompactItem {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
-}
-
-.labwellCompactIcon {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  color: var(--color-brand-700);
-  background: var(--color-brand-50);
-  border-radius: var(--radius-card);
-}
-
-.labwellCompactBody {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-1);
+  padding: 1.125rem 0;
 }
 
-.labwellCompactItemTitle {
+.labwellItem + .labwellItem {
+  border-top: 1px solid var(--color-border);
+}
+
+.labwellItem dt {
   font-size: 1.0625rem;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.625rem;
 }
 
-.labwellCompactItemText {
+.labwellItem dd {
+  margin: 0;
   color: var(--color-text-secondary);
-  font-size: 0.9375rem;
-  line-height: 1.5;
 }
 
-/* Compact block with more than three services (template D): heading on top, services in rows. */
-.labwellCompact[data-stacked] .labwellHead {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-6);
-}
+/* ---------- Contact: the one dark block of a page; edge to edge on phones ---------- */
 
-/* ---------- Contact ---------- */
+.contactSection {
+  margin-inline: calc(-1 * var(--container-gutter));
+  scroll-margin-top: var(--space-4);
+}
 
 .contact {
   display: grid;
-  gap: var(--space-8);
-  padding: clamp(var(--space-5), 4vw, 3rem);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-brand-950);
 }
 
 .contactCopy {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-5);
   min-width: 0;
+  padding: var(--space-8) var(--container-gutter);
+  color: white;
+  background: var(--color-brand-950);
+}
+
+.contactCopy .h2 {
+  color: inherit;
 }
 
 .contactText {
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: 1rem;
-  line-height: 1.6;
+}
+
+.contactCopy .contactText,
+.contactList dt {
+  color: var(--color-on-dark);
 }
 
 .contactList {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-4) 0 0;
-  margin: var(--space-3) 0 0;
-  border-top: 1px solid var(--color-surface-subtle);
-  list-style: none;
+  gap: var(--space-4);
+  margin: var(--space-2) 0 0;
+}
+
+.contactList dt {
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
+}
+
+.contactList dd {
+  margin: 0;
 }
 
 .contactLink {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
-  min-height: 2.75rem;
-  color: var(--color-text-primary);
-  font-size: 1rem;
-  font-weight: 500;
-  text-decoration: none;
+  min-height: var(--touch-target);
+  color: var(--color-brand-700);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
 }
 
 .contactLink:hover {
-  color: var(--color-brand-700);
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.contactCopy .contactLink {
+  color: inherit;
+}
+
+.contactCopy .contactLink[data-kind="phone"] {
+  font-size: 1.25rem;
+}
+
+.contactCopy .contactLink:focus-visible {
+  outline-color: white;
 }
 
 .form {
   display: grid;
-  gap: var(--space-4);
-  padding: clamp(var(--space-5), 3vw, 1.75rem);
-  background: var(--color-canvas);
-  border: 1px solid var(--color-border);
-  border-radius: calc(var(--radius-panel) - 0.25rem);
+  align-content: start;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: 1.75rem var(--container-gutter);
 }
 
 .formWide {
@@ -914,38 +855,55 @@
 
 .textarea {
   width: 100%;
-  min-height: 6.5rem;
-  padding: 0.625rem 0;
+  min-height: 7.5rem;
+  padding: var(--space-3) 0;
   color: var(--color-text-primary);
   background: transparent;
   border: 0;
   outline: 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.5rem;
   resize: vertical;
 }
 
 .formFoot {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--space-4);
-}
-
-.consent {
-  flex: 1 1 14rem;
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: 0.8125rem;
-  line-height: 1.5;
+  flex-direction: column;
+  gap: var(--space-5);
 }
 
 .submit {
-  flex: none;
+  min-height: 3.25rem;
 }
 
-/* ---------- Related ---------- */
+.consent {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-small-size);
+  line-height: 1.375rem;
+}
+
+.consent a {
+  color: var(--color-brand-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.formStatus {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-primary);
+  background: var(--color-brand-50);
+  border: 1px solid var(--color-brand-700);
+  border-radius: var(--radius-control);
+}
+
+.formStatus[data-tone="error"] {
+  background: var(--color-surface);
+  border-color: var(--color-danger);
+}
+
+/* ---------- Related: photo on the left, name and facts on the right ---------- */
 
 .cardGrid {
   display: grid;
@@ -957,9 +915,10 @@
 
 .relatedCard {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 1.125rem;
   height: 100%;
-  overflow: hidden;
+  padding: var(--space-5);
   color: var(--color-text-primary);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -967,72 +926,68 @@
   text-decoration: none;
 }
 
-a.relatedCard {
-  transition:
-    border-color var(--duration-fast) var(--ease-standard),
-    box-shadow var(--duration-fast) var(--ease-standard);
-}
-
 a.relatedCard:hover {
-  border-color: var(--color-brand-300);
-  box-shadow: var(--shadow-card);
+  border-color: var(--color-brand-700);
+  box-shadow: var(--hover-frame);
 }
 
 .relatedMedia {
   position: relative;
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  height: 10rem;
-  color: var(--color-border-strong);
-  background: linear-gradient(160deg, var(--color-surface), var(--color-surface-subtle));
-  border-bottom: 1px solid var(--color-surface-subtle);
+  width: 6.25rem;
+  height: 6.25rem;
+  color: var(--color-border-control);
 }
 
 .relatedPhoto {
   object-fit: contain;
-  padding: var(--space-3);
+}
+
+.relatedPhoto[data-closer] {
+  transform: scale(1.15);
 }
 
 .relatedBody {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.625rem;
-  padding: var(--space-5);
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 .relatedTitle {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-2);
   font-size: 1.25rem;
   font-weight: 700;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
+  line-height: 1.625rem;
+  overflow-wrap: break-word;
 }
 
-.relatedTitle svg {
-  flex: none;
-  margin-top: 0.25rem;
+a.relatedCard .relatedTitle {
   color: var(--color-brand-700);
 }
 
+a.relatedCard:hover .relatedTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
 .relatedFacts {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-  padding: var(--space-3) 0 0;
-  margin: auto 0 0;
-  border-top: 1px solid var(--color-surface-subtle);
+  margin: 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .relatedFact {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-3);
-  font-size: 0.875rem;
+  gap: 0 var(--space-3);
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--color-border);
+  line-height: 1.5rem;
 }
 
 .relatedFact dt {
@@ -1041,8 +996,7 @@ a.relatedCard:hover {
 
 .relatedFact dd {
   margin: 0;
-  font-weight: 600;
-  text-align: right;
+  font-weight: 700;
 }
 
 /* ---------- Matrix table on narrow screens: rows become stacked cards ---------- */
@@ -1083,7 +1037,7 @@ a.relatedCard:hover {
   .matrix td::before {
     color: var(--color-text-secondary);
     content: attr(data-label);
-    font-size: 0.8125rem;
+    font-size: var(--text-small-size);
   }
 }
 
@@ -1125,201 +1079,276 @@ a.relatedCard:hover {
 /* ---------- ≥ 40rem ---------- */
 
 @media (min-width: 40rem) {
-  .brandDivider {
-    display: block;
-  }
-
   .facts {
     grid-template-columns: repeat(var(--count, 3), minmax(0, 1fr));
+    padding: 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    border-radius: 0;
   }
 
   .fact {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 0.375rem;
+    padding: var(--space-5) var(--space-4) 0 0;
+  }
+
+  .fact + .fact {
+    padding-left: var(--space-6);
     border-top: 0;
     border-left: 1px solid var(--color-border);
   }
 
-  .fact:first-child {
-    border-left: 0;
-  }
-
   .factValue {
-    white-space: nowrap;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 2.5rem;
+    line-height: 2.75rem;
   }
 
-  .benefitGrid[data-layout="wide"],
-  .docGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Four figures or more: a step smaller, so that a value stays on one line. */
+  .facts[data-dense] .factValue {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
   }
 
-  .benefit {
-    padding: 1.75rem;
+  .ctaRow {
+    flex-flow: row wrap;
+    gap: 0.875rem;
   }
 
-  /* One benefit: the grid is a single full-width card (the "wide" grid would leave its right half empty). */
-  .benefitGrid[data-layout="single"] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .labwellGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .cardGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
+  .docGrid,
   .form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .submit {
+    align-self: flex-start;
+    padding-inline: var(--space-10);
+  }
+
   .itemsTable th,
   .itemsTable td {
-    padding-inline: var(--space-5);
+    padding-inline: var(--space-6);
+  }
+}
+
+/* ---------- ≥ 48rem ---------- */
+
+@media (min-width: 48rem) {
+  .page {
+    padding-top: var(--space-4);
+  }
+
+  .heroGrid {
+    gap: var(--space-10);
+    margin-top: var(--space-6);
+  }
+
+  .heroCopy,
+  .titleGroup {
+    gap: var(--space-6);
+  }
+
+  .brandLogo {
+    height: 1.625rem;
+  }
+
+  .aboutText {
+    font-size: 1.375rem;
+    line-height: 2.125rem;
+  }
+
+  .specsCard,
+  .fullDataBody,
+  .fullDataSummary,
+  .faqList,
+  .labwellList {
+    padding-inline: var(--space-6);
+  }
+
+  .specsTable th,
+  .specsTable td {
+    font-size: 1.0625rem;
+  }
+
+  .specsTable th {
+    width: 58%;
+    padding-right: var(--space-6);
+  }
+
+  /*
+   * The grid is one column gap wider than its container and clipped on the left, so every column can carry
+   * the same left line and the first one still starts at the edge of the page.
+   */
+  .benefitGrid {
+    --gap: 2rem;
+
+    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+    row-gap: var(--space-10);
+    margin-left: calc(-1 * var(--gap) - 1px);
+    clip-path: inset(0 0 0 calc(var(--gap) + 1px));
+  }
+
+  .benefit,
+  .benefit:last-child {
+    padding: 0 var(--gap);
+    border-top: 0;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .faqQuestion {
+    font-size: 1.1875rem;
+    line-height: 1.75rem;
+  }
+
+  .faqAnswer {
+    padding-right: var(--space-16);
+  }
+
+  .faqAnswer p {
+    font-size: 1.0625rem;
+    line-height: 1.75rem;
+  }
+
+  .labwellItem {
+    grid-template-columns: 16.25rem minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .labwellItem dt {
+    font-size: 1.125rem;
+  }
+
+  .bannerLabel {
+    font-size: 1.5rem;
+  }
+
+  .contactSection {
+    padding-bottom: var(--section-bottom);
+    margin-inline: 0;
+  }
+
+  .contact {
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-card);
+  }
+
+  .contactCopy,
+  .form {
+    padding: var(--space-12);
+  }
+
+  .contactCopy .contactText {
+    font-size: 1.0625rem;
+    line-height: 1.75rem;
+  }
+
+  .contactCopy .contactLink {
+    font-size: 1.125rem;
+  }
+
+  .contactCopy .contactLink[data-kind="phone"] {
+    font-size: 1.375rem;
+  }
+
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
   }
 }
 
 /* ---------- ≥ 64rem ---------- */
 
 @media (min-width: 64rem) {
+  .hero {
+    padding-bottom: 4.5rem;
+  }
+
   .heroGrid {
-    grid-template-columns: minmax(0, 1fr) var(--hero-media, 32.5rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--hero-media, 48.5%));
     align-items: center;
-    gap: 3.5rem;
-    margin-top: var(--space-6);
+  }
+
+  .heroGrid[data-single] {
+    grid-template-columns: minmax(0, 54rem);
   }
 
   .heroGrid[data-align="end"] {
     align-items: end;
   }
 
-  .heroMedia {
-    aspect-ratio: auto;
-    height: 27.5rem;
-  }
-
-  .about,
-  .faqLayout {
-    grid-template-columns: 25rem minmax(0, 1fr);
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 10.3fr);
     gap: 3.5rem;
-  }
-
-  .about {
-    padding: var(--space-10) 0;
-  }
-
-  .benefitGrid[data-layout="three"] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .benefitGrid[data-layout="single"] .benefit {
-    align-items: center;
-  }
-
-  .benefitGrid[data-layout="single"] .benefitBody {
-    display: grid;
-    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
-    align-items: center;
-    column-gap: var(--space-10);
-  }
-
-  .benefitGrid[data-layout="three"] .benefit {
-    flex-direction: column;
-    gap: 0.875rem;
-  }
-
-  .banner {
-    grid-template-columns: 13.75rem minmax(0, 1fr) auto;
-    gap: var(--space-10);
-  }
-
-  .banner[data-number="none"] {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .labwell {
-    grid-template-columns: 18.75rem minmax(0, 1fr);
-    gap: 3rem;
-    align-items: center;
-  }
-
-  .labwellGrid {
-    grid-template-columns: repeat(var(--count, 4), minmax(0, 1fr));
-  }
-
-  .labwell[data-stacked] {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-8);
-    align-items: stretch;
-  }
-
-  .labwell[data-stacked] .labwellHead {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  /* Five narrow columns do not fit "Технічне обслуговування" below 80rem: three per row there. */
-  .labwell[data-stacked] .labwellGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .labwellCompact {
-    grid-template-columns: 25rem repeat(var(--count, 2), minmax(0, 1fr));
-    gap: var(--space-10);
-    align-items: center;
-  }
-
-  .labwellCompact[data-stacked] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-6) var(--space-8);
     align-items: start;
   }
 
-  .labwellCompact[data-stacked] .labwellHead {
-    grid-column: 1 / -1;
+  .bannerSummary {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-12);
+  }
+
+  .testCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .testCard {
+    padding: var(--space-6) 1.75rem 1.75rem;
+  }
+
+  .testCardTitle {
+    font-size: 1.375rem;
+  }
+
+  .testCardList {
+    column-gap: var(--space-6);
+  }
+
+  .bannerText {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
   }
 
   .contact {
-    grid-template-columns: minmax(0, 1fr) 37.5rem;
-    gap: 3.5rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 
-  .cardGrid {
-    grid-template-columns: repeat(var(--count, 3), minmax(0, 1fr));
+  .contactList {
+    margin-top: var(--space-6);
   }
 }
+
+/* ---------- ≥ 80rem ---------- */
 
 @media (min-width: 80rem) {
-  .labwell[data-stacked] .labwellGrid {
-    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  .split {
+    grid-template-columns: 25rem minmax(0, 1fr);
   }
 
-  .labwellCompact[data-stacked] {
-    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  .cardGrid[data-cols="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
 
-.consent a {
-  color: var(--color-brand-700);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
+  .cardGrid[data-cols="2"] .relatedCard {
+    gap: 2.25rem;
+    padding: var(--space-8);
+  }
 
-.formStatus {
-  flex: 1 1 100%;
-  margin: 0;
-  padding: var(--space-3) var(--space-4);
-  color: var(--color-text-primary);
-  font-size: var(--text-small-size);
-  line-height: var(--text-small-line);
-  background: var(--color-brand-50);
-  border: 1px solid var(--color-brand-200);
-  border-radius: var(--radius-card);
-}
+  .cardGrid[data-cols="2"] .relatedMedia {
+    width: 15rem;
+    height: 15rem;
+  }
 
-.formStatus[data-tone="error"] {
-  background: var(--color-surface);
-  border-color: var(--color-danger);
+  .cardGrid[data-cols="2"] .relatedTitle {
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+  }
 }
 
 /* Off-screen trap for bots; people and screen readers never reach it. */
@@ -1329,4 +1358,11 @@ a.relatedCard:hover {
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+/* "Внутрішньолабораторний" is wider than the smallest phones. */
+@media (max-width: 23.99rem) {
+  .h2 {
+    hyphens: auto;
+  }
 }

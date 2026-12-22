@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { ListingPage } from "@/components/patterns/listing-page";
+import { BrandCards } from "@/components/home-page/brand-cards";
+import { crumbLabels } from "@/components/patterns/crumb-labels";
+import { PageHeading } from "@/components/patterns/page-heading";
+import styles from "@/components/labwell-ui.module.css";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getRootTrail } from "@/lib/breadcrumbs";
-import { getListingBlocks } from "@/lib/catalog";
 import { createPageMetadata } from "@/lib/page-metadata";
+import { getHomeModel } from "@/lib/site-content/home-page";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -22,12 +25,13 @@ export default async function BrandsPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const dictionary = await getDictionary(locale);
 
+  const { brandCards } = await getHomeModel(locale);
+
   return (
-    <ListingPage
-      locale={locale}
-      title={dictionary.pages.brands}
-      trail={getRootTrail("brands", locale)}
-      blocks={getListingBlocks("brands", locale, dictionary.navigation.otherSolutions)}
-    />
+    <PageHeading trail={getRootTrail("brands", locale)} crumbLabels={crumbLabels(dictionary)} title={dictionary.pages.brands}>
+      <div className={styles.listing}>
+        <BrandCards cards={brandCards} heading="h2" />
+      </div>
+    </PageHeading>
   );
 }

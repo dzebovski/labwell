@@ -9,8 +9,7 @@
   },
   "T1_breadcrumbs": [
     "Home",
-    "Products",
-    "Laboratory equipment",
+    "Clinical directions",
     "Immunohematology",
     "IH-500 NEXT System"
   ],
@@ -53,7 +52,6 @@
   "T4_specs": {
     "show": true,
     "h2": "IH-500 NEXT specifications",
-    "caption": "According to the manufacturer",
     "rows": [
       {
         "label": "Sample positions",
@@ -101,7 +99,7 @@
       {
         "icon": "thermometer",
         "h3": "Fewer manual steps",
-        "text": "Active cooling supports onboard reagent stability for up to seven days, while two-fold dilutions for antibody titration are automated, according to the manufacturer."
+        "text": "Active cooling supports onboard reagent stability for up to seven days, while two-fold dilutions for antibody titration are automated."
       }
     ]
   },
@@ -151,12 +149,17 @@
   "T8_related": {
     "show": true,
     "models": {
-      "h2": "Other automated blood typing systems",
+      "h2": "Reagents and other equipment",
       "cards": [
         {
-          "eyebrow": "Bio-Rad · Immunohematology",
-          "title": "IH-1000",
-          "href": "/products/ih-1000"
+          "eyebrow": "Bio-Rad · Reagents",
+          "title": "Immunohematology reagents",
+          "href": "/products/immunohematology-reagents"
+        },
+        {
+          "eyebrow": "Bio-Rad · Equipment",
+          "title": "Manual and semi-automated testing",
+          "href": "/products/id-card-equipment"
         }
       ]
     }

@@ -9,8 +9,7 @@
   },
   "T1_breadcrumbs": [
     "Головна",
-    "Продукція",
-    "Лабораторне обладнання",
+    "Клінічні напрямки",
     "Біохімія",
     "Biossays 240 Plus"
   ],
@@ -53,7 +52,6 @@
   "T4_specs": {
     "show": true,
     "h2": "Характеристики Biossays 240 Plus",
-    "caption": "За даними виробника",
     "rows": [
       {
         "label": "Продуктивність",
@@ -111,35 +109,24 @@
       }
     },
     "models": {
-      "h2": "Інші біохімічні та електролітні аналізатори Snibe",
+      "h2": "Ще один біохімічний аналізатор Snibe",
       "allLink": {
         "label": "Уся біохімія",
-        "href": "/brands/snibe/biossays-biochemistry"
+        "href": "/clinical-directions/biochemistry"
       },
       "cards": [
         {
           "eyebrow": "Snibe · Біохімія",
-          "title": "Biossays C10",
-          "href": "/products/biossays-c10",
+          "title": "Biossays C8",
+          "href": "/products/biossays-c8",
           "facts": [
             [
               "Продуктивність",
-              "до 3 000 тестів/год"
+              "до 1 600 тестів/год"
             ],
             [
               "Позиції для зразків",
               "300"
-            ]
-          ]
-        },
-        {
-          "eyebrow": "Snibe · Електроліти",
-          "title": "Biossays E6 Plus",
-          "href": "/products/biossays-e6-plus",
-          "facts": [
-            [
-              "Продуктивність",
-              "540 тестів/год"
             ]
           ]
         }

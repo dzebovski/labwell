@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -24,16 +25,6 @@ export default defineProduct({
     uk: "Пов’язана сторінка Bio-Rad має локаль US; підтвердьте доступність тестів у Великій Британії.",
   },
   sourceUrl: "https://www.bio-rad.com/en-us/product/bioplex-2200-system?ID=179032f7-5b80-4a4d-a5c9-9218a62c6eb3",
-  catalog: { group: "equipment", section: "autoimmune-infectious" },
-  clinical: [
-    {
-      direction: "autoimmune-diseases",
-      order: 1,
-      // Editorial note from the source sheet; "row N" refers to that sheet.
-      note: {
-        en: "Same system as row 16; list the exact autoimmune assays for this clinical page.",
-        uk: "Та сама система, що й у рядку 16; перелічіть точні аутоімунні тести для цієї клінічної сторінки.",
-      },
-    },
-  ],
+  // Колишнє місце в меню: group "equipment", section "autoimmune-infectious"; клінічні напрямки: direction "autoimmune-diseases", order 1.
+  catalog: { group: "autoimmune-infectious" },
 });

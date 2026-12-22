@@ -1,19 +1,17 @@
 /**
- * Template D: what a group or direction page of the catalog renders.
+ * Template D: what the page of a clinical direction (`/clinical-directions/{id}`) or of a brand (`/brands/{id}`) renders.
  *
  * Cards come from the catalog (`lib/catalog.ts`) and from the pages they point at (key facts of T / G / C pages);
- * nothing is written by hand. A card without facts shows the product type only. Direction cards of a group page
- * come from the navigation data, so the counters match the menu. Pure functions: file access sits behind
- * `DirectionSources` (see `direction-sources.ts`).
+ * nothing is written by hand. They are grouped by section (Equipment, Test menu, …), on a brand page by direction, in taxonomy order. A card
+ * without facts shows the product type only. Pure functions: file access sits behind `DirectionSources`
+ * (see `direction-sources.ts`).
  */
 import type { Brand, BrandLogo } from "../../content/brands.ts";
 import type { Locale } from "../../i18n/config.ts";
-import { getCategoryTrail, trailCrumbs, type Crumb, type Trail } from "../breadcrumbs.ts";
-import { getMenuPages, getPageByPath, type Category, type ContentPage } from "../catalog.ts";
-import { isRedirectedPath } from "../legacy-redirects.ts";
+import { getCategoryTrail, getPageTrail, trailCrumbs, type Crumb, type Trail } from "../breadcrumbs.ts";
+import { getBrandSections, getDirectionSections, type Category, type ContentPage, type DirectionSection } from "../catalog.ts";
 import { withLocale } from "../locale-routing.ts";
-import type { HeaderMegaGroup, PluralForms } from "../site-navigation.ts";
-import { formatCount } from "../site-navigation.ts";
+import type { PluralForms } from "../site-navigation.ts";
 import { buildContact, buildFaq, link, type ContactModel, type ProductPageModel } from "./model.ts";
 import { hasPlaceholder } from "./placeholders.ts";
 import type { DirectionContent } from "./schema-directions.ts";
@@ -30,8 +28,6 @@ export type PageDetails = {
   keyFacts: Fact[];
   /** Series group (G): how many models it presents. */
   modelCount?: number;
-  /** Test menus (`/test-menus/{slug}`) that the page links to. */
-  testMenus: string[];
   /** Test menu (C1): its first figure, e.g. `278` / `parameters, as stated by Snibe`. */
   stat?: Fact;
 };
@@ -42,10 +38,6 @@ export type DirectionSources = {
 };
 
 export type DirectionLabels = {
-  /** "{n}" is replaced with the number; the form depends on it. */
-  pagesInDirection: PluralForms;
-  pagesInGroup: PluralForms;
-  directionsInGroup: PluralForms;
   /** "model in the series" without the number. */
   modelsInSeries: PluralForms;
 };
@@ -58,7 +50,7 @@ export type PageCard = {
   brand: CardBrand;
   photo?: string;
   facts: Fact[];
-  /** Series group, other group, or a product page: the badge of a wide card. */
+  /** Series group, other group, or a product page. */
   kind: PageKind;
 };
 
@@ -72,16 +64,17 @@ export type BannerCard = {
   brand: CardBrand;
 };
 
-export type DirectionCard = {
+/** Page cards of one section: tiles (products), wide cards (groups, or the only page) and link banners. */
+export type CardSection = {
   id: string;
-  href: string;
-  title: string;
-  countLabel: string;
-  photo?: string;
-  brands: CardBrand[];
+  /** Heading; absent for pages placed in the direction itself. */
+  title?: string;
+  tiles: PageCard[];
+  wide: PageCard[];
+  banners: BannerCard[];
+  /** Whether tiles reserve a photo zone: false when no tile has a photo (lines). */
+  media: boolean;
 };
-
-export type BrandFilterOption = CardBrand & { count: number };
 
 export type DirectionPageModel = {
   id: string;
@@ -94,21 +87,7 @@ export type DirectionPageModel = {
   breadcrumbs: Crumb[];
   /** Logos above the heading: the brands whose pages are in the list. */
   brands: CardBrand[];
-  /** Direction cards: the page of a group that has directions. */
-  directions: DirectionCard[];
-  /** Page cards: tiles (products), wide cards (groups, or the only page) and link banners. */
-  pages?: {
-    tiles: PageCard[];
-    wide: PageCard[];
-    banners: BannerCard[];
-    /** Whether tiles reserve a photo zone: false when no tile has a photo (lines). */
-    media: boolean;
-    /** Catalog pages of the category (the same number as in the menu), banners included. */
-    count: number;
-  };
-  countLabel: string;
-  /** Only when the list has two or more brands. */
-  filter?: BrandFilterOption[];
+  sections: CardSection[];
   faq?: ProductPageModel["faq"];
   labwell: NonNullable<ProductPageModel["labwell"]>;
   contact: ContactModel;
@@ -117,7 +96,6 @@ export type DirectionPageModel = {
 
 const MAX_FACTS_WITH_PHOTO = 3;
 const MAX_FACTS_TEXT_ONLY = 2;
-const MAX_FACTS_MULTI_BRAND = 2;
 
 /** Columns of a grid of tiles at the widest layout: one or two tiles fill the row; five and six stay in three columns. */
 export function gridColumns(count: number): number {
@@ -189,88 +167,41 @@ function toBanner(page: ContentPage, details: PageDetails, locale: Locale): Bann
 }
 
 /**
- * The page cards of a list of catalog pages.
- * - one page → one wide card; otherwise products are tiles and groups are wide cards below them;
- * - overviews and test menus become banners (a direction also gets the menus its products link to).
+ * The page cards of a list of pages: a single product → a wide card; otherwise products are tiles and groups
+ * are wide cards below them; overviews and test menus become banners.
  */
 export function buildPageCards(
   pages: readonly ContentPage[],
   locale: Locale,
   sources: DirectionSources,
   labels: DirectionLabels,
-): NonNullable<DirectionPageModel["pages"]> {
-  const live = pages.filter((page) => !isRedirectedPath(page.path));
+): Pick<CardSection, "tiles" | "wide" | "banners" | "media"> {
   const cards: PageCard[] = [];
   const banners: BannerCard[] = [];
-  const linkedMenus: string[] = [];
 
-  for (const page of live) {
+  for (const page of pages) {
     const details = sources.details(page);
     if (details && (details.kind === "overview" || details.kind === "test-menu")) {
       banners.push(toBanner(page, details, locale));
     } else {
       cards.push(toPageCard(page, locale, sources, labels));
     }
-    for (const slug of details?.testMenus ?? []) if (!linkedMenus.includes(slug)) linkedMenus.push(slug);
   }
 
-  for (const slug of linkedMenus) {
-    const menu = getPageByPath(`/test-menus/${slug}`);
-    const details = menu && sources.details(menu);
-    if (menu && details && !banners.some((banner) => banner.path === menu.path)) {
-      banners.push(toBanner(menu, details, locale));
-    }
-  }
-  // Overviews first, then menus: the order of the mock-up.
-  banners.sort((a, b) => Number(a.kind === "test-menu") - Number(b.kind === "test-menu"));
-
-  const multiBrand = uniqueBrands([...cards.map((card) => card.brand), ...banners.map((banner) => banner.brand)]).length > 1;
   const media = cards.some((card) => card.kind !== "group" && card.photo);
-  const trim = (card: PageCard, withPhoto: boolean): PageCard => ({
-    ...card,
-    facts: card.facts.slice(0, multiBrand ? MAX_FACTS_MULTI_BRAND : withPhoto ? MAX_FACTS_WITH_PHOTO : MAX_FACTS_TEXT_ONLY),
-  });
+  const cut = (card: PageCard, count: number): PageCard => ({ ...card, facts: card.facts.slice(0, count) });
+  const single = cards.filter((card) => card.kind !== "group").length === 1;
+  const isWide = (card: PageCard) => single || card.kind === "group";
 
-  if (cards.length === 1) {
-    return { tiles: [], wide: [{ ...cards[0], facts: cards[0].facts.slice(0, MAX_FACTS_WITH_PHOTO) }], banners, media, count: live.length };
-  }
   return {
-    tiles: cards.filter((card) => card.kind !== "group").map((card) => trim(card, media)),
-    wide: cards.filter((card) => card.kind === "group").map((card) => ({ ...card, facts: card.facts.slice(0, MAX_FACTS_WITH_PHOTO) })),
+    tiles: cards.filter((card) => !isWide(card)).map((card) => cut(card, media ? MAX_FACTS_WITH_PHOTO : MAX_FACTS_TEXT_ONLY)),
+    wide: cards.filter(isWide).map((card) => cut(card, MAX_FACTS_WITH_PHOTO)),
     banners,
     media,
-    count: live.length,
   };
 }
 
-/** Direction cards of a group: its named sections from the navigation data (same counters as the menu). */
-export function buildDirectionCards(group: HeaderMegaGroup): DirectionCard[] {
-  return group.sections
-    .filter((section) => !section.id.endsWith(":other"))
-    .map((section) => ({
-      id: section.id,
-      href: section.href,
-      title: section.label,
-      countLabel: section.countLabel,
-      photo: section.links.find((leaf) => leaf.photo)?.photo,
-      brands: uniqueBrands(
-        section.links.map((leaf) => ({ id: leaf.brandId, name: leaf.brand, logo: leaf.logo })),
-      ),
-    }));
-}
-
-/** Brands of a list with the number of items of each; undefined when there is no choice to filter by. */
-export function buildBrandFilter(items: ReadonlyArray<readonly CardBrand[]>): BrandFilterOption[] | undefined {
-  const brands = uniqueBrands(items.flat());
-  if (brands.length < 2) return undefined;
-  return brands.map((brand) => ({
-    ...brand,
-    count: items.filter((item) => item.some((candidate) => candidate.id === brand.id)).length,
-  }));
-}
-
-export function buildDirectionPage(input: {
-  category: Category;
+type PageInput = {
   locale: Locale;
   content: DirectionContent;
   shared: SharedContent;
@@ -278,25 +209,42 @@ export function buildDirectionPage(input: {
   contactText: string;
   labels: DirectionLabels & { contactH2: string; askPrefill: string; faqH2: string };
   sources: DirectionSources;
-  /** The group, with its sections, from the navigation data; used for the direction cards of a group. */
-  navGroup?: HeaderMegaGroup;
-}): DirectionPageModel {
-  const { category, locale, content, shared, labels, sources } = input;
-  const id = (category.section ?? category.group).id;
-  const name = (category.section ?? category.group).label[locale];
-  const trail = getCategoryTrail(category, locale);
+};
 
-  const showsDirections = !category.section && category.group.sections.length > 0;
-  const directions = showsDirections && input.navGroup ? buildDirectionCards(input.navGroup) : [];
-  const pages = buildPageCards(getMenuPages(category.menu, category.group.id, category.section?.id), locale, sources, labels);
-  const hasPages = pages.tiles.length + pages.wide.length + pages.banners.length > 0;
+export function buildDirectionPage({ category, ...input }: PageInput & { category: Category }): DirectionPageModel {
+  return buildPage(input, {
+    id: category.group.id,
+    canonicalPath: category.path,
+    name: category.group.label[input.locale],
+    trail: getCategoryTrail(category, input.locale),
+    sections: getDirectionSections(category.group.id),
+  });
+}
 
-  const countLabel = directions.length
-    ? formatCount(directions.length, locale, labels.directionsInGroup)
-    : formatCount(pages.count, locale, category.section ? labels.pagesInDirection : labels.pagesInGroup);
+/** The page of a brand: its live pages, one section per direction. */
+export function buildBrandPage({ page, ...input }: PageInput & { page: ContentPage }): DirectionPageModel {
+  return buildPage(input, {
+    id: page.brand.id,
+    canonicalPath: page.path,
+    name: page.brand.name,
+    trail: getPageTrail(page.path, input.locale)!,
+    sections: getBrandSections(page.brand.id),
+  });
+}
 
-  const pageBrands = [...pages.tiles, ...pages.wide, ...pages.banners].map((item) => [item.brand] as const);
-  const filterItems = [...directions.map((direction) => direction.brands), ...pageBrands];
+function buildPage(
+  input: PageInput,
+  subject: { id: string; canonicalPath: string; name: string; trail: Trail; sections: DirectionSection[] },
+): DirectionPageModel {
+  const { locale, content, shared, labels, sources } = input;
+  const { id, canonicalPath, name, trail } = subject;
+
+  const sections = subject.sections.map((section): CardSection => ({
+    id: section.id,
+    title: section.label?.[locale],
+    ...buildPageCards(section.pages, locale, sources, labels),
+  }));
+  const listed = sections.flatMap(({ tiles, wide, banners }) => [...tiles, ...wide, ...banners]);
 
   const contact = buildContact(
     { show: true, h2: labels.contactH2, text: input.contactText, messagePrefill: labels.askPrefill.replace("{name}", name) },
@@ -307,27 +255,20 @@ export function buildDirectionPage(input: {
     : undefined;
   const labwellLink = link(shared.labwell.link, locale);
 
-  const listed = [...pages.tiles, ...pages.wide, ...pages.banners];
   return {
     id,
-    canonicalPath: category.path,
+    canonicalPath,
     seo: content.seo,
     h1: content.h1,
     lead: content.lead,
     name,
     trail,
     breadcrumbs: trailCrumbs(trail),
-    brands: uniqueBrands(filterItems.flat()),
-    directions,
-    pages: hasPages ? pages : undefined,
-    countLabel,
-    filter: buildBrandFilter(filterItems),
+    brands: uniqueBrands(listed.map((item) => item.brand)),
+    sections,
     faq,
     labwell: { h2: shared.labwell.h2, link: labwellLink, compact: true, items: shared.labwell.items },
     contact,
-    jsonLdItems: [
-      ...directions.map((direction) => ({ name: direction.title, url: direction.href })),
-      ...listed.map((item) => ({ name: item.title, url: item.href })),
-    ],
+    jsonLdItems: listed.map((item) => ({ name: item.title, url: item.href })),
   };
 }

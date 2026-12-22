@@ -1,67 +1,63 @@
-import type { CrumbLabels } from "@/components/patterns/breadcrumbs";
+import Image from "next/image";
+
+import { Breadcrumbs, type CrumbLabels } from "@/components/patterns/breadcrumbs";
 import { LabLink } from "@/components/ui/primitives";
+import { brands } from "@/content/brands";
 import type { TestMenuPageModel } from "@/lib/site-content/menu-model";
 
-import styles from "../product-page.module.css";
-import t from "../templates.module.css";
-import { HeroShell } from "./hero";
-import { Section } from "./shared";
+import t from "../test-menu-page.module.css";
 
-/** C1.1: breadcrumbs, H1, intro and the figures of the menu. */
-export function TestMenuHero({
-  page,
-  labels,
-}: {
-  page: TestMenuPageModel;
-  labels: CrumbLabels;
-}) {
+/** Breadcrumbs, the logo of the brand, H1 and the main figure of the menu (278 parameters). */
+export function TestMenuHero({ page, labels }: { page: TestMenuPageModel; labels: CrumbLabels }) {
   const { hero } = page;
+  const logo = brands.find((brand) => brand.name === hero.brand)?.logo;
+  const figure = hero.stats[0];
+
   return (
-    <HeroShell
-      trail={page.trail}
-      brand={hero.brand}
-      eyebrow={hero.eyebrow}
-      h1Accent={hero.h1Accent}
-      h1Rest={hero.h1Rest}
-      lead={hero.lead}
-      labels={labels}
-      mediaWidth="26.25rem"
-      alignEnd
-      media={
-        <dl className={t.stats} style={{ "--count": hero.stats.length } as React.CSSProperties}>
-          {hero.stats.map((stat) => (
-            <div key={`${stat.value}-${stat.label}`} className={t.stat}>
-              <dt className={styles.factLabel}>{stat.label}</dt>
-              <dd className={t.statValue}>{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
-      }
-    />
+    <section className={t.hero} aria-labelledby="test-menu-title">
+      <Breadcrumbs trail={page.trail} labels={labels} />
+      <div className={t.heroCopy}>
+        {logo ? (
+          <Image src={logo.src} alt={hero.brand} width={logo.width} height={logo.height} className={t.logo} />
+        ) : (
+          <strong>{hero.brand}</strong>
+        )}
+        <h1 id="test-menu-title" className={t.h1}>
+          {page.name}
+        </h1>
+        <div className={t.summary}>
+          {figure ? (
+            <p className={t.figure}>
+              <span className={t.figureValue}>{figure.value}</span>{" "}
+              <span className={t.figureLabel}>{figure.label}</span>
+            </p>
+          ) : null}
+          <p className={t.lead}>{hero.lead}</p>
+        </div>
+      </div>
+    </section>
   );
 }
 
-/** C1.4: analyzers that work with the menu. Rendered only when the manufacturer's link is confirmed (`show: true`). */
+/** Analyzers that run the tests of the menu. Rendered only when the content confirms the link (`show: true`). */
 export function TestMenuAnalyzers({ analyzers }: { analyzers: NonNullable<TestMenuPageModel["analyzers"]> }) {
   return (
-    <Section labelledBy="analyzers-title">
-      <div className={`${styles.card} ${t.analyzers}`}>
-        <div className={t.analyzersCopy}>
-          <span className={styles.eyebrow}>{analyzers.eyebrow}</span>
-          <h2 id="analyzers-title" className={t.analyzersTitle}>
-            {analyzers.title}
-          </h2>
-        </div>
-        <ul className={t.analyzersLinks}>
-          {analyzers.links.map((link) => (
-            <li key={link.href}>
-              <LabLink href={link.href} variant="button-secondary">
-                {link.label}
-              </LabLink>
-            </li>
-          ))}
-        </ul>
+    <section className={t.analyzers} aria-labelledby="analyzers-title">
+      <div className={t.analyzersCopy}>
+        <h2 id="analyzers-title" className={t.indexTitle}>
+          {analyzers.eyebrow}
+        </h2>
+        <p className={t.analyzersText}>{analyzers.title}</p>
       </div>
-    </Section>
+      <ul className={t.analyzersLinks}>
+        {analyzers.links.map((link) => (
+          <li key={link.href}>
+            <LabLink href={link.href} variant="button-secondary" size="lg">
+              {link.label}
+            </LabLink>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

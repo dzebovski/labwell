@@ -10,6 +10,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import styles from "@/components/labwell-ui.module.css";
 import { MegaPanel, type MegaMenuLabels } from "@/components/patterns/mega-menu";
 import { MobileMenu, type MobileMenuLabels } from "@/components/patterns/mobile-menu";
+import { SiteSearch, type SiteSearchLabels } from "@/components/patterns/site-search";
 import { IconButton, LabLink } from "@/components/ui/primitives";
 import type { Locale } from "@/i18n/config";
 import type { HeaderNavigationItem } from "@/lib/site-navigation";
@@ -20,8 +21,7 @@ type MegaItem = Extract<HeaderNavigationItem, { type: "mega" }>;
 
 export type SiteHeaderProps = {
   navItems: HeaderNavItem[];
-  /** Search is not built: the button is visible but inactive and explains why. */
-  search?: { label: string; unavailable: string };
+  search?: { locale: Locale; labels: SiteSearchLabels };
   cta?: { label: string; href: string };
   megaMenu: MegaMenuLabels;
   mobileMenu: MobileMenuLabels;
@@ -38,9 +38,6 @@ export type SiteHeaderProps = {
     mobileNavigation: string;
     openMenu: string;
     closeMenu: string;
-    openSubmenu: string;
-    closeSubmenu: string;
-    closeMegaMenu?: string;
   };
 };
 
@@ -50,9 +47,6 @@ const defaultAccessibility = {
   mobileNavigation: "Мобільна навігація",
   openMenu: "Відкрити меню",
   closeMenu: "Закрити меню",
-  openSubmenu: "Відкрити підменю",
-  closeSubmenu: "Закрити підменю",
-  closeMegaMenu: "Закрити меню",
 };
 
 function isCurrentPath(pathname: string, href: string) {
@@ -74,10 +68,11 @@ export function SiteHeader({
   const [desktopOpen, setDesktopOpen] = useState<string | null>(null);
   /** How the open panel was opened: a click on the tab pins it, hovering does not. */
   const [pinned, setPinned] = useState(false);
-  const [focusPanel, setFocusPanel] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const panelId = useId();
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
   const activeTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const activeItem = navItems.find((item): item is MegaItem => item.type === "mega" && item.id === desktopOpen);
@@ -85,7 +80,6 @@ export function SiteHeader({
   function closeDesktopNavigation({ restoreFocus = false } = {}) {
     setDesktopOpen(null);
     setPinned(false);
-    setFocusPanel(false);
     if (restoreFocus) activeTriggerRef.current?.focus();
   }
 
@@ -103,16 +97,13 @@ export function SiteHeader({
     if (trigger) activeTriggerRef.current = trigger;
     setDesktopOpen(item.id);
     setPinned(Boolean(options.pin));
-    setFocusPanel(false);
   }
 
-  function switchPanel(panel: MegaItem["panel"]) {
-    const target = navItems.find((item): item is MegaItem => item.type === "mega" && item.panel === panel);
-    if (!target) return;
-    activeTriggerRef.current = document.getElementById(`${panelId}-${target.id}-trigger`) as HTMLButtonElement | null;
-    setDesktopOpen(target.id);
-    setPinned(true);
-    setFocusPanel(true);
+  function openSearch() {
+    closeNavigation();
+    // The search gives the focus back to this button; the one in the mobile menu is gone by then.
+    searchButtonRef.current?.focus();
+    setSearchOpen(true);
   }
 
   // Following any link, or going back and forth in history, closes the panels.
@@ -150,21 +141,12 @@ export function SiteHeader({
     if (next && !event.currentTarget.contains(next as Node)) closeDesktopNavigation();
   }
 
-  const logo = (
-    <Image src="/logo_LABWELL.png" alt="LabWell" width={180} height={40} className={styles.headerLogo} priority />
-  );
-
   return (
     <header ref={headerRef} className={styles.headerFrame}>
       <div className={styles.headerBar}>
-        {pathname === homeHref ? (
-          // Already on the home page: the logo is not a link to itself.
-          <span className={styles.headerLogoLink}>{logo}</span>
-        ) : (
-          <Link href={homeHref} className={styles.headerLogoLink} aria-label={accessibility.home}>
-            {logo}
-          </Link>
-        )}
+        <Link href={homeHref} className={styles.headerLogoLink} aria-label={accessibility.home} onClick={closeNavigation}>
+          <Image src="/logo_LABWELL.png" alt="LabWell" width={180} height={40} className={styles.headerLogo} priority />
+        </Link>
 
         <nav className={styles.headerDesktopNav} aria-label={accessibility.primaryNavigation} onBlur={closeOnFocusLeave}>
           {navItems.map((item) => {
@@ -216,12 +198,9 @@ export function SiteHeader({
                     item={activeItem}
                     id={`${panelId}-${activeItem.id}`}
                     labels={megaMenu}
-                    closeLabel={accessibility.closeMegaMenu ?? accessibility.closeMenu}
                     contactHref={cta?.href ?? "/contacts"}
+                    pathname={pathname}
                     onNavigate={closeNavigation}
-                    onClose={() => closeDesktopNavigation({ restoreFocus: true })}
-                    onSwitch={switchPanel}
-                    autoFocus={focusPanel}
                   />
                 ) : null}
               </Fragment>
@@ -231,28 +210,24 @@ export function SiteHeader({
 
         <div className={styles.headerActions}>
           {search ? (
-            <div className={styles.headerSearch}>
-              <button
-                type="button"
-                className={styles.headerSearchButton}
-                aria-label={search.label}
-                aria-disabled="true"
-                aria-describedby={`${panelId}-search-tip`}
-              >
-                <Search size={18} aria-hidden="true" />
-              </button>
-              <span id={`${panelId}-search-tip`} role="tooltip" className={styles.headerSearchTip}>
-                {search.unavailable}
-              </span>
+            <IconButton ref={searchButtonRef} label={search.labels.title} aria-haspopup="dialog" onClick={openSearch}>
+              <Search size={20} aria-hidden="true" />
+            </IconButton>
+          ) : null}
+          {languageSwitcher ? (
+            <div className={styles.headerWide}>
+              <LanguageSwitcher {...languageSwitcher} />
             </div>
           ) : null}
-          {languageSwitcher ? <LanguageSwitcher {...languageSwitcher} /> : null}
-          {cta ? <LabLink href={cta.href} variant="button-primary" className={styles.headerCta}>{cta.label}</LabLink> : null}
+          {cta ? (
+            <div className={styles.headerWide}>
+              <LabLink href={cta.href} variant="button-primary" className={styles.headerCta}>{cta.label}</LabLink>
+            </div>
+          ) : null}
+          <IconButton ref={menuButtonRef} label={isOpen ? accessibility.closeMenu : accessibility.openMenu} aria-expanded={isOpen} className={styles.headerMenuButton} onClick={() => setIsOpen((open) => !open)}>
+            {isOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
+          </IconButton>
         </div>
-
-        <IconButton ref={menuButtonRef} label={isOpen ? accessibility.closeMenu : accessibility.openMenu} aria-expanded={isOpen} aria-controls={panelId} className={styles.headerMenuButton} onClick={() => setIsOpen((open) => !open)}>
-          {isOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
-        </IconButton>
       </div>
 
       {isOpen ? (
@@ -263,13 +238,14 @@ export function SiteHeader({
           menuLabel={accessibility.mobileNavigation}
           closeLabel={accessibility.closeMenu}
           contact={cta ? { label: mobileMenu.contact, href: cta.href } : undefined}
-          searchLabel={search?.label}
-          searchHint={search?.unavailable}
+          home={{ label: accessibility.home, href: homeHref }}
+          search={search ? { label: search.labels.title, onOpen: openSearch } : undefined}
           language={languageSwitcher ? <LanguageSwitcher {...languageSwitcher} /> : undefined}
           onClose={closeMobileMenu}
           onNavigate={closeNavigation}
         />
       ) : null}
+      {search ? <SiteSearch {...search} open={searchOpen} onClose={() => setSearchOpen(false)} /> : null}
     </header>
   );
 }

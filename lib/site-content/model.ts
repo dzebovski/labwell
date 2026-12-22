@@ -4,9 +4,11 @@
  * "labwell" block is picked from the shared content. Pure function, no I/O.
  */
 import { getFallbackTrail, getPageTrail, trailCrumbs, type Trail } from "../breadcrumbs.ts";
-import { resolveHref, type SiteLocale } from "./links.ts";
+import { pointsToHidden, resolveHref, type SiteLocale } from "./links.ts";
 import { hasPlaceholder, linkedText, publishable, type LinkedText } from "./placeholders.ts";
+import type { TestsContent } from "./schema-pages.ts";
 import type { ProductContent, SharedContent } from "./schema.ts";
+import type { MenuGroup } from "./test-search.ts";
 
 export type LinkModel = { label: string; href: string; external: boolean };
 export type CardModel = {
@@ -85,6 +87,8 @@ export type ProductPageModel = {
     /** Missing when the menu has no page yet: the banner is shown without a link. */
     cta?: LinkModel;
     bigNumber?: { value: string; label: string };
+    /** A few categories of the menu with their first tests; empty when the menu data is not given. */
+    groups: MenuGroup[];
   };
   items?: ItemsModel;
   storage?: {
@@ -231,14 +235,37 @@ export function usableLink(cta: LinkModel | undefined, anchors: ReadonlySet<stri
   return cta && (!cta.href.startsWith("#") || anchors.has(cta.href)) ? cta : undefined;
 }
 
+const PREVIEW_GROUPS = ["thyroid", "tumor-markers", "cardiac", "infectious-disease"];
+const PREVIEW_TESTS = 8;
+
+/**
+ * Four categories of a test menu for the product page, eight tests in each. A menu without the usual four
+ * (biochemistry) shows its first four categories that have enough tests to fill a card.
+ */
+export function previewTestGroups(tests: TestsContent | undefined, locale: SiteLocale): MenuGroup[] {
+  if (!tests) return [];
+  const usual = PREVIEW_GROUPS.flatMap((id) => tests.groups.find((group) => group.id === id) ?? []);
+  const groups =
+    usual.length === PREVIEW_GROUPS.length
+      ? usual
+      : tests.groups.filter((group) => group.tests.length >= PREVIEW_TESTS).slice(0, PREVIEW_GROUPS.length);
+  return groups.map((group) => ({
+    id: group.id,
+    name: group.name[locale],
+    tests: group.tests.slice(0, PREVIEW_TESTS),
+  }));
+}
+
 export function buildProductPage(input: {
   product: ProductContent;
   shared: SharedContent;
   locale: SiteLocale;
   /** Public path of the main photo, when the file exists. */
   imageSrc?: string;
+  /** Tests of the menu that the page links to. */
+  tests?: TestsContent;
 }): ProductPageModel {
-  const { product, shared, locale, imageSrc } = input;
+  const { product, shared, locale, imageSrc, tests } = input;
   const name = product.T1_breadcrumbs[product.T1_breadcrumbs.length - 1];
   const h1 = splitH1(product.T2_hero.h1, name);
 
@@ -312,6 +339,7 @@ export function buildProductPage(input: {
           text: testMenuSource.text,
           cta: testMenuCta,
           bigNumber: testMenuSource.bigNumber,
+          groups: previewTestGroups(tests, locale),
         }
       : undefined;
 
@@ -322,7 +350,7 @@ export function buildProductPage(input: {
       related = {
         h2: group.h2,
         allLink: link(group.allLink, locale),
-        cards: group.cards.map((item) => card(item, locale)),
+        cards: group.cards.filter((item) => !pointsToHidden(item.href)).map((item) => card(item, locale)),
       };
     }
   }

@@ -36,18 +36,13 @@ export const contactsPageSchema = z.strictObject({
   contact: z.strictObject({ title: text, text }),
 });
 
-/** Catalog directions an «About» page may link to (the group pages themselves are not listed). */
+/** Clinical directions the «About» page links to: ids of content/taxonomy.ts. */
 export const aboutAreaIds = [
-  "clia",
+  "immunoassay",
   "biochemistry",
-  "hemostasis",
-  "molecular",
-  "hba1c",
-  "blood-group",
-  "autoimmune-infectious",
-  "automation",
-  "qc",
-  "software",
+  "diabetes",
+  "immunohematology",
+  "quality-control",
 ] as const;
 
 const titledText = z.strictObject({ title: text, text });

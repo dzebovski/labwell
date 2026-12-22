@@ -2,15 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChartLine, ImageIcon } from "lucide-react";
 
-import type { BannerCard, CardBrand, DirectionCard, Fact, PageCard } from "@/lib/site-content/direction-model";
+import type { BannerCard, CardBrand, Fact, PageCard } from "@/lib/site-content/direction-model";
 
-import { FilterItem } from "./brand-filter";
 import styles from "./direction-page.module.css";
 
 export type CardLabels = {
   details: string;
-  badgeProduct: string;
-  badgeGroup: string;
   overviewBadge: string;
   menuBadge: string;
 };
@@ -38,6 +35,11 @@ function Media({ photo, alt, className }: { photo?: string; alt: string; classNa
   );
 }
 
+/** "30 000+" and "18 programs" stay on one line. */
+function keepFigure(value: string) {
+  return value.replace(/(\d) (?=\d{3}|\S{1,9}$)/g, "$1\u00a0");
+}
+
 function Facts({ facts, className }: { facts: Fact[]; className: string }) {
   if (!facts.length) return null;
   return (
@@ -45,7 +47,7 @@ function Facts({ facts, className }: { facts: Fact[]; className: string }) {
       {facts.map((fact) => (
         <div key={`${fact.value}|${fact.label ?? ""}`} className={styles.fact}>
           {fact.label ? <dt className={styles.factLabel}>{fact.label}</dt> : null}
-          <dd className={styles.factValue}>{fact.value}</dd>
+          <dd className={styles.factValue}>{keepFigure(fact.value)}</dd>
         </div>
       ))}
     </dl>
@@ -74,13 +76,12 @@ export function PageTile({ card, media, showBrand, labels }: { card: PageCard; m
   );
 }
 
-export function WideCard({ card, showBrand, labels }: { card: PageCard; showBrand: boolean; labels: CardLabels }) {
+export function WideCard({ card, showBrand }: { card: PageCard; showBrand: boolean }) {
   return (
     <article className={styles.wide}>
       {card.photo ? <Media photo={card.photo} alt="" className={styles.wideMedia} /> : null}
       <div className={styles.wideBody} data-media={card.photo ? "true" : undefined}>
         {showBrand ? <BrandLogo brand={card.brand} /> : null}
-        <span className={styles.badge}>{card.kind === "group" ? labels.badgeGroup : labels.badgeProduct}</span>
         <h3 className={styles.wideTitle}>
           <Link href={card.href} className={styles.stretch}>
             {card.title}
@@ -118,58 +119,5 @@ export function BannerView({ banner, labels }: { banner: BannerCard; labels: Car
       </div>
       <ArrowRight size={20} aria-hidden="true" className={styles.bannerArrow} />
     </article>
-  );
-}
-
-/**
- * Direction cards: photo, name, count of items. `filterable` wraps each one in `FilterItem`
- * (the group page with two or more brands); the home page leaves them plain.
- */
-export function DirectionCards({
-  cards,
-  filterable = false,
-  showBrands = false,
-  className,
-}: {
-  cards: DirectionCard[];
-  filterable?: boolean;
-  showBrands?: boolean;
-  className?: string;
-}) {
-  return (
-    <ul className={[styles.directions, className].filter(Boolean).join(" ")} data-count={cards.length}>
-      {cards.map((card) => {
-        const item = (
-          <li key={card.id} className={styles.directionItem}>
-            <article className={styles.directionCard}>
-              <Media photo={card.photo} alt="" className={styles.directionMedia} />
-              <div className={styles.directionBody}>
-                {showBrands ? (
-                  <span className={styles.directionLogos}>
-                    {card.brands.map((brand) => (
-                      <BrandLogo key={brand.id} brand={brand} />
-                    ))}
-                  </span>
-                ) : null}
-                <h3 className={styles.directionTitle}>
-                  <Link href={card.href} className={styles.stretch}>
-                    {card.title}
-                  </Link>
-                  <ArrowRight size={16} aria-hidden="true" className={styles.directionArrow} />
-                </h3>
-                <p className={styles.directionCount}>{card.countLabel}</p>
-              </div>
-            </article>
-          </li>
-        );
-        return filterable ? (
-          <FilterItem key={card.id} brandIds={card.brands.map((brand) => brand.id)}>
-            {item}
-          </FilterItem>
-        ) : (
-          item
-        );
-      })}
-    </ul>
   );
 }

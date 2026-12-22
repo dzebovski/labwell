@@ -1,30 +1,24 @@
-import { ArrowRight, BadgeCheck, ChevronRight, ImageIcon, LayoutGrid, Stethoscope, type LucideIcon } from "lucide-react";
+import { ImageIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { BrandLogo, DirectionCards } from "@/components/direction-page/cards";
+import { BrandLogo } from "@/components/direction-page/cards";
 import { Contact } from "@/components/product-page/blocks/contact";
 import { Labwell } from "@/components/product-page/blocks/labwell";
 import { Section, SectionHead } from "@/components/product-page/blocks/shared";
 import type { ProductPageLabels } from "@/components/product-page/product-page";
 import productStyles from "@/components/product-page/product-page.module.css";
+import { buttonClassName } from "@/components/ui/primitives";
 import type { HomeModel } from "@/lib/site-content/home-model";
 
+import { BrandCards } from "./brand-cards";
 import styles from "./home-page.module.css";
 
 export type HomePageLabels = {
   consult: string;
   official: string;
-  startHeading: string;
-  allCatalog: string;
   brandsHeading: string;
   heroPhotos: string;
-};
-
-const startIcons: Record<HomeModel["start"][number]["id"], LucideIcon> = {
-  products: LayoutGrid,
-  "clinical-directions": Stethoscope,
-  brands: BadgeCheck,
 };
 
 export function HomePage({
@@ -36,8 +30,6 @@ export function HomePage({
   labels: HomePageLabels;
   productLabels: ProductPageLabels;
 }) {
-  const catalog = model.start[0];
-
   return (
     <main className={productStyles.page}>
       <section className={styles.hero} aria-labelledby="home-title">
@@ -47,11 +39,10 @@ export function HomePage({
           </h1>
           <p className={styles.lead}>{model.lead}</p>
           <div className={styles.ctaRow}>
-            <Link href={catalog.href} className={styles.ctaPrimary}>
-              {catalog.title}
-              <ArrowRight size={18} aria-hidden="true" />
+            <Link href={model.directions.href} className={buttonClassName({ size: "lg" })}>
+              {model.directions.linkLabel}
             </Link>
-            <Link href="#contact" className={styles.ctaSecondary}>
+            <Link href="#contact" className={buttonClassName({ variant: "secondary", size: "lg" })}>
               {labels.consult}
             </Link>
           </div>
@@ -77,7 +68,7 @@ export function HomePage({
                   alt={photo.alt}
                   fill
                   sizes="(min-width: 64rem) 240px, 45vw"
-                  className={styles.heroPhoto}
+                  className={styles.photo}
                   {...(index < 2 ? { loading: "eager", fetchPriority: "high" } : {})}
                 />
               </span>
@@ -88,76 +79,33 @@ export function HomePage({
         </div>
       </section>
 
-      <Section labelledBy="home-start-title">
-        <SectionHead id="home-start-title" title={labels.startHeading} />
-        <ul className={styles.start}>
-          {model.start.map((card) => {
-            const Icon = startIcons[card.id];
-            return (
-              <li key={card.id}>
-                <article className={styles.startCard}>
-                  <span className={styles.startIcon} aria-hidden="true">
-                    <Icon size={24} />
-                  </span>
-                  <div className={styles.startBody}>
-                    <h3 className={styles.startTitle}>
-                      <Link href={card.href} className={styles.stretch}>
-                        {card.title}
-                      </Link>
-                      <ArrowRight size={18} aria-hidden="true" className={styles.startArrow} />
-                    </h3>
-                    <ul className={styles.chips} aria-label={card.title}>
-                      {card.chips.map((chip) => (
-                        <li key={chip} className={styles.chipItem}>
-                          {chip}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className={styles.startSummary}>{card.chips.join(", ")}</p>
-                  </div>
-                  <ChevronRight size={20} aria-hidden="true" className={styles.startChevron} />
-                </article>
-              </li>
-            );
-          })}
-        </ul>
-      </Section>
-
       <Section labelledBy="home-directions-title">
-        <SectionHead
-          id="home-directions-title"
-          title={model.directions.title}
-          aside={
-            <Link href={model.directions.href} className={styles.allLink}>
-              {labels.allCatalog}
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          }
-        />
-        <DirectionCards cards={model.directions.cards} />
+        <SectionHead id="home-directions-title" title={model.directions.title} />
+        <ul className={styles.directions}>
+          {model.directions.cards.map((card) => (
+            <li key={card.id}>
+              <Link href={card.href} className={styles.direction}>
+                <span className={styles.directionPhoto}>
+                  {card.photo ? (
+                    <Image src={card.photo} alt="" fill sizes="(min-width: 80rem) 230px, (min-width: 48rem) 30vw, 96px" className={styles.photo} />
+                  ) : (
+                    <ImageIcon size={28} strokeWidth={1.4} aria-hidden="true" />
+                  )}
+                </span>
+                <span className={styles.directionBody}>
+                  <span className={styles.directionTitle}>{card.label}</span>
+                  <span>{card.brands.map((brand) => brand.name).join(", ")}</span>
+                  {card.summary ? <span className={styles.directionSummary}>{card.summary}</span> : null}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section labelledBy="home-brands-title">
         <SectionHead id="home-brands-title" title={labels.brandsHeading} />
-        <ul className={styles.brands}>
-          {model.brandCards.map((card) => (
-            <li key={card.id}>
-              <article className={styles.brandCard}>
-                <span className={styles.brandLogoBox}>
-                  <BrandLogo brand={card.brand} />
-                </span>
-                <div className={styles.brandBody}>
-                  <h3 className={styles.brandName}>{card.brand.name}</h3>
-                  <p className={styles.brandText}>{card.description}</p>
-                  <Link href={card.href} className={styles.allLink}>
-                    {card.linkLabel}
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
+        <BrandCards cards={model.brandCards} />
       </Section>
 
       <Labwell labwell={model.labwell} />

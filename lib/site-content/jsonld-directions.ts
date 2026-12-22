@@ -1,5 +1,5 @@
 /**
- * schema.org structured data for a group or direction page (template D): BreadcrumbList,
+ * schema.org structured data for a direction page (template D): BreadcrumbList,
  * CollectionPage with the ItemList of its cards, and FAQPage when the page has questions.
  * The home page needs none of its own: Organization and WebSite come from the layout.
  */

@@ -25,8 +25,6 @@ export default async function Page({ params }: HomePageProps) {
       labels={{
         consult: texts.consult,
         official: texts.official,
-        startHeading: texts.startHeading,
-        allCatalog: texts.allCatalog,
         brandsHeading: texts.brandsHeading,
         heroPhotos: texts.heroPhotos,
       }}

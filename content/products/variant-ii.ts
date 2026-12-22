@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -24,16 +25,6 @@ export default defineProduct({
     uk: "Перевірте, чи доступна ця застаріла модель для нових продажів у Великій Британії.",
   },
   sourceUrl: "https://www.bio-rad.com/en-us/category/variant-ii-hemoglobin-testing-solution?ID=b91663a4-2f82-44ee-98a6-9b50dbb7e359",
-  catalog: { group: "equipment", section: "hba1c" },
-  clinical: [
-    {
-      direction: "diabetes-and-metabolism",
-      section: "hba1c-analyzers",
-      // Editorial note from the source sheet; "row N" refers to that sheet.
-      note: {
-        en: "Same model as row 11; check diabetes application and legacy availability.",
-        uk: "Та сама модель, що й у рядку 11; перевірте застосування для діабету та доступність застарілої моделі.",
-      },
-    },
-  ],
+  // Колишнє місце в меню: group "equipment", section "hba1c"; клінічні напрямки: direction "diabetes-and-metabolism", section "hba1c-analyzers".
+  catalog: { group: "diabetes", section: "variant" },
 });

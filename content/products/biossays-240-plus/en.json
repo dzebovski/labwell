@@ -9,8 +9,7 @@
   },
   "T1_breadcrumbs": [
     "Home",
-    "Products",
-    "Laboratory equipment",
+    "Clinical directions",
     "Biochemistry",
     "Biossays 240 Plus"
   ],
@@ -53,7 +52,6 @@
   "T4_specs": {
     "show": true,
     "h2": "Biossays 240 Plus specifications",
-    "caption": "According to the manufacturer",
     "rows": [
       {
         "label": "Throughput",
@@ -111,35 +109,24 @@
       }
     },
     "models": {
-      "h2": "Other Snibe biochemistry and electrolyte analyzers",
+      "h2": "Another Snibe biochemistry analyzer",
       "allLink": {
         "label": "All biochemistry products",
-        "href": "/brands/snibe/biossays-biochemistry"
+        "href": "/clinical-directions/biochemistry"
       },
       "cards": [
         {
           "eyebrow": "Snibe · Biochemistry",
-          "title": "Biossays C10",
-          "href": "/products/biossays-c10",
+          "title": "Biossays C8",
+          "href": "/products/biossays-c8",
           "facts": [
             [
               "Throughput",
-              "up to 3,000 tests/h"
+              "up to 1,600 tests/h"
             ],
             [
               "Sample positions",
               "300"
-            ]
-          ]
-        },
-        {
-          "eyebrow": "Snibe · Electrolytes",
-          "title": "Biossays E6 Plus",
-          "href": "/products/biossays-e6-plus",
-          "facts": [
-            [
-              "Throughput",
-              "540 tests/h"
             ]
           ]
         }

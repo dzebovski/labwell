@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { listPages } from "./catalog.ts";
+import { allPages, getRouteTarget } from "./catalog.ts";
+import { retiredListings } from "./legacy-redirects.ts";
 import { clinicalTestGroups, hasClinicalContent, loadClinicalContent } from "./clinical-content.ts";
-import { getRouteTarget } from "./catalog.ts";
 
-const pages = listPages("clinical");
+// The clinical pages are hidden (content/hidden.ts), but their files must stay valid to be restored.
+const pages = allPages.filter((page) => page.kind === "clinical");
+const knownPaths = new Set(allPages.map((page) => page.path));
 
-test("every published clinical route has validated localized template K content", () => {
+test("every clinical page has validated localized template K content", () => {
   assert.equal(pages.length, 8);
   for (const entry of pages) {
     assert.equal(hasClinicalContent(entry.slug), true, entry.path);
@@ -25,7 +27,7 @@ test("every published clinical route has validated localized template K content"
         assert.ok(clinicalTestGroups(content, locale).every((group) => group.tests.length > 0));
       }
       for (const item of content.equipment.items ?? []) {
-        assert.ok(getRouteTarget(item.href), `${entry.path}: missing ${item.href}`);
+        assert.ok(knownPaths.has(item.href) || item.href in retiredListings, `${entry.path}: missing ${item.href}`);
       }
     }
   }
@@ -34,5 +36,4 @@ test("every published clinical route has validated localized template K content"
 test("retired clinical pages are absent from the clinical registry", () => {
   assert.equal(getRouteTarget("/clinical-directions/cardiology/cardiac-advance-qc"), undefined);
   assert.equal(getRouteTarget("/clinical-directions/blood-banks/gel-tube-testing"), undefined);
-  assert.ok(getRouteTarget("/clinical-directions/diabetes-and-metabolism/hba1c-analyzers"));
 });

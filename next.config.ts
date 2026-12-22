@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-import { legacyRedirectRules } from "./lib/legacy-redirects.ts";
+import { redirectRules } from "./lib/legacy-redirects.ts";
 
 const isDevelopment = process.env.NODE_ENV === "development";
 
@@ -20,21 +20,21 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   async redirects() {
-    // Old catalog URLs from the previous category-based navigation.
-    const legacyCategories = "reagents-tests|quality-control|consumables-accessories|software";
+    // Category addresses of the first version of the site; the listings after it are in redirectRules().
+    const categories = [
+      { pattern: "reagents-tests|consumables-accessories", target: "/clinical-directions" },
+      { pattern: "quality-control|software", target: "/clinical-directions/quality-control" },
+    ];
     return [
-      {
-        source: `/:locale(uk|en)/products/:legacy(${legacyCategories})`,
-        destination: "/:locale/products",
-        permanent: false,
-      },
-      {
-        source: `/:locale(uk|en)/products/:legacy(${legacyCategories})/:area`,
-        destination: "/:locale/products",
-        permanent: false,
-      },
-      // Per-product pages that became sections of group pages or test menus.
-      ...legacyRedirectRules(),
+      ...categories.flatMap(({ pattern, target }) =>
+        ["", "/:area"].map((area) => ({
+          source: `/:locale(uk|en)/products/:legacy(${pattern})${area}`,
+          destination: `/:locale${target}`,
+          permanent: false,
+        })),
+      ),
+      // Replaced, retired and hidden pages.
+      ...redirectRules(),
     ];
   },
   async headers() {

@@ -9,7 +9,7 @@
   },
   "T1_breadcrumbs": [
     "Home",
-    "Products",
+    "Clinical directions",
     "Quality control",
     "Liquichek Serum Indices"
   ],
@@ -52,7 +52,6 @@
   "T4_specs": {
     "show": true,
     "h2": "Liquichek Serum Indices specifications",
-    "caption": "According to the manufacturer",
     "rows": [
       {
         "label": "Matrix",
@@ -92,7 +91,7 @@
       {
         "icon": "snowflake",
         "h3": "Defined storage periods",
-        "text": "After opening, material is stable for 14 days at 2–8 °C, while a frozen aliquot is stable for 28 days at −20 to −70 °C, according to the manufacturer."
+        "text": "After opening, material is stable for 14 days at 2–8 °C, while a frozen aliquot is stable for 28 days at −20 to −70 °C."
       }
     ]
   },
@@ -147,7 +146,6 @@
         "packSize": "1 × 4 mL"
       }
     ],
-    "footnote": "Items are listed from the Bio-Rad catalog.",
     "cta": {
       "label": "Request product information",
       "href": "#contact"
@@ -211,7 +209,7 @@
       },
       {
         "q": "How should Liquichek Serum Indices be stored after opening?",
-        "a": "After opening, the material is stable for 14 days at 2–8 °C, according to the manufacturer."
+        "a": "After opening, the material is stable for 14 days at 2–8 °C."
       },
       {
         "q": "Who supplies Liquichek Serum Indices in Ukraine?",

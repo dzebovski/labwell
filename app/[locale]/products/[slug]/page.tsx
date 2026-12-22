@@ -8,6 +8,7 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getRouteParams } from "@/lib/catalog";
 import { routeMetadata } from "@/lib/content-route";
+import { isRedirectedPath } from "@/lib/legacy-redirects";
 import { listGroupSlugs, listOverviewSlugs, listProductSlugs, productsRouteKind } from "@/lib/site-content/load";
 import {
   getGroupMetadata,
@@ -17,7 +18,7 @@ import {
 } from "@/lib/site-content/pages";
 import { getProductMetadata, getProductPageModel } from "@/lib/site-content/product-page";
 
-/** A product (/products/maglumi-x10), a group (/products/maglumi-m-series), an overview (/products/maglumi) or a catalog group (/products/equipment). */
+/** A product (/products/maglumi-x8), a group (/products/id-card-equipment) or a series overview. */
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
 export const dynamicParams = false;
@@ -29,7 +30,8 @@ export function generateStaticParams() {
     ...listGroupSlugs(),
     ...listOverviewSlugs(),
   ]);
-  return [...slugs].map((slug) => ({ slug }));
+  // The folders of content/ hold hidden pages too (content/hidden.ts).
+  return [...slugs].filter((slug) => !isRedirectedPath(`/products/${slug}`)).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

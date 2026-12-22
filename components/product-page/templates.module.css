@@ -12,7 +12,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-2) var(--space-8);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--section-gap);
 }
 
 .headCopy {
@@ -33,7 +33,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-border-strong);
+  color: var(--color-border-control);
 }
 
 /* ---------- Comparison table (G2, C2.2) ---------- */
@@ -84,9 +84,9 @@
 }
 
 a.compareModel:hover .compareName {
-  color: var(--color-brand-700);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .comparePhoto {
@@ -94,8 +94,7 @@ a.compareModel:hover .compareName {
   display: block;
   height: 6.875rem;
   overflow: hidden;
-  background: var(--color-canvas);
-  border-radius: 0.625rem;
+  background: none;
 }
 
 .compareName {
@@ -103,14 +102,15 @@ a.compareModel:hover .compareName {
   font-weight: 700;
   line-height: 1.3;
   overflow-wrap: anywhere;
+  color: var(--color-brand-700);
 }
 
 .compareLabel {
-  padding: 0.875rem var(--space-4) 0.875rem var(--space-5);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6);
   color: var(--color-text-secondary);
-  border-top: 1px solid var(--color-surface-subtle);
-  font-size: 0.875rem;
-  font-weight: 500;
+  border-top: 1px solid var(--color-border);
+  font-size: 1rem;
+  font-weight: 400;
   line-height: 1.45;
   text-align: left;
   vertical-align: top;
@@ -120,15 +120,15 @@ a.compareModel:hover .compareName {
   display: block;
   margin-top: 2px;
   color: var(--color-text-secondary);
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: var(--text-small-size);
+  font-weight: 400;
 }
 
 .compareCell {
-  padding: 0.875rem var(--space-4);
-  border-top: 1px solid var(--color-surface-subtle);
-  font-size: 0.9375rem;
-  font-weight: 600;
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: 1rem;
+  font-weight: 700;
   line-height: 1.4;
   vertical-align: top;
 }
@@ -145,18 +145,19 @@ a.compareModel:hover .compareName {
 
 .bar {
   display: block;
-  height: 0.375rem;
+  height: 0.5rem;
   margin-top: 0.375rem;
   overflow: hidden;
-  background: var(--color-surface-subtle);
+  background: var(--color-surface);
   border-radius: 3px;
+  border: 1px solid var(--color-border-control);
 }
 
 .barFill {
   display: block;
   height: 100%;
   background: var(--color-brand-600);
-  border-radius: 3px;
+  border-radius: 0;
 }
 
 /* Narrow screens: every row becomes a card, the model name stands in front of its value. */
@@ -185,7 +186,7 @@ a.compareModel:hover .compareName {
 
   .compare tbody tr {
     padding: var(--space-4);
-    border-top: 1px solid var(--color-surface-subtle);
+    border-top: 1px solid var(--color-border);
   }
 
   .compare tbody tr:first-child {
@@ -199,7 +200,7 @@ a.compareModel:hover .compareName {
     padding: 0 0 var(--space-2);
     color: var(--color-text-primary);
     border: 0;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 600;
   }
 
@@ -216,7 +217,7 @@ a.compareModel:hover .compareName {
   .compareCell::before {
     color: var(--color-text-secondary);
     content: attr(data-label);
-    font-size: 0.8125rem;
+    font-size: var(--text-small-size);
     font-weight: 400;
   }
 
@@ -239,7 +240,7 @@ a.compareModel:hover .compareName {
 
 .chipsLabel {
   color: var(--color-text-secondary);
-  font-size: 0.8125rem;
+  font-size: var(--text-small-size);
   font-weight: 600;
 }
 
@@ -260,14 +261,11 @@ a.compareModel:hover .compareName {
   padding: 0 0.875rem;
   color: var(--color-text-primary);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-round);
-  font-size: 0.875rem;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
-  transition:
-    border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
 }
 
 .chip svg {
@@ -276,7 +274,8 @@ a.compareModel:hover .compareName {
 
 .chip:hover {
   color: var(--color-brand-700);
-  border-color: var(--color-brand-300);
+  border-color: var(--color-brand-700);
+  box-shadow: var(--hover-frame);
 }
 
 .tiles {
@@ -296,15 +295,15 @@ a.compareModel:hover .compareName {
   gap: 0.375rem;
   height: 9.5rem;
   color: var(--color-text-primary);
-  background: linear-gradient(160deg, var(--color-surface), var(--color-surface-subtle));
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   text-decoration: none;
-  transition: border-color var(--duration-fast) var(--ease-standard);
 }
 
 .tile:hover {
-  border-color: var(--color-brand-300);
+  border-color: var(--color-brand-700);
+  box-shadow: var(--hover-frame);
 }
 
 .tilePhoto {
@@ -314,8 +313,9 @@ a.compareModel:hover .compareName {
 }
 
 .tileName {
-  font-size: 0.8125rem;
+  font-size: 1rem;
   font-weight: 600;
+  color: var(--color-brand-700);
 }
 
 .collage {
@@ -327,15 +327,11 @@ a.compareModel:hover .compareName {
   padding: var(--space-5);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: calc(var(--radius-panel) - 0.25rem);
+  border-radius: var(--radius-card);
 }
 
 .collagePhoto {
   position: relative;
-}
-
-.heroPlaceholder {
-  background: linear-gradient(160deg, var(--color-surface), var(--color-surface-subtle));
 }
 
 .lineup {
@@ -347,11 +343,9 @@ a.compareModel:hover .compareName {
   padding: var(--space-5) var(--space-4);
   margin: 0;
   list-style: none;
-  background:
-    radial-gradient(circle at 70% 25%, rgb(99 200 210 / 0.16), transparent 18.75rem),
-    linear-gradient(160deg, var(--color-surface), var(--color-surface-subtle));
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: calc(var(--radius-panel) - 0.25rem);
+  border-radius: var(--radius-card);
 }
 
 .lineupItem {
@@ -380,16 +374,13 @@ a.compareModel:hover .compareName {
   color: var(--color-text-primary);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: calc(var(--radius-panel) - 0.25rem);
+  border-radius: var(--radius-card);
   text-decoration: none;
-  transition:
-    border-color var(--duration-fast) var(--ease-standard),
-    box-shadow var(--duration-fast) var(--ease-standard);
 }
 
 .sectionCard:hover {
-  border-color: var(--color-brand-300);
-  box-shadow: var(--shadow-card);
+  border-color: var(--color-brand-700);
+  box-shadow: var(--hover-frame);
 }
 
 .sectionPhoto {
@@ -397,7 +388,7 @@ a.compareModel:hover .compareName {
   display: block;
   height: 11.25rem;
   background: var(--color-surface);
-  border-bottom: 1px solid var(--color-surface-subtle);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .sectionBody {
@@ -413,9 +404,10 @@ a.compareModel:hover .compareName {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  font-size: 1.3125rem;
+  font-size: var(--text-h3-size);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: var(--text-h3-line);
+  color: var(--color-brand-700);
 }
 
 .sectionTitle svg {
@@ -425,8 +417,8 @@ a.compareModel:hover .compareName {
 
 .sectionText {
   color: var(--color-text-secondary);
-  font-size: 0.875rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.625rem;
 }
 
 /* ---------- G3: a sub-section per product ---------- */
@@ -455,14 +447,8 @@ a.compareModel:hover .compareName {
   position: relative;
   height: 14rem;
   overflow: hidden;
-  background: linear-gradient(160deg, var(--color-surface), var(--color-surface-subtle));
-  border: 1px solid var(--color-border);
-  border-radius: 0.875rem;
-}
-
-.position {
-  color: var(--color-text-secondary);
-  font-size: 0.8125rem;
+  background: var(--color-surface);
+  border: 0;
 }
 
 .articleBody {
@@ -479,26 +465,13 @@ a.compareModel:hover .compareName {
   gap: 0.5rem var(--space-3);
 }
 
-.anchorChip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.625rem;
-  padding: 0 0.625rem;
-  color: var(--color-text-secondary);
-  background: var(--color-canvas);
-  border-radius: 0.375rem;
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-
 .articleTitle {
   margin: 0;
   color: var(--color-text-primary);
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: clamp(1.5rem, 3vw, 1.75rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.19;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
@@ -521,9 +494,10 @@ a.compareModel:hover .compareName {
 .itemFact {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
   gap: 2px;
   padding: 0.875rem 1.125rem;
-  border-top: 1px solid var(--color-surface-subtle);
+  border-top: 1px solid var(--color-border);
 }
 
 .itemFact:first-child {
@@ -532,8 +506,8 @@ a.compareModel:hover .compareName {
 
 .itemFactLabel {
   color: var(--color-text-secondary);
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 400;
   line-height: 1.4;
 }
 
@@ -586,7 +560,7 @@ a.compareModel:hover .compareName {
   flex-direction: column-reverse;
   gap: 2px;
   padding: var(--space-4) var(--space-5);
-  border-left: 1px solid var(--color-surface-subtle);
+  border-left: 1px solid var(--color-border);
 }
 
 .stat:first-child {
@@ -610,7 +584,6 @@ a.compareModel:hover .compareName {
   flex-direction: column;
   gap: 1.125rem;
   padding: var(--space-5);
-  box-shadow: var(--shadow-card);
 }
 
 .searchRow {
@@ -630,12 +603,13 @@ a.compareModel:hover .compareName {
   color: var(--color-text-muted);
   background: var(--color-surface);
   border: 1px solid var(--color-border-control);
-  border-radius: 0.625rem;
+  border-radius: var(--radius-control);
 }
 
 .searchField:focus-within {
   border-color: var(--color-focus);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 40%, transparent);
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .searchInput {
@@ -653,7 +627,7 @@ a.compareModel:hover .compareName {
 .found {
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   white-space: nowrap;
 }
 
@@ -667,16 +641,16 @@ a.compareModel:hover .compareName {
   padding: 0 0.875rem;
   color: var(--color-brand-700);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-control);
   border-radius: var(--radius-control);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .resetButton:hover {
-  border-color: var(--color-brand-300);
-  background: var(--color-brand-50);
+  border-color: var(--color-brand-700);
+  box-shadow: var(--hover-frame);
 }
 
 .groupChips {
@@ -693,30 +667,29 @@ a.compareModel:hover .compareName {
   padding: 0 0.875rem;
   color: var(--color-text-primary);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-round);
-  font-size: 0.8125rem;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    border-color var(--duration-fast) var(--ease-standard),
-    background-color var(--duration-fast) var(--ease-standard);
 }
 
 .groupChip:hover {
-  border-color: var(--color-brand-300);
+  border-color: var(--color-brand-700);
+  box-shadow: var(--hover-frame);
 }
 
 .groupChip[aria-pressed="true"] {
-  color: white;
-  background: var(--color-brand-700);
+  color: var(--color-brand-700);
+  background: var(--color-brand-50);
   border-color: var(--color-brand-700);
+  box-shadow: inset 0 -3px 0 var(--color-brand-700);
+  font-weight: 700;
 }
 
 .groupChipCount {
-  font-size: 0.75rem;
+  font-size: var(--text-small-size);
   font-weight: 500;
-  opacity: 0.75;
 }
 
 .groups {
@@ -727,7 +700,7 @@ a.compareModel:hover .compareName {
   break-inside: avoid;
   padding: 1.375rem var(--space-6);
   margin: 0 0 var(--space-5);
-  border-radius: calc(var(--radius-panel) - 0.25rem);
+  border-radius: var(--radius-card);
   scroll-margin-top: var(--space-4);
 }
 
@@ -742,15 +715,15 @@ a.compareModel:hover .compareName {
 .groupTitle {
   margin: 0;
   color: var(--color-text-primary);
-  font-size: 1.25rem;
+  font-size: var(--text-h3-size);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: var(--text-h3-line);
 }
 
 .groupCount {
   flex: none;
   color: var(--color-text-secondary);
-  font-size: 0.8125rem;
+  font-size: var(--text-small-size);
   font-weight: 600;
 }
 
@@ -765,10 +738,10 @@ a.compareModel:hover .compareName {
 
 .test {
   padding: 0.375rem 0.625rem;
-  background: var(--color-canvas);
-  border: 1px solid var(--color-surface-subtle);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 0.375rem;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.29;
   overflow-wrap: anywhere;
@@ -782,7 +755,7 @@ a.compareModel:hover .compareName {
   padding: var(--space-10) var(--space-5);
   text-align: center;
   border: 1px dashed var(--color-border-strong);
-  border-radius: calc(var(--radius-panel) - 0.25rem);
+  border-radius: var(--radius-card);
 }
 
 .emptyTitle {
@@ -793,7 +766,7 @@ a.compareModel:hover .compareName {
   max-width: 32rem;
   margin-bottom: var(--space-2);
   color: var(--color-text-secondary);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.55;
 }
 
@@ -844,26 +817,20 @@ a.compareModel:hover .compareName {
   color: var(--color-text-primary);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: calc(var(--radius-panel) - 0.25rem);
+  border-radius: var(--radius-card);
   text-decoration: none;
 }
 
-a.modelCard {
-  transition:
-    border-color var(--duration-fast) var(--ease-standard),
-    box-shadow var(--duration-fast) var(--ease-standard);
-}
-
 a.modelCard:hover {
-  border-color: var(--color-brand-300);
-  box-shadow: var(--shadow-card);
+  border-color: var(--color-brand-700);
+  box-shadow: var(--hover-frame);
 }
 
 .modelPhoto {
   position: relative;
   display: block;
   height: 13.75rem;
-  background: linear-gradient(160deg, var(--color-surface), var(--color-surface-subtle));
+  background: none;
 }
 
 .modelBody {
@@ -882,6 +849,7 @@ a.modelCard:hover {
   font-size: 1.375rem;
   font-weight: 700;
   line-height: 1.27;
+  color: var(--color-brand-700);
 }
 
 .modelTitle svg {
@@ -891,8 +859,8 @@ a.modelCard:hover {
 
 .modelText {
   color: var(--color-text-secondary);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.625rem;
 }
 
 .wideGrid {
@@ -913,30 +881,13 @@ a.modelCard:hover {
   color: var(--color-text-primary);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: calc(var(--radius-panel) - 0.25rem);
+  border-radius: var(--radius-card);
   text-decoration: none;
 }
 
-a.wide {
-  transition:
-    border-color var(--duration-fast) var(--ease-standard),
-    box-shadow var(--duration-fast) var(--ease-standard);
-}
-
 a.wide:hover {
-  border-color: var(--color-brand-300);
-  box-shadow: var(--shadow-card);
-}
-
-.wideDark {
-  color: white;
-  background: var(--color-brand-950);
-  border-color: var(--color-brand-950);
-}
-
-a.wideDark:hover {
-  border-color: var(--color-brand-950);
-  box-shadow: var(--shadow-elevated);
+  border-color: var(--color-brand-700);
+  box-shadow: var(--hover-frame);
 }
 
 .widePhoto {
@@ -958,12 +909,14 @@ a.wideDark:hover {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
+  color: var(--color-brand-700);
 }
 
 .wideNumberLabel {
-  color: var(--color-brand-200);
-  font-size: 0.875rem;
+  color: var(--color-text-primary);
+  font-size: 1rem;
   line-height: 1.4;
+  font-weight: 600;
 }
 
 .wideCopy {
@@ -973,40 +926,23 @@ a.wideDark:hover {
   min-width: 0;
 }
 
-.wideEyebrowDark {
-  color: var(--color-brand-200);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .wideTitle {
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.3;
+  color: var(--color-brand-700);
 }
 
 .wideText {
   color: var(--color-text-secondary);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.wideTextDark {
-  color: var(--color-brand-200);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.625rem;
 }
 
 .wideArrow {
   display: none;
   flex: none;
   color: var(--color-brand-700);
-}
-
-.wideDark .wideArrow {
-  color: white;
 }
 
 /* ---------- ≥ 40rem ---------- */
@@ -1022,7 +958,7 @@ a.wideDark:hover {
 
   .itemFact {
     border-top: 0;
-    border-left: 1px solid var(--color-surface-subtle);
+    border-left: 1px solid var(--color-border);
   }
 
   .itemFact:first-child {
@@ -1096,7 +1032,7 @@ a.wideDark:hover {
     grid-template-columns: repeat(var(--count, 3), minmax(0, 1fr));
   }
 
-  .article {
+  .article[data-media] {
     grid-template-columns: 25rem minmax(0, 1fr);
     gap: var(--space-10);
     align-items: start;

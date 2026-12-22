@@ -1,0 +1,319 @@
+{
+  "slug": "d-10-reagents",
+  "url": "/products/d-10-reagents",
+  "kind": "group-lines",
+  "brand": "Bio-Rad",
+  "seo": {
+    "title": "Реагенти до D-10: набори, контролі, витратні матеріали | LabWell",
+    "description": "Реагенти Bio-Rad до системи D-10: набори на 400 тестів HbA1c і Dual Program для HbA2/F/A1c, контролі та витратні матеріали. Постачання в Україні — LabWell."
+  },
+  "G1_hero": {
+    "breadcrumbs": [
+      "Головна",
+      "Клінічні напрямки",
+      "Діабет",
+      "Реагенти до D-10"
+    ],
+    "eyebrow": "Bio-Rad · Діабет",
+    "h1": "Реагенти та витратні матеріали до D-10",
+    "lead": "Усе, що потрібно для щоденної роботи системи D-10: набори реагентів для HbA1c та HbA2/F/A1c, контрольні матеріали, штативи й витратні матеріали.",
+    "keyFacts": [
+      {
+        "value": "2 набори",
+        "label": "для HbA1c та HbA2/F/A1c"
+      },
+      {
+        "value": "400 тестів",
+        "label": "HbA1c в одному наборі"
+      }
+    ],
+    "primaryCta": {
+      "label": "Отримати консультацію",
+      "href": "#contact"
+    },
+    "secondaryCta": {
+      "label": "Про систему D-10",
+      "href": "/products/d-10"
+    },
+    "image": {
+      "alt": "Реагенти Bio-Rad для системи D-10"
+    }
+  },
+  "G2_compare": {
+    "show": false
+  },
+  "G2_sections": {
+    "show": true,
+    "h2": "Що є на сторінці",
+    "items": [
+      {
+        "anchor": "reagent-packs",
+        "title": "Набори реагентів D-10",
+        "text": "Hemoglobin A1c Program і Dual Program.",
+        "href": "#reagent-packs"
+      },
+      {
+        "anchor": "controls",
+        "title": "Контролі для D-10",
+        "text": "Контролі для HbA1c і HbA2, набір для перевірки лінійності.",
+        "href": "#controls"
+      },
+      {
+        "anchor": "consumables",
+        "title": "Витратні матеріали й аксесуари D-10",
+        "text": "Штативи, адаптери, мікропробірки, трубки, етикетки, папір.",
+        "href": "#consumables"
+      }
+    ]
+  },
+  "G3_items": {
+    "show": true,
+    "eyebrow": "Реагенти",
+    "h2": "Позиції для роботи D-10",
+    "items": [
+      {
+        "productSlug": "d-10-reagent-packs",
+        "anchor": "reagent-packs",
+        "eyebrow": "Набори реагентів",
+        "h3": "Набори реагентів D-10",
+        "text": "Для D-10 є два набори. Hemoglobin A1c Program розрахований лише на HbA1c. Dual Program охоплює і HbA1c, і профіль HbA2/F/A1c для дослідження на β-таласемію: програму перемикають на екрані приладу, без заміни реагентів і картриджа.",
+        "keyFacts": [
+          {
+            "value": "400 тестів",
+            "label": "HbA1c в одному наборі"
+          },
+          {
+            "value": "200 тестів",
+            "label": "HbA2/F/A1c у наборі Dual Program"
+          }
+        ],
+        "image": {
+          "alt": "Набір реагентів для системи D-10"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Набори реагентів для замовлення",
+          "columns": [
+            "Каталожний номер",
+            "Назва",
+            "Фасування"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "12000949",
+              "name": "D-10 Hemoglobin A1c Program",
+              "packSize": "400 тестів HbA1c"
+            },
+            {
+              "catalogNumber": "220-0201",
+              "name": "D-10 Dual Program Reorder Pack",
+              "packSize": "400 тестів HbA1c або 200 тестів HbA2/F/A1c"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Запитати про набори",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ До переліку",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "d-10-controls",
+        "anchor": "controls",
+        "eyebrow": "Контроль якості",
+        "h3": "Контролі для D-10",
+        "text": "Контрольні матеріали на основі цільної крові людини. Lyphochek Diabetes Control призначений для HbA1c, Lyphochek Hemoglobin A₂ Control — для фракцій A2, F і S. Набір Linearity Set перевіряє лінійність методу в усьому діапазоні результатів HbA1c.",
+        "keyFacts": [
+          {
+            "value": "2 рівні",
+            "label": "у контролях HbA1c та HbA2"
+          },
+          {
+            "value": "6 рівнів",
+            "label": "у наборі для перевірки лінійності"
+          }
+        ],
+        "image": {
+          "alt": "Контрольні матеріали для системи D-10"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Контролі для замовлення",
+          "columns": [
+            "Каталожний номер",
+            "Назва",
+            "Фасування"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "740",
+              "name": "Lyphochek Diabetes Control, Bilevel",
+              "packSize": "6 × 0,5 мл"
+            },
+            {
+              "catalogNumber": "740X",
+              "name": "Lyphochek Diabetes Control, Bilevel MiniPak",
+              "packSize": "2 × 0,5 мл"
+            },
+            {
+              "catalogNumber": "553",
+              "name": "Lyphochek Hemoglobin A₂ Control, Bilevel",
+              "packSize": "4 × 0,5 мл"
+            },
+            {
+              "catalogNumber": "553X",
+              "name": "Lyphochek Hemoglobin A₂ Control, Bilevel MiniPak",
+              "packSize": "2 × 0,5 мл"
+            },
+            {
+              "catalogNumber": "12000070",
+              "name": "Lyphochek Hemoglobin A1C Linearity Set",
+              "packSize": "6 × 0,5 мл"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Запитати про контролі",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ До переліку",
+          "href": "#lines"
+        }
+      },
+      {
+        "productSlug": "d-10-consumables",
+        "anchor": "consumables",
+        "eyebrow": "Витратні матеріали",
+        "h3": "Витратні матеріали й аксесуари D-10",
+        "text": "Штативи та адаптери для пробірок різного діаметра, мікропробірки для малих об’ємів, трубки для буферів, етикетки зі штрихкодом і папір для принтера.",
+        "keyFacts": [
+          {
+            "value": "10 позицій",
+            "label": "у штативі для зразків"
+          },
+          {
+            "value": "12, 13 і 14 мм",
+            "label": "діаметр пробірок для адаптерів"
+          }
+        ],
+        "image": {
+          "alt": "Витратні матеріали для системи D-10"
+        },
+        "ordering": {
+          "show": true,
+          "h3": "Витратні матеріали для замовлення",
+          "columns": [
+            "Каталожний номер",
+            "Назва",
+            "Фасування"
+          ],
+          "rows": [
+            {
+              "catalogNumber": "220-0302",
+              "name": "D-10 Sample Rack",
+              "packSize": "1 шт."
+            },
+            {
+              "catalogNumber": "220-0303",
+              "name": "D-10 Rack Adapter, 12 mm",
+              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+            },
+            {
+              "catalogNumber": "220-0304",
+              "name": "D-10 Rack Adapter, 13 mm",
+              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+            },
+            {
+              "catalogNumber": "220-0305",
+              "name": "D-10 Rack Adapter, 14 mm",
+              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+            },
+            {
+              "catalogNumber": "220-0149",
+              "name": "D-10 Micro Vial Tubes",
+              "packSize": "100 × 1,5 мл"
+            },
+            {
+              "catalogNumber": "220-0297",
+              "name": "D-10 Micro Vial Tube Adapter",
+              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+            },
+            {
+              "catalogNumber": "220-0314",
+              "name": "D-10 Buffer Tubing Set",
+              "packSize": "1 набір"
+            },
+            {
+              "catalogNumber": "220-0380",
+              "name": "D-10 Sample Bar Code Labels",
+              "packSize": "2 аркуші по 45 етикеток"
+            },
+            {
+              "catalogNumber": "220-0634",
+              "name": "D-10 Rack Loader Rack ID Bar Code Labels",
+              "packSize": "[ФАСУВАННЯ НЕ ВКАЗАНО]"
+            },
+            {
+              "catalogNumber": "220-0375",
+              "name": "D-10 Printer Paper Rolls, 20 m",
+              "packSize": "10 рулонів"
+            },
+            {
+              "catalogNumber": "2200468",
+              "name": "D-10 Printer Paper Rolls, 40 m",
+              "packSize": "10 рулонів"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Запитати про витратні матеріали",
+          "href": "#contact"
+        },
+        "backLink": {
+          "label": "↑ До переліку",
+          "href": "#lines"
+        }
+      }
+    ]
+  },
+  "T10_faq": {
+    "show": true,
+    "h2": "Питання й відповіді про реагенти до D-10",
+    "items": [
+      {
+        "q": "Чим відрізняються два набори реагентів?",
+        "a": "Hemoglobin A1c Program містить реагенти на 400 тестів HbA1c. Dual Program розрахований на 400 тестів HbA1c або 200 тестів HbA2/F/A1c."
+      },
+      {
+        "q": "Які контролі використовувати для HbA1c, а які для HbA2?",
+        "a": "Для HbA1c — Lyphochek Diabetes Control, для HbA2, HbF і HbS — Lyphochek Hemoglobin A₂ Control."
+      },
+      {
+        "q": "Чи є програма зовнішнього контролю для цих досліджень?",
+        "a": "Так, програма EQAS Hemoglobin: 12 зразків на рік для HbA1c, HbA2 і загального глікованого гемоглобіну.",
+        "link": {
+          "label": "Програми зовнішнього контролю",
+          "href": "/products/external-quality-control"
+        }
+      },
+      {
+        "q": "Хто постачає реагенти до D-10 в Україні?",
+        "a": "LabWell — офіційний дистриб'ютор Bio-Rad в Україні. Компанія допомагає підібрати найефективніше рішення для ваших задач, постачає продукцію та надає аплікаційну підтримку."
+      }
+    ]
+  },
+  "T11_labwell": {
+    "show": true,
+    "use": "shared.labwell.itemsForLine"
+  },
+  "T12_contact": {
+    "show": true,
+    "h2": "Замовити реагенти до D-10",
+    "text": "Вкажіть, які дослідження виконуєте та скільки тестів потрібно на місяць, — допоможемо скласти перелік позицій.",
+    "messagePrefill": "Цікавлять реагенти до D-10. "
+  }
+}

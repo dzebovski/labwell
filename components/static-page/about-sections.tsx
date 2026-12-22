@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import Link from "next/link";
 import { ArrowRight, Building2 } from "lucide-react";
 
@@ -11,12 +13,12 @@ import styles from "./static-page.module.css";
 
 type Area = AboutPageContent["areas"]["items"][number] & { href?: string };
 
-/** Key figures right under the page heading. */
+/** Key figures right under the page heading: a strip split by lines, for any number of figures. */
 export function AboutFacts({ items }: { items: AboutPageContent["facts"]["items"] }) {
   return (
-    <dl className={styles.aboutFacts}>
+    <dl className={styles.aboutFacts} style={{ "--count": items.length } as CSSProperties}>
       {items.map((item) => (
-        <div key={item.value} className={`${productStyles.card} ${styles.aboutFact}`}>
+        <div key={`${item.value}-${item.label}`} className={styles.aboutFact}>
           <dt className={styles.aboutFactLabel}>{item.label}</dt>
           <dd className={styles.aboutFactValue}>{item.value}</dd>
         </div>
@@ -36,7 +38,7 @@ export function AboutIntro({ intro, audience }: Pick<AboutPageContent, "intro" |
           ))}
         </div>
         <aside className={`${productStyles.card} ${styles.aboutAside}`} aria-labelledby="audience-title">
-          <h3 id="audience-title" className={styles.aboutH3}>{audience.title}</h3>
+          <h3 id="audience-title" className={productStyles.h3}>{audience.title}</h3>
           <p className={productStyles.contactText}>{audience.text}</p>
         </aside>
       </div>
@@ -80,11 +82,11 @@ export function AboutApproach({ approach, href }: { approach: AboutPageContent["
           </Link>
         }
       />
-      <ol className={styles.aboutSteps}>
+      <ol className={productStyles.benefitGrid} style={{ "--cols": 3 } as CSSProperties}>
         {approach.items.map((item) => (
-          <li key={item.id} className={`${productStyles.card} ${styles.aboutStep}`}>
-            <span className={styles.serviceIcon}><ContentIcon name={serviceIcons[item.id]} size={22} /></span>
-            <h3 className={styles.aboutH3}>{item.title}</h3>
+          <li key={item.id} className={productStyles.benefit}>
+            <span className={styles.serviceIcon}><ContentIcon name={serviceIcons[item.id]} size={28} /></span>
+            <h3 className={productStyles.h3}>{item.title}</h3>
             <p className={productStyles.contactText}>{item.text}</p>
           </li>
         ))}
@@ -116,10 +118,10 @@ export function AboutWhy({ why }: { why: AboutPageContent["why"] }) {
   return (
     <Section labelledBy="why-title">
       <SectionHead id="why-title" title={why.title} />
-      <ul className={styles.aboutWhy}>
+      <ul className={productStyles.benefitGrid} style={{ "--cols": 3 } as CSSProperties}>
         {why.items.map((item) => (
-          <li key={item.title} className={`${productStyles.card} ${styles.aboutPanel}`}>
-            <h3 className={styles.aboutH3}>{item.title}</h3>
+          <li key={item.title} className={productStyles.benefit}>
+            <h3 className={productStyles.h3}>{item.title}</h3>
             <p className={productStyles.contactText}>{item.text}</p>
           </li>
         ))}

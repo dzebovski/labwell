@@ -2,14 +2,18 @@ import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import test from "node:test";
 
+import { awaitingContent } from "../content/hidden.ts";
 import { brandPages, clinicalPages, products } from "../content/index.ts";
 import {
+  allPages,
   categories,
   contentPages,
   findCatalogProblems,
   getBrandPage,
+  getBrandSections,
+  getBrandProducts,
   getCategory,
-  getClinicalPage,
+  getDirectionSections,
   getListingBlocks,
   getMenuPages,
   getProduct,
@@ -18,6 +22,10 @@ import {
   listPages,
   type ContentPage,
 } from "./catalog.ts";
+import { hasTestMenuContent, loadBrandPage, productsRouteKind } from "./site-content/load.ts";
+
+/** Slugs of new pages whose texts are not there yet (content/hidden.ts). */
+const waiting = new Set<string>(awaitingContent.map((path) => path.split("/").pop()!));
 
 test("content catalog is consistent", () => {
   assert.deepEqual(findCatalogProblems(), []);
@@ -41,21 +49,36 @@ test("every content file is registered in content/index.ts", async () => {
 });
 
 test("derives canonical URLs from the content kind", () => {
-  assert.equal(getProduct("maglumi-x10")?.path, "/products/maglumi-x10");
-  assert.equal(
-    getClinicalPage("oncology", "oncopanel-maglumi-oncomarkers")?.path,
-    "/clinical-directions/oncology/oncopanel-maglumi-oncomarkers",
-  );
+  assert.equal(getProduct("maglumi-x8")?.path, "/products/maglumi-x8");
   assert.equal(getBrandPage("snibe")?.path, "/brands/snibe");
-  assert.equal(getBrandPage("snibe", "satlars-automation")?.path, "/brands/snibe/satlars-automation");
+  assert.equal(allPages.find((page) => page.slug === "biossays-biochemistry")?.path, "/brands/snibe/biossays-biochemistry");
   assert.equal(getProduct("does-not-exist"), undefined);
-  assert.equal(getClinicalPage("oncology", "maglumi-thyroid-panel"), undefined);
+  assert.equal(allPages.find((page) => page.slug === "vasculitis")?.path, "/clinical-directions/autoimmune-diseases/vasculitis");
 });
 
-test("every product is placed in the catalog first", () => {
-  for (const page of contentPages.filter((item) => item.kind === "product")) {
-    assert.equal(page.placements[0].menu, "catalog", page.path);
-  }
+test("the five directions list their live pages by section, in the agreed order", () => {
+  const tree = categories.map(({ group }) => [
+    group.id,
+    getDirectionSections(group.id).map((section) => [section.id, section.pages.map((page) => page.slug)]),
+  ]);
+  const expected = [
+    ["immunoassay", [["equipment", ["maglumi-x3", "maglumi-x6", "maglumi-x8"]], ["test-menu", ["snibe-clia-test-menu"]]]],
+    ["biochemistry", [["equipment", ["biossays-240-plus", "biossays-c8"]], ["test-menu", ["snibe-biochemistry-test-menu"]]]],
+    ["diabetes", [["d-10", ["d-10", "d-10-reagents"]], ["d-100", ["d-100", "d-100-reagents"]]]],
+    ["immunohematology", [["equipment", ["id-card-equipment", "ih-500-next-system"]], ["reagents", ["immunohematology-reagents"]]]],
+    ["quality-control", [
+      ["internal", ["chemistry-controls", "immunoassay-controls", "infectious-disease-controls", "molecular-controls", "inteliq", "liquichek-serum-indices"]],
+      ["external", ["external-quality-control"]],
+      ["software", ["unity"]],
+    ]],
+  ] as const;
+  assert.deepEqual(
+    tree,
+    expected.map(([group, sections]) => [
+      group,
+      sections.map(([id, slugs]) => [id, slugs.filter((slug) => !waiting.has(slug))] as const).filter(([, slugs]) => slugs.length > 0),
+    ]),
+  );
 });
 
 test("reports duplicate URLs, bad slugs and unknown menu places", () => {
@@ -64,78 +87,62 @@ test("reports duplicate URLs, bad slugs and unknown menu places", () => {
     page,
     page,
     { ...page, path: "/products/Bad Slug", slug: "Bad Slug" },
-    { ...page, path: "/products/x", slug: "x", placements: [{ menu: "catalog", group: "nope", order: 0 }] },
+    { ...page, path: "/products/x", slug: "x", placement: { menu: "clinical", group: "nope", order: 0 } },
     {
       ...page,
       path: "/products/y",
       slug: "y",
-      placements: [{ menu: "catalog", group: "equipment", section: "nope", order: 0 }],
+      placement: { menu: "clinical", group: "biochemistry", section: "nope", order: 0 },
     },
   ];
   const problems = findCatalogProblems(broken);
   assert.ok(problems.some((item) => item.startsWith("Duplicate URL")));
   assert.ok(problems.some((item) => item.startsWith("Invalid slug")));
-  assert.ok(problems.some((item) => item.includes('unknown catalog group "nope"')));
+  assert.ok(problems.some((item) => item.includes('unknown direction "nope"')));
   assert.ok(problems.some((item) => item.includes('unknown section "nope"')));
 });
 
-test("category pages exist only for non-empty groups and sections", () => {
-  assert.ok(getCategory("catalog", "equipment"));
-  assert.ok(getCategory("catalog", "equipment", "biochemistry"));
-  assert.ok(getCategory("clinical", "diabetes-and-metabolism", "hba1c-analyzers"));
-  assert.equal(getCategory("catalog", "equipment", "nope"), undefined);
-  assert.equal(getCategory("catalog", "reagents", "nope"), undefined);
-  for (const category of categories) {
-    assert.ok(getListingBlocks(category.menu, "en", "Other", category).some((block) => block.pages.length > 0));
+test("only directions with live pages have a page; sections have none", () => {
+  assert.equal(getCategory("immunoassay")?.path, "/clinical-directions/immunoassay");
+  assert.equal(getCategory("hemostasis"), undefined);
+  assert.equal(getRouteTarget("/clinical-directions/immunoassay")?.type, "category");
+  assert.equal(getRouteTarget("/clinical-directions/immunoassay/equipment"), undefined);
+  assert.deepEqual(getRouteParams("/clinical-directions", ["directionSlug"]).map((params) => params.directionSlug), categories.map(({ group }) => group.id));
+  assert.equal(getRouteTarget("/products/maglumi-x8")?.type, "page");
+  assert.equal(getRouteTarget("/products/unknown"), undefined);
+});
+
+test("the root lists the directions with links to their pages", () => {
+  const directions = getListingBlocks("en");
+  assert.deepEqual(directions.map((block) => block.title), ["Immunoassay", "Biochemistry", "Diabetes", "Immunohematology", "Quality control"]);
+  assert.equal(directions[0].href, "/en/clinical-directions/immunoassay");
+  assert.deepEqual(directions[0].pages, getMenuPages("clinical", "immunoassay"));
+});
+
+test("a brand page groups the live pages of the brand by direction", () => {
+  const sections = getBrandSections("snibe");
+  assert.deepEqual(sections.map((section) => [section.id, section.pages.length]), [["immunoassay", 4], ["biochemistry", 3]]);
+  assert.deepEqual(new Set(sections.flatMap((section) => section.pages)), new Set(getBrandProducts("snibe")));
+});
+
+test("every live page has a template of its own, so the draft fallback is never shown", () => {
+  for (const page of contentPages) {
+    if (page.kind === "brand") {
+      assert.equal(page.slug, "", page.path);
+      for (const locale of ["uk", "en"] as const) assert.ok(loadBrandPage(page.brand.id, locale).h1, page.path);
+    } else {
+      assert.equal(page.kind, "product", page.path);
+      const live = page.path.startsWith("/test-menus/") ? hasTestMenuContent(page.slug) : productsRouteKind(page.slug);
+      assert.ok(live, page.path);
+    }
+    if (page.kind === "brand") assert.equal(page.todoNote, undefined, page.path);
   }
 });
 
-test("listing blocks for a group list named sections, then the default one", () => {
-  const blocks = getListingBlocks("clinical", "en", "Other solutions", getCategory("clinical", "diabetes-and-metabolism"));
-  assert.deepEqual(
-    blocks.map((block) => [block.title, block.href ?? null, block.pages.map((page) => page.slug)]),
-    [
-      ["HbA1c analyzers", "/en/clinical-directions/diabetes-and-metabolism/hba1c-analyzers", ["d-100", "variant-ii", "variant-ii-turbo"]],
-      ["Other solutions", null, ["metabolic-panel"]],
-    ],
-  );
-  const reagents = getListingBlocks("catalog", "en", "Portfolio", getCategory("catalog", "reagents"));
-  assert.equal(reagents.length, 1);
-  assert.equal(reagents[0].title, undefined);
-  assert.deepEqual(
-    getListingBlocks("brands", "en", "Portfolio").map((block) => [block.title, block.href, block.pages.length]),
-    [["Bio-Rad", "/en/brands/bio-rad", 5], ["Snibe", "/en/brands/snibe", 5]],
-  );
-});
-
-test("routes resolve both content pages and categories", () => {
-  assert.equal(getRouteTarget("/products/maglumi-x10")?.type, "page");
-  assert.equal(getRouteTarget("/products/equipment")?.type, "category");
-  assert.equal(getRouteTarget("/clinical-directions/diabetes-and-metabolism/hba1c-analyzers")?.type, "category");
-  assert.equal(getRouteTarget("/clinical-directions/diabetes-and-metabolism/metabolic-panel")?.type, "page");
-  assert.equal(getRouteTarget("/products/unknown"), undefined);
-
-  const oneLevel = getRouteParams("/products", ["slug"]).map((params) => params.slug);
-  assert.ok(oneLevel.includes("maglumi-x10") && oneLevel.includes("equipment"));
-  assert.deepEqual(getRouteParams("/products", ["slug", "sectionSlug"]).find((params) => params.sectionSlug === "clia"), {
-    slug: "equipment",
-    sectionSlug: "clia",
-  });
-});
-
-test("reports category URLs that clash with content pages", () => {
+test("reports direction URLs that clash with content pages and parents outside the direction", () => {
   const [page] = contentPages;
-  const clash = { ...page, path: "/products/equipment", slug: "equipment" };
-  assert.ok(findCatalogProblems([clash]).some((item) => item.includes("Category URL /products/equipment")));
-});
-
-test("menu order follows the registry, with explicit order overrides", () => {
-  const autoimmune = getMenuPages("clinical", "autoimmune-diseases").map((page) => page.path);
-  assert.deepEqual(autoimmune, [
-    "/clinical-directions/autoimmune-diseases/systemic-autoimmune-tests",
-    "/clinical-directions/autoimmune-diseases/vasculitis",
-    "/products/bioplex-2200-system",
-  ]);
+  assert.ok(findCatalogProblems([{ ...page, path: "/clinical-directions/diabetes" }]).some((item) => item.includes("Direction URL /clinical-directions/diabetes")));
+  assert.ok(findCatalogProblems([{ ...page, parent: "d-10" }]).some((item) => item.includes('parent "d-10"')));
 });
 
 test("reports SEO titles with the site name, duplicate titles and missing item types", () => {

@@ -14,18 +14,11 @@
     "currentLabel": "Language: {name}"
   },
   "navigation": {
-    "products": "Product catalog",
     "clinicalDirections": "Clinical directions",
     "brands": "Brands",
     "about": "About us",
     "services": "Services and maintenance",
     "contacts": "Contacts",
-    "otherSolutions": "Other solutions",
-    "itemCount": {
-      "one": "{n} item",
-      "other": "{n} items"
-    },
-    "showAll": "{hidden} more · show all {total}",
     "allBrandProducts": "All {brand} products"
   },
   "accessibility": {
@@ -41,7 +34,6 @@
   },
   "pages": {
     "home": "Home",
-    "products": "Product catalog",
     "clinicalDirections": "Clinical directions",
     "brands": "Brands",
     "about": "About us",
@@ -57,7 +49,6 @@
     "phone": "Phone",
     "email": "Email",
     "documentBadge": "PDF",
-    "positionLabel": "{n} of {total} on this page",
     "groupFilter": "Filter by group",
     "askPrefill": "Interested in {name}. ",
     "compareCorner": "Metric",
@@ -73,47 +64,14 @@
     "showHidden": "Show hidden levels",
     "up": "Up one level: {name}"
   },
-  "contentPage": {
-    "viewSource": "View source",
-    "todoHeading": "What needs completing"
-  },
   "header": {
-    "contact": "Contact us",
-    "searchLabel": "Search the catalog",
-    "searchSoon": "Search is coming soon"
+    "contact": "Contact us"
   },
   "megaMenu": {
-    "viewing": "You are viewing",
-    "catalog": {
-      "railTitle": "Product type",
-      "sectionTitle": "Category",
-      "all": "Full catalog",
-      "otherWays": [
-        "By clinical direction",
-        "By brand"
-      ]
-    },
-    "clinical": {
-      "railTitle": "Direction",
-      "sectionTitle": "Subgroup",
-      "all": "All clinical directions",
-      "otherWays": [
-        "By product type",
-        "By brand"
-      ]
-    },
-    "brands": {
-      "all": "All brands",
-      "linesTitle": "Portfolio directions",
-      "about": "About the brand",
-      "itemsInCatalog": "in the catalog"
-    },
-    "searchOtherWay": "Search another way",
+    "allDirections": "All clinical directions",
+    "allBrands": "All brands",
     "details": "Details",
-    "requestPrice": "Request a quote",
-    "consultationText": "Can’t find what you need? We will match a solution to your laboratory’s workload and test menu.",
-    "consultationCta": "Get a consultation",
-    "previewLabel": "Preview"
+    "consultation": "Get a consultation"
   },
   "breadcrumbs": {
     "allIn": "All in {name}"
@@ -121,7 +79,6 @@
   "mobileMenu": {
     "menu": "Menu",
     "contact": "Contact us",
-    "language": "Language",
     "back": "Back: {name}",
     "allIn": "All in “{name}”"
   },
@@ -130,29 +87,9 @@
     "contactHeading": "Request a consultation",
     "faqHeading": "Questions and answers",
     "listDirection": "In this direction",
-    "listGroup": "In this group",
-    "listDirections": "Directions in this group",
     "details": "Learn more",
-    "badgeProduct": "Product page",
-    "badgeGroup": "Group page",
     "overviewBadge": "Series overview",
     "menuBadge": "Test menu",
-    "filterLabel": "Filter by brand",
-    "filterBrand": "Brand:",
-    "filterAll": "All",
-    "filterStatus": "Showing {shown} of {total}",
-    "pagesInDirection": {
-      "one": "{n} page in this direction",
-      "other": "{n} pages in this direction"
-    },
-    "pagesInGroup": {
-      "one": "{n} page in this group",
-      "other": "{n} pages in this group"
-    },
-    "directionsInGroup": {
-      "one": "{n} direction",
-      "other": "{n} directions"
-    },
     "modelsInSeries": {
       "one": "{n} model in the series",
       "other": "{n} models in the series"
@@ -161,11 +98,44 @@
   "homePage": {
     "consult": "Request a consultation",
     "official": "Official distributor",
-    "startHeading": "Where to start",
-    "directionsHeading": "{name} by direction",
-    "allCatalog": "Full catalog",
+    "directionsHeading": "Clinical directions",
     "brandsHeading": "Brands",
     "contactHeading": "Request a consultation",
     "heroPhotos": "Snibe and Bio-Rad analyzers"
+  },
+  "siteSearch": {
+    "title": "Search",
+    "inputLabel": "Search the site",
+    "placeholder": "Analyzer, reagent, test or section",
+    "placeholderShort": "Analyzer, test or section",
+    "clear": "Clear",
+    "close": "Close",
+    "quick": "Go to a section",
+    "groups": {
+      "product": "Equipment, reagents and test menus",
+      "test": "Tests",
+      "section": "Site sections"
+    },
+    "more": "Show {count} more",
+    "found": "Found: {count}",
+    "empty": {
+      "title": "Nothing found",
+      "text": "Check the name or ask us: we will help you choose an analyzer, reagent or test.",
+      "cta": "Get a consultation"
+    },
+    "loading": "Loading…",
+    "failed": "The search could not be loaded.",
+    "retry": "Try again",
+    "keys": {
+      "select": "select",
+      "open": "open",
+      "close": "close"
+    },
+    "kinds": {
+      "direction": "Clinical direction",
+      "brand": "Brand",
+      "page": "Page"
+    },
+    "testCategories": "Categories"
   }
 }

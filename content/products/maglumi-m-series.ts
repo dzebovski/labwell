@@ -1,3 +1,4 @@
+// ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineProduct } from "../define.ts";
 
 export default defineProduct({
@@ -24,5 +25,6 @@ export default defineProduct({
     uk: "MAGLUMI M Series — чотири автоматичні CLIA-аналізатори Snibe з продуктивністю до 180 тестів/год і 16–144 позиціями для зразків. LabWell, Україна.",
   },
   sourceUrl: "https://www.snibe.com/en/product/CLIA_analyzer/",
-  catalog: { group: "equipment", section: "clia", order: -1 },
+  // Колишнє місце в меню: group "equipment", section "clia", order -1.
+  catalog: { group: "immunoassay", section: "equipment" },
 });
