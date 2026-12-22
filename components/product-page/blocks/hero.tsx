@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 
 import Image from "next/image";
-import { ImageIcon } from "lucide-react";
 
 import { Breadcrumbs, type CrumbLabels } from "@/components/patterns/breadcrumbs";
+import { PhotoNeeded } from "@/components/patterns/photo-needed";
 import { LabLink } from "@/components/ui/primitives";
 import type { Trail } from "@/lib/breadcrumbs";
 import type { LinkModel, ProductPageModel } from "@/lib/site-content/model";
@@ -122,7 +122,7 @@ export function Hero({
   labels,
 }: {
   page: ProductPageModel;
-  labels: CrumbLabels & { photoPlaceholder: string };
+  labels: CrumbLabels;
 }) {
   const { hero } = page;
 
@@ -151,15 +151,7 @@ export function Hero({
               data-closer={hasWideMargins(hero.imageSrc) ? "true" : undefined}
             />
           ) : (
-            <div className={styles.photoPlaceholder} role="img" aria-label={hero.imageAlt}>
-              <ImageIcon size={40} strokeWidth={1.4} aria-hidden="true" />
-              <span className={styles.photoPlaceholderTitle} aria-hidden="true">
-                {labels.photoPlaceholder}
-              </span>
-              <span className={styles.photoPlaceholderAlt} aria-hidden="true">
-                {hero.imageAlt}
-              </span>
-            </div>
+            <PhotoNeeded name={hero.imageAlt} />
           )}
         </div>
       }

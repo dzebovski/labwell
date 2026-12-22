@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ImageIcon } from "lucide-react";
+
+import { PhotoNeeded } from "@/components/patterns/photo-needed";
 
 import styles from "../templates.module.css";
 
@@ -13,7 +14,7 @@ export function hasWideMargins(src: string) {
 }
 
 /**
- * A photo that fills its (relatively positioned) parent, or a quiet placeholder of the same size
+ * A photo that fills its (relatively positioned) parent, or a frame that names the photo to find
  * when the file has not been added yet. The parent decides the frame and the proportions.
  */
 export function Photo({
@@ -33,8 +34,6 @@ export function Photo({
   return src ? (
     <Image src={src} alt={decorative ? "" : alt} fill sizes={sizes} priority={priority} className={styles.photo} />
   ) : (
-    <span className={styles.photoEmpty} {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": alt })}>
-      <ImageIcon size={32} strokeWidth={1.4} aria-hidden="true" />
-    </span>
+    <PhotoNeeded name={alt} />
   );
 }

@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChartLine, ImageIcon } from "lucide-react";
+import { ArrowRight, ChartLine } from "lucide-react";
 
+import { PhotoNeeded } from "@/components/patterns/photo-needed";
 import type { BannerCard, CardBrand, Fact, PageCard } from "@/lib/site-content/direction-model";
 
 import styles from "./direction-page.module.css";
@@ -22,14 +23,14 @@ export function BrandLogo({ brand }: { brand: CardBrand }) {
   );
 }
 
-/** Photo of a card, or a quiet empty frame that keeps the row aligned when its neighbours have photos. */
-function Media({ photo, alt, className }: { photo?: string; alt: string; className: string }) {
+/** Photo of a card, or a frame that names the photo to find. */
+function Media({ photo, name, className }: { photo?: string; name: string; className: string }) {
   return (
     <div className={className}>
       {photo ? (
-        <Image src={photo} alt={alt} fill sizes={PHOTO_SIZES} className={styles.photo} />
+        <Image src={photo} alt="" fill sizes={PHOTO_SIZES} className={styles.photo} />
       ) : (
-        <ImageIcon size={28} strokeWidth={1.4} aria-hidden="true" className={styles.photoEmpty} />
+        <PhotoNeeded name={name} />
       )}
     </div>
   );
@@ -57,7 +58,7 @@ function Facts({ facts, className }: { facts: Fact[]; className: string }) {
 export function PageTile({ card, media, showBrand, labels }: { card: PageCard; media: boolean; showBrand: boolean; labels: CardLabels }) {
   return (
     <article className={styles.tile} data-media={media ? "true" : undefined}>
-      {media ? <Media photo={card.photo} alt="" className={styles.tileMedia} /> : null}
+      {media ? <Media photo={card.photo} name={card.title} className={styles.tileMedia} /> : null}
       <div className={styles.tileBody}>
         {showBrand ? <BrandLogo brand={card.brand} /> : null}
         <h3 className={styles.tileTitle}>
@@ -79,8 +80,8 @@ export function PageTile({ card, media, showBrand, labels }: { card: PageCard; m
 export function WideCard({ card, showBrand }: { card: PageCard; showBrand: boolean }) {
   return (
     <article className={styles.wide}>
-      {card.photo ? <Media photo={card.photo} alt="" className={styles.wideMedia} /> : null}
-      <div className={styles.wideBody} data-media={card.photo ? "true" : undefined}>
+      <Media photo={card.photo} name={card.title} className={styles.wideMedia} />
+      <div className={styles.wideBody} data-media="true">
         {showBrand ? <BrandLogo brand={card.brand} /> : null}
         <h3 className={styles.wideTitle}>
           <Link href={card.href} className={styles.stretch}>

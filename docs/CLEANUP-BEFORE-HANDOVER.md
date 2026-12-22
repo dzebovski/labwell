@@ -99,6 +99,8 @@ bioplex-2200-infection-panels, maglumi-infection-panel, systemic-autoimmune-test
   LabWell має підтвердити, що сторінка потрібна.
 - **Назви центрифуги й інкубатора**: у Bio-Rad — ID-Centrifuge та ID-Incubator, у клієнта — IH-. На сайті написання Bio-Rad;
   LabWell має підтвердити.
+- **Рамки «Потрібне фото: …»** на сайті тимчасові. Коли фото є, рамка зникає сама. Перед передачею перевірити, що їх не лишилось,
+  і прибрати `components/patterns/photo-needed.tsx` (або сховати картинку, якщо фото так і немає).
 - **Немає фото** (`public/products/{назва}/main.webp`): `d-10`, `ih-500-next-system`, `saxo-id-reader-ii`, `d-10-reagent-packs`,
   `external-quality-control`, а також фото категорій реагентів і програм Unity.
 - **Зірочка `*` перед назвами тестів** у меню тестів Snibe: виробник так позначає частину позицій, пояснення на сайті немає.

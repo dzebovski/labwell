@@ -1,0 +1,62 @@
+.frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  text-align: center;
+  container-type: size;
+}
+
+.frame svg {
+  display: none;
+  flex: none;
+}
+
+.label,
+.name {
+  max-width: 20rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.label::before {
+  content: "Photo needed";
+}
+
+.label:lang(uk)::before {
+  content: "Потрібне фото";
+}
+
+.name {
+  font-weight: 400;
+}
+
+@container (min-width: 10rem) and (min-height: 8rem) {
+  .label,
+  .name {
+    font-size: 0.875rem;
+    line-height: 1.35;
+    hyphens: manual;
+  }
+
+  .label {
+    margin-top: 0.25rem;
+  }
+
+  .frame svg {
+    display: block;
+  }
+}

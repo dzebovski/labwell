@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ImageIcon } from "lucide-react";
 
+import { PhotoNeeded } from "@/components/patterns/photo-needed";
 import { mainPhoto } from "@/lib/site-content/photos";
 import type { CardModel, ProductPageModel } from "@/lib/site-content/model";
 
@@ -18,6 +19,8 @@ function CardBody({ card, photo }: { card: CardModel; photo?: string }) {
         <div className={styles.relatedMedia} aria-hidden="true">
           {photo ? (
             <Image src={photo} alt="" fill sizes="(min-width: 80rem) 240px, 100px" className={styles.relatedPhoto} data-closer={hasWideMargins(photo) ? "true" : undefined} />
+          ) : card.href?.includes("/products/") ? (
+            <PhotoNeeded name={card.title} />
           ) : (
             <ImageIcon size={32} strokeWidth={1.4} />
           )}

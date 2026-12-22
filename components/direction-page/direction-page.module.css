@@ -237,13 +237,6 @@ main > .hero {
   padding: var(--space-2);
 }
 
-.photoEmpty {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  color: var(--color-border-control);
-}
-
 .tileBody {
   display: flex;
   flex-direction: column;

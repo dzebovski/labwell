@@ -24,7 +24,6 @@ export type ProductPageLabels = {
   up: string;
   fullTechnicalData: string;
   newTab: string;
-  photoPlaceholder: string;
   phone: string;
   email: string;
   documentBadge: string;

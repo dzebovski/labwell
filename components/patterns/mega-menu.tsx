@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type KeyboardEvent, type PointerEvent } from "react";
 
+import { PhotoNeeded } from "@/components/patterns/photo-needed";
 import { hasWideMargins } from "@/components/product-page/blocks/photo";
 import type { HeaderNavigationItem, NavigationBrand, NavigationBrandPanel, NavigationPage } from "@/lib/site-navigation";
 import styles from "./mega-menu.module.css";
@@ -71,6 +72,8 @@ function Preview({ page, labels, contactHref, onNavigate }: { page: NavigationPa
       <div className={styles.photo} data-empty={page.photo ? undefined : "true"}>
         {page.photo ? (
           <Image src={page.photo} alt="" fill sizes="400px" data-closer={hasWideMargins(page.photo) ? "true" : undefined} />
+        ) : page.href.includes("/products/") ? (
+          <PhotoNeeded name={page.label} />
         ) : (
           <ImageIcon size={32} strokeWidth={1.4} aria-hidden="true" />
         )}

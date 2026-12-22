@@ -75,7 +75,11 @@ export function GroupHero({
               </span>
             ))}
           </div>
-        ) : null
+        ) : (
+          <div className={styles.heroMedia}>
+            <Photo alt={media.alt} sizes="100vw" />
+          </div>
+        )
       }
     />
   );
@@ -163,16 +167,12 @@ function GroupItem({
   labels: { askPrefill: string };
 }) {
   return (
-    <article id={item.anchor} className={`${styles.card} ${t.article}`}
-      data-media={item.imageSrc ? "true" : undefined}
-      aria-labelledby={`${item.anchor}-title`}>
-      {item.imageSrc ? (
-        <div className={t.articleMedia}>
-          <div className={t.articlePhoto}>
-            <Photo src={item.imageSrc} alt={item.imageAlt} sizes="(min-width: 64rem) 25rem, 90vw" />
-          </div>
+    <article id={item.anchor} className={`${styles.card} ${t.article}`} aria-labelledby={`${item.anchor}-title`}>
+      <div className={t.articleMedia}>
+        <div className={t.articlePhoto}>
+          <Photo src={item.imageSrc} alt={item.imageAlt} sizes="(min-width: 64rem) 25rem, 90vw" />
         </div>
-      ) : null}
+      </div>
 
       <div className={t.articleBody}>
         <div className={t.articleHead}>

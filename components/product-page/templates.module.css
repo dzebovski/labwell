@@ -27,15 +27,6 @@
   padding: var(--space-2);
 }
 
-.photoEmpty {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-border-control);
-}
-
 /* ---------- Comparison table (G2, C2.2) ---------- */
 
 .compareCard {
@@ -1032,7 +1023,7 @@ a.wide:hover {
     grid-template-columns: repeat(var(--count, 3), minmax(0, 1fr));
   }
 
-  .article[data-media] {
+  .article {
     grid-template-columns: 25rem minmax(0, 1fr);
     gap: var(--space-10);
     align-items: start;
