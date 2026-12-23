@@ -12,16 +12,16 @@ export default defineProduct({
     uk: "Програмне забезпечення для контролю якості",
   },
   keySpec: {
-    en: "3 applications",
-    uk: "3 програми",
+    en: "SPC and peer reports",
+    uk: "SPC і peer-звіти",
   },
   seoTitle: {
     en: "Unity — quality control software",
     uk: "Unity — програмне забезпечення для контролю якості",
   },
   description: {
-    en: "Unity is Bio-Rad software for quality control data: UnityWeb, Unity Real Time and Unity Next Peer QC. Selection for laboratories in Ukraine by LabWell.",
-    uk: "Unity — програми Bio-Rad для даних контролю якості: UnityWeb, Unity Real Time і Unity Next Peer QC. Підбір рішення для лабораторій України — LabWell.",
+    en: "Unity is Bio-Rad software for internal quality control data: Unity Real Time for statistical control, trends and peer reports. Selection by LabWell.",
+    uk: "Unity — програми Bio-Rad для даних внутрішнього контролю якості: Unity Real Time для статистичного контролю, трендів і peer-звітів. Підбір — LabWell.",
   },
   sourceUrl: "https://www.qcnet.com/unity",
   catalog: { group: "quality-control", section: "software" },

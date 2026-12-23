@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowUp, ChevronDown } from "lucide-react";
 
-import { LabLink } from "@/components/ui/primitives";
+import { Badge, LabLink } from "@/components/ui/primitives";
 import type { GroupItemModel, GroupPageModel } from "@/lib/site-content/group-model";
 
 import styles from "../product-page.module.css";
@@ -123,6 +123,7 @@ export function GroupSections({ sections }: { sections: NonNullable<GroupPageMod
                   <ArrowDown size={18} aria-hidden="true" />
                 </span>
                 <span className={t.sectionText}>{item.text}</span>
+                {item.status ? <Badge tone="brand">{item.status}</Badge> : null}
               </span>
             </Link>
           </li>
@@ -177,6 +178,7 @@ function GroupItem({
       <div className={t.articleBody}>
         <div className={t.articleHead}>
           <span className={styles.eyebrow}>{item.eyebrow}</span>
+          {item.status ? <Badge tone="brand">{item.status}</Badge> : null}
         </div>
         <h3 id={`${item.anchor}-title`} className={t.articleTitle}>
           {item.h3}

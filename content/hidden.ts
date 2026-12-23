@@ -41,7 +41,7 @@ export const hiddenPages: Readonly<Record<string, HiddenPage>> = {
     to: "/products/unity",
     reason: "замість неї сторінка Unity",
     anchors: {
-      unityweb: "/products/unity#unityweb",
+      unityweb: "/products/unity",
       "unity-real-time": "/products/unity#unity-real-time",
       "unity-next-peer-qc": "/products/unity#unity-next-peer-qc",
       bricare: "/clinical-directions/quality-control",

@@ -66,6 +66,8 @@ const groupItem = z.strictObject({
   anchor: text,
   eyebrow: text,
   h3: text,
+  /** Availability label, e.g. "Coming soon". */
+  status: text.optional(),
   text,
   keyFacts: z.array(fact).min(1).max(5),
   image,

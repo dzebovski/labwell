@@ -30,6 +30,8 @@ export type GroupItemModel = {
   anchor: string;
   eyebrow: string;
   h3: string;
+  /** Availability label by the title, e.g. "Coming soon". */
+  status?: string;
   text: string;
   facts: Array<{ value: string; label: string }>;
   imageSrc?: string;
@@ -79,6 +81,7 @@ export type GroupPageModel = {
       anchor: string;
       title: string;
       eyebrow?: string;
+      status?: string;
       text: string;
       href: string;
       imageSrc?: string;
@@ -153,6 +156,7 @@ export function buildGroupPage(input: {
               anchor: item.anchor,
               title: item.title,
               eyebrow: target.eyebrow,
+              status: target.status,
               text: item.text,
               href: `#${item.anchor}`,
               imageSrc: photo(target.productSlug),
@@ -182,6 +186,7 @@ export function buildGroupPage(input: {
             anchor: item.anchor,
             eyebrow: item.eyebrow,
             h3: item.h3,
+            status: item.status,
             text: item.text,
             facts: item.keyFacts.filter((fact) => !hasPlaceholder(fact.value + fact.label)),
             imageSrc: photo(item.productSlug),

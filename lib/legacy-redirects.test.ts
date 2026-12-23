@@ -26,7 +26,7 @@ test("addresses replaced by a live page redirect permanently, with the anchor", 
 
 test("an address whose replacement is hidden goes straight to a live page, temporarily", () => {
   assert.deepEqual(target("/products/satlars-t8"), { from: "/products/satlars-t8", to: "/clinical-directions", permanent: false });
-  assert.deepEqual(target("/products/unityweb"), { from: "/products/unityweb", to: "/products/unity#unityweb", permanent: false });
+  assert.deepEqual(target("/products/unityweb"), { from: "/products/unityweb", to: "/products/unity", permanent: false });
   assert.equal(target("/products/ih-com")?.to, "/clinical-directions/immunohematology");
   assert.equal(target("/clinical-directions/cardiology/cardiac-advance-qc")?.to, "/clinical-directions/immunoassay");
 });
