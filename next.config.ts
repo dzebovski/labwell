@@ -19,6 +19,10 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // The 404 page is rendered on request, and the layout reads these files for the menu and the footer.
+  outputFileTracingIncludes: {
+    "/\\[locale\\]/\\[\\.\\.\\.rest\\]": ["./content/**/*.json", "./public/products/*/main.webp"],
+  },
   async redirects() {
     // Category addresses of the first version of the site; the listings after it are in redirectRules().
     const categories = [

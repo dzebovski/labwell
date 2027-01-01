@@ -4,7 +4,7 @@
   "kind": "line",
   "brand": "Bio-Rad",
   "seo": {
-    "title": "Контролі інфекційних досліджень Bio-Rad | LabWell",
+    "title": "Контролі Bio-Rad для інфекційних досліджень | LabWell",
     "description": "Контролі Bio-Rad для серологічних і молекулярних досліджень інфекційних захворювань: позитивні й негативні матеріали. Постачання в Україні — LabWell."
   },
   "T1_breadcrumbs": [
@@ -118,7 +118,7 @@
     "h2": "Інші контролі якості Bio-Rad",
     "allLink": {
       "label": "Увесь контроль якості",
-      "href": "/products"
+      "href": "/clinical-directions/quality-control"
     },
     "cards": [
       {
@@ -155,7 +155,7 @@
       {
         "title": "Quality Control Products Catalog",
         "meta": "Каталог · PDF · англійською",
-        "href": "https://www.bio-rad.com/sites/default/files/webroot/web/pdf/cdg/literature/Q-1118.pdf"
+        "href": "https://www.bio-rad.com/webroot/web/pdf/cdg/literature/Q-1118.pdf"
       }
     ]
   },

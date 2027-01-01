@@ -4,7 +4,7 @@
   "kind": "line",
   "brand": "Bio-Rad",
   "seo": {
-    "title": "Bio-Rad Immunoassay Quality Controls | LabWell",
+    "title": "Bio-Rad immunoassay and tumor marker controls | LabWell",
     "description": "Bio-Rad immunoassay controls for precision monitoring in routine and specialty testing. InteliQ and Liquichek ranges supplied in Ukraine by LabWell."
   },
   "T1_breadcrumbs": [
@@ -130,7 +130,7 @@
     "h2": "Other Bio-Rad quality controls",
     "allLink": {
       "label": "All quality controls",
-      "href": "/products"
+      "href": "/clinical-directions/quality-control"
     },
     "cards": [
       {

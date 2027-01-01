@@ -1,6 +1,14 @@
 {
   "metadata": {
-    "title": "LabWell"
+    "title": "LabWell",
+    "clinicalDirections": {
+      "title": "Clinical directions: analyzers, reagents, controls",
+      "description": "Snibe and Bio-Rad products by clinical field: immunoassay, biochemistry, diabetes, immunohematology and quality control. Supplied in Ukraine by LabWell."
+    },
+    "brands": {
+      "title": "Official Snibe and Bio-Rad distributor in Ukraine",
+      "description": "LabWell supplies Snibe MAGLUMI and Biossays analyzers in Ukraine, along with Bio-Rad HbA1c systems, immunohematology equipment and quality controls."
+    }
   },
   "footer": {
     "navigation": "Footer navigation",
@@ -41,6 +49,10 @@
     "contacts": "Contacts",
     "privacy": "Privacy policy"
   },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The address may contain a mistake, or the page may have moved."
+  },
   "productPage": {
     "home": "Home",
     "fullTechnicalData": "Full technical data",
@@ -55,6 +67,7 @@
       "required": "Fill in this field",
       "phone": "Enter a valid phone number",
       "email": "Enter a valid email address",
+      "tooLong": "Too much text: up to {max} characters",
       "sending": "Sending…",
       "sent": "Thank you! Your enquiry has been sent, and a LabWell specialist will contact you soon.",
       "failed": "We could not send your enquiry. Please try again or call us.",

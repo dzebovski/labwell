@@ -4,7 +4,7 @@
   "kind": "line",
   "brand": "Bio-Rad",
   "seo": {
-    "title": "Контролі для імуноаналізу Bio-Rad | LabWell",
+    "title": "Контролі Bio-Rad для імуноаналізу й онкомаркерів | LabWell",
     "description": "Контролі Bio-Rad для моніторингу прецизійності рутинних і спеціалізованих імуноаналізів. Лінійки InteliQ і Liquichek, постачання в Україні — LabWell."
   },
   "T1_breadcrumbs": [
@@ -130,7 +130,7 @@
     "h2": "Інші контролі якості Bio-Rad",
     "allLink": {
       "label": "Увесь контроль якості",
-      "href": "/products"
+      "href": "/clinical-directions/quality-control"
     },
     "cards": [
       {

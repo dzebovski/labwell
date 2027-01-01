@@ -1,0 +1,44 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The token can only read the code. No secrets are used here.
+permissions:
+  contents: read
+
+concurrency:
+  # A newer push to a pull request stops the older run. Every commit of main keeps its own result.
+  group: check-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # Branch rules and Vercel Deployment Checks find the job by this name.
+    name: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Types, lint, tests, content
+        run: npm run check
+      # Turbopack, as on Vercel. Downloads the font from Google Fonts.
+      - run: npm run build
+      - name: No server code in the browser files
+        run: npm run check:bundle
+      - name: Every public page answers
+        run: |
+          npx next start -p 3123 &
+          for i in $(seq 30); do curl -sf -o /dev/null http://localhost:3123/uk && break; sleep 1; done
+          node tools/snapshot.mjs take http://localhost:3123 "$RUNNER_TEMP/snapshot"

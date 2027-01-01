@@ -4,7 +4,7 @@
   "kind": "line",
   "brand": "Bio-Rad",
   "seo": {
-    "title": "Molecular Controls — Bio-Rad Controls | LabWell",
+    "title": "Exact Diagnostics molecular controls by Bio-Rad | LabWell",
     "description": "Exact Diagnostics molecular quality controls and verification panels from Bio-Rad for laboratory testing. LabWell is an official Bio-Rad distributor in Ukraine."
   },
   "T1_breadcrumbs": [
@@ -118,7 +118,7 @@
     "h2": "Other Bio-Rad quality controls",
     "allLink": {
       "label": "All quality controls",
-      "href": "/products"
+      "href": "/clinical-directions/quality-control"
     },
     "cards": [
       {
@@ -150,7 +150,7 @@
       {
         "title": "Quality Control Products Catalog",
         "meta": "Catalog · PDF · English",
-        "href": "https://www.bio-rad.com/sites/default/files/webroot/web/pdf/cdg/literature/Q-1118.pdf"
+        "href": "https://www.bio-rad.com/webroot/web/pdf/cdg/literature/Q-1118.pdf"
       }
     ]
   },

@@ -13,8 +13,8 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dictionary = await getDictionary(locale);
-  return createPageMetadata(locale, dictionary.pages.clinicalDirections, "/clinical-directions");
+  const { title, description } = (await getDictionary(locale)).metadata.clinicalDirections;
+  return createPageMetadata(locale, title, description, "/clinical-directions");
 }
 
 export default async function ClinicalDirectionsPage({ params }: Props) {

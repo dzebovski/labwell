@@ -12,7 +12,9 @@ import { LabLink } from "@/components/ui/primitives";
 export function prefillContactMessage(text: string) {
   const field = document.querySelector<HTMLTextAreaElement>('#contact textarea[name="message"]');
   if (!field) return;
-  const untouched = field.value.trim() === "" || field.value === field.defaultValue || field.value === field.dataset.prefilled;
+  // After a failed submission without JavaScript the default value is the user's own text (`data-typed`).
+  const isDefault = field.value === field.defaultValue && field.dataset.typed === undefined;
+  const untouched = field.value.trim() === "" || isDefault || field.value === field.dataset.prefilled;
   if (!untouched) return;
   field.value = text;
   field.dataset.prefilled = text;

@@ -2,13 +2,19 @@
   "name": "labwell.com.ua",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "test:site-content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/site-content/*.test.ts",
-    "test": "node --test lib/*.test.ts"
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tools/test-loader.mjs --test \"lib/**/*.test.ts\"",
+    "content:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/content-check.ts",
+    "check": "pids=; for part in typecheck lint test content:check; do node --run $part & pids=\"$pids $!\"; done; failed=0; for pid in $pids; do wait $pid || failed=1; done; exit $failed",
+    "check:bundle": "node tools/check-bundle.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.47.0",
@@ -19,7 +25,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

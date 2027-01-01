@@ -1,6 +1,6 @@
 /**
- * Contact form on the server: validation, spam checks, the e-mail text and delivery through
- * Resend's HTTP API. Pure apart from `sendEnquiry`, which takes `fetch` and the environment
+ * Contact form on the server: reading the submission, spam checks, the e-mail text and delivery
+ * through Resend's HTTP API. Pure apart from `sendEnquiry`, which takes `fetch` and the environment
  * as arguments so tests never reach the network.
  *
  * Environment (Vercel → Settings → Environment Variables):
@@ -10,80 +10,89 @@
  *                        "LabWell <onboarding@resend.dev>", which only delivers to the Resend
  *                        account owner's address.
  */
+import { createHash } from "node:crypto";
+
 import { z } from "zod";
 
-/** Name of the hidden field bots fill in and people never see. */
-export const HONEYPOT_FIELD = "website";
-/** Hidden field with the time (ms since epoch) the form was rendered. */
-export const STARTED_AT_FIELD = "startedAt";
-/** A person needs at least this long to fill in a name and a phone number. */
-export const MIN_FILL_MS = 2500;
+import {
+  checkContactValues,
+  cleanValue,
+  ELAPSED_FIELD,
+  HONEYPOT_FIELD,
+  MIN_FILL_MS,
+  type ContactErrors,
+  type ContactField,
+  type ContactValues,
+} from "./contact-form-fields.ts";
 
-const phonePattern = /^\+?[\d\s()\-.]{7,20}$/;
+/** Resend refuses the whole e-mail over a bad Reply-To, so only an address this strict goes there. */
+const replyToSchema = z.email();
+const pageSchema = z.string().max(300).regex(/^\/(uk|en)(\/[a-z0-9-]+)*$/).catch("/");
+const localeSchema = z.enum(["uk", "en"]).catch("uk");
 
-const enquirySchema = z.strictObject({
-  name: z.string().trim().min(1).max(120),
-  phone: z
-    .string()
-    .trim()
-    .regex(phonePattern)
-    .refine((value) => value.replace(/\D/g, "").length >= 7),
-  email: z.union([z.literal(""), z.string().trim().email().max(200)]),
-  message: z.string().trim().max(4000),
-  page: z.string().trim().max(300).regex(/^\/[\w\-/.%]*$/),
-  locale: z.enum(["uk", "en"]),
-});
-
-export type Enquiry = z.infer<typeof enquirySchema>;
+export type Enquiry = ContactValues & { page: string; locale: "uk" | "en" };
 
 export type ParsedSubmission =
   | { kind: "valid"; enquiry: Enquiry }
-  | { kind: "invalid"; fields: string[] }
-  | { kind: "spam"; reason: "honeypot" | "too-fast" };
+  | { kind: "invalid"; enquiry: Enquiry; errors: ContactErrors }
+  | { kind: "honeypot"; enquiry: Enquiry }
+  | { kind: "too-fast"; enquiry: Enquiry };
 
 function field(data: FormData, name: string): string {
   const value = data.get(name);
   return typeof value === "string" ? value : "";
 }
 
-/** Reads the submitted form. Spam is reported separately so the caller can answer "sent" without sending. */
-export function parseSubmission(data: FormData, now = Date.now()): ParsedSubmission {
-  if (field(data, HONEYPOT_FIELD).trim()) return { kind: "spam", reason: "honeypot" };
+/**
+ * Reads the submitted form. The page and the language are filled in by the form itself, so a wrong
+ * value falls back to a default instead of costing LabWell the enquiry.
+ *
+ * Time check: the browser measures how long the form was open with its own clock. Without the field
+ * the form was sent before its scripts loaded or with JavaScript off: that is a real way to send it,
+ * so such an enquiry is accepted. Only a stated time that is too short or is not a number fails.
+ */
+export function parseSubmission(data: FormData): ParsedSubmission {
+  const text = (name: ContactField) => cleanValue(name, field(data, name));
+  const enquiry: Enquiry = {
+    name: text("name"),
+    phone: text("phone"),
+    email: text("email"),
+    message: text("message"),
+    page: pageSchema.parse(field(data, "page")),
+    locale: localeSchema.parse(field(data, "locale")),
+  };
 
-  const startedAt = Number(field(data, STARTED_AT_FIELD) || Number.NaN);
-  if (!Number.isFinite(startedAt) || now - startedAt < MIN_FILL_MS) return { kind: "spam", reason: "too-fast" };
+  if (field(data, HONEYPOT_FIELD).trim()) return { kind: "honeypot", enquiry };
 
-  const result = enquirySchema.safeParse({
-    name: field(data, "name"),
-    phone: field(data, "phone"),
-    email: field(data, "email"),
-    message: field(data, "message"),
-    page: field(data, "page") || "/",
-    locale: field(data, "locale"),
-  });
-  if (!result.success) {
-    return { kind: "invalid", fields: [...new Set(result.error.issues.map((issue) => String(issue.path[0])))] };
-  }
-  return { kind: "valid", enquiry: result.data };
+  const errors = checkContactValues(enquiry);
+  if (Object.keys(errors).length > 0) return { kind: "invalid", enquiry, errors };
+
+  const elapsed = field(data, ELAPSED_FIELD);
+  if (elapsed && !(Number(elapsed) >= MIN_FILL_MS)) return { kind: "too-fast", enquiry };
+
+  return { kind: "valid", enquiry };
 }
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!);
 
-/** The e-mail LabWell receives. Always in Ukrainian: it is read by the team, not the visitor. */
+/**
+ * The e-mail LabWell receives. Always in Ukrainian: it is read by the team, not the visitor.
+ * The message goes last, so its text cannot pass for one of the rows above it.
+ */
 export function buildEnquiryEmail(enquiry: Enquiry, siteUrl: string) {
   const pageUrl = `${siteUrl.replace(/\/$/, "")}${enquiry.page}`;
   const rows: Array<[string, string]> = [
     ["Ім’я", enquiry.name],
     ["Телефон", enquiry.phone],
     ["Email", enquiry.email || "—"],
-    ["Повідомлення", enquiry.message || "—"],
     ["Сторінка", pageUrl],
     ["Мова сайту", enquiry.locale],
+    ["Повідомлення", enquiry.message || "—"],
   ];
 
   return {
-    subject: `Заявка з сайту LabWell — ${enquiry.name}`,
+    subject: `Заявка з сайту LabWell — ${[...enquiry.name].slice(0, 60).join("")}`,
     text: rows.map(([label, value]) => `${label}: ${value}`).join("\n"),
     html: [
       `<h2 style="font-family:sans-serif">Заявка з сайту LabWell</h2>`,
@@ -95,40 +104,89 @@ export function buildEnquiryEmail(enquiry: Enquiry, siteUrl: string) {
       ),
       `</table>`,
     ].join(""),
-    replyTo: enquiry.email || undefined,
+    replyTo: replyToSchema.safeParse(enquiry.email).success ? enquiry.email : undefined,
   };
 }
 
-export type SendResult = "sent" | "unconfigured" | "failed";
+/** `reason` is a code for the log, never text from the visitor or from Resend's message. */
+export type Delivery =
+  | { status: "sent"; attempts: number }
+  | { status: "unconfigured"; reason: string }
+  | { status: "failed"; reason: string; httpStatus?: number; attempts: number };
 
 type Env = Partial<Record<"RESEND_API_KEY" | "CONTACT_FORM_TO" | "CONTACT_FORM_FROM", string>>;
 
-/** Sends the enquiry through Resend. "unconfigured" when the key or the recipient is missing. */
+const ATTEMPT_TIMEOUT_MS = 5_000;
+const RETRY_DELAY_MS = 1_000;
+
+/**
+ * Sends the enquiry through Resend, with one retry after a network error, a timeout, a 5xx or the
+ * per-second limit. The Idempotency-Key is a hash of the whole request: for 24 hours Resend answers
+ * the same request with the e-mail already sent, so neither our retry nor a visitor who presses the
+ * button again or reloads the page makes a second e-mail.
+ */
 export async function sendEnquiry(
   email: ReturnType<typeof buildEnquiryEmail>,
   env: Env,
-  fetchImpl: typeof fetch = fetch,
-): Promise<SendResult> {
+  { fetchImpl = fetch, retryDelayMs = RETRY_DELAY_MS }: { fetchImpl?: typeof fetch; retryDelayMs?: number } = {},
+): Promise<Delivery> {
   const apiKey = env.RESEND_API_KEY?.trim();
   const to = env.CONTACT_FORM_TO?.split(",").map((address) => address.trim()).filter(Boolean) ?? [];
-  if (!apiKey || to.length === 0) return "unconfigured";
+  if (!apiKey) return { status: "unconfigured", reason: "no_RESEND_API_KEY" };
+  if (to.length === 0) return { status: "unconfigured", reason: "no_CONTACT_FORM_TO" };
 
-  try {
-    const response = await fetchImpl("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: env.CONTACT_FORM_FROM?.trim() || "LabWell <onboarding@resend.dev>",
-        to,
-        subject: email.subject,
-        text: email.text,
-        html: email.html,
-        ...(email.replyTo ? { reply_to: email.replyTo } : {}),
-      }),
-      signal: AbortSignal.timeout(10_000),
-    });
-    return response.ok ? "sent" : "failed";
-  } catch {
-    return "failed";
+  const body = JSON.stringify({
+    from: env.CONTACT_FORM_FROM?.trim() || "LabWell <onboarding@resend.dev>",
+    to,
+    subject: email.subject,
+    text: email.text,
+    html: email.html,
+    ...(email.replyTo ? { reply_to: email.replyTo } : {}),
+  });
+  const headers = {
+    Authorization: `Bearer ${apiKey}`,
+    "Content-Type": "application/json",
+    "Idempotency-Key": createHash("sha256").update(body).digest("hex"),
+  };
+
+  for (let attempts = 1; ; attempts += 1) {
+    const failure = await attemptDelivery(fetchImpl, { method: "POST", headers, body });
+    if (!failure) return { status: "sent", attempts };
+    const { retryable, ...rest } = failure;
+    if (!retryable || attempts === 2) return { status: "failed", ...rest, attempts };
+    await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
   }
+}
+
+type Failure = { reason: string; httpStatus?: number; retryable: boolean };
+
+/** One request to Resend; undefined when it accepted the e-mail. */
+async function attemptDelivery(fetchImpl: typeof fetch, init: RequestInit): Promise<Failure | undefined> {
+  let response: Response;
+  try {
+    response = await fetchImpl("https://api.resend.com/emails", {
+      ...init,
+      signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS),
+    });
+  } catch (error) {
+    const timedOut = error instanceof Error && error.name === "TimeoutError";
+    return { reason: timedOut ? "timeout" : "network", retryable: true };
+  }
+  if (response.ok) return undefined;
+
+  const reason = await errorName(response);
+  // A used-up daily or monthly quota is also a 429, but a second request cannot help there.
+  const retryable = response.status >= 500 || reason === "rate_limit_exceeded";
+  return { reason, httpStatus: response.status, retryable };
+}
+
+/** Resend's error code, e.g. "daily_quota_exceeded". Its message is left out: it may quote an address. */
+async function errorName(response: Response): Promise<string> {
+  try {
+    const { name } = (await response.json()) as { name?: unknown };
+    if (typeof name === "string" && /^[a-z_]{1,60}$/.test(name)) return name;
+  } catch {
+    // Not JSON: the HTTP status in the log has to do.
+  }
+  return "unknown";
 }

@@ -1,24 +1,50 @@
 "use server";
 
-import { buildEnquiryEmail, parseSubmission, sendEnquiry, type SendResult } from "@/lib/contact-form";
-import { SITE_URL } from "@/lib/site-config";
-
-export type ContactActionResult = { status: SendResult | "invalid"; fields?: string[] };
+// Relative paths with extensions, as in lib/: the test runs this file in plain Node.
+import type { ContactFormState } from "../../lib/contact-form-fields.ts";
+import { buildEnquiryEmail, parseSubmission, sendEnquiry } from "../../lib/contact-form.ts";
+import { SITE_URL } from "../../lib/site-config.ts";
 
 /**
- * Contact form submission. Public by design (anyone may send an enquiry), so it only
- * validates input and filters spam; spam gets "sent" so bots learn nothing.
+ * Contact form submission, called by the form's script or, without JavaScript, by a plain POST to
+ * the page. Public by design (anyone may send an enquiry), so it only checks input and filters spam.
+ *
+ * "sent" is answered only when Resend took the e-mail, with one exception: a filled honeypot, so
+ * that bots learn nothing. Everything that was not delivered leaves one line in the log.
  */
-export async function submitContact(formData: FormData): Promise<ContactActionResult> {
+export async function submitContact(_previous: ContactFormState, formData: FormData): Promise<ContactFormState> {
   const parsed = parseSubmission(formData);
-  if (parsed.kind === "spam") return { status: "sent" };
-  if (parsed.kind === "invalid") return { status: "invalid", fields: parsed.fields };
+  const { page, locale, ...values } = parsed.enquiry;
 
-  const status = await sendEnquiry(buildEnquiryEmail(parsed.enquiry, SITE_URL), {
+  if (parsed.kind === "honeypot") {
+    logNotDelivered("warn", { reason: "honeypot", page, locale });
+    return { status: "sent" };
+  }
+  if (parsed.kind === "invalid") {
+    logNotDelivered("warn", { reason: "invalid", fields: parsed.errors, page, locale });
+    return { status: "invalid", errors: parsed.errors, values };
+  }
+  if (parsed.kind === "too-fast") {
+    logNotDelivered("warn", { reason: "too-fast", page, locale });
+    return { status: "failed", values };
+  }
+
+  // The bot check (Vercel BotID) belongs here: after validation, before the e-mail. A suspected bot
+  // must get "failed", never "sent". A plain POST without JavaScript carries no BotID signals.
+
+  const delivery = await sendEnquiry(buildEnquiryEmail(parsed.enquiry, SITE_URL), {
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     CONTACT_FORM_TO: process.env.CONTACT_FORM_TO,
     CONTACT_FORM_FROM: process.env.CONTACT_FORM_FROM,
   });
-  if (status !== "sent") console.error(`contact form: ${status}`);
-  return { status };
+  if (delivery.status === "sent") return { status: "sent" };
+
+  const { status, ...details } = delivery;
+  logNotDelivered("error", { ...details, page, locale });
+  return { status, values };
+}
+
+/** One JSON line, searchable in the Vercel logs by "contact_form". Never pass what the visitor typed. */
+function logNotDelivered(level: "warn" | "error", details: Record<string, unknown>) {
+  console[level](JSON.stringify({ event: "contact_form", outcome: "not_delivered", ...details }));
 }
