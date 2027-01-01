@@ -6,7 +6,7 @@ import type { CompareModel } from "@/lib/site-content/compare";
 import styles from "../product-page.module.css";
 import t from "../templates.module.css";
 import { Photo } from "./photo";
-import { Section } from "./shared";
+import { Section, TableCaption } from "./shared";
 
 /**
  * Model comparison (G2 on a series page, C2.2 on an overview).
@@ -44,6 +44,7 @@ export function CompareTable({
             role="table"
             style={{ "--cols": compare.columns.length } as React.CSSProperties}
           >
+            <TableCaption>{compare.h2}</TableCaption>
             <thead role="rowgroup">
               <tr role="row">
                 <th scope="col" role="columnheader" className={t.compareCorner}>

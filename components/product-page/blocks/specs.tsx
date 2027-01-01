@@ -3,11 +3,12 @@ import { ChevronDown } from "lucide-react";
 import type { ProductPageModel } from "@/lib/site-content/model";
 
 import styles from "../product-page.module.css";
-import { Section, SectionHead } from "./shared";
+import { Section, SectionHead, TableCaption } from "./shared";
 
-function SpecRows({ rows }: { rows: Array<{ label: string; value: string }> }) {
+function SpecRows({ rows, caption }: { rows: Array<{ label: string; value: string }>; caption: string }) {
   return (
     <table className={`${styles.table} ${styles.specsTable}`}>
+      <TableCaption>{caption}</TableCaption>
       <tbody>
         {rows.map((row) => (
           <tr key={row.label}>
@@ -36,7 +37,7 @@ export function Specs({
       />
       <div className={styles.splitBody}>
         <div className={`${styles.card} ${styles.specsCard}`}>
-          <SpecRows rows={specs.rows} />
+          <SpecRows rows={specs.rows} caption={specs.h2} />
         </div>
         {specs.fullRows ? (
           // Native <details>: the full table is in the HTML while collapsed and needs no client JS.
@@ -46,7 +47,7 @@ export function Specs({
               <ChevronDown className={styles.chevron} size={18} aria-hidden="true" />
             </summary>
             <div className={styles.fullDataBody}>
-              <SpecRows rows={specs.fullRows} />
+              <SpecRows rows={specs.fullRows} caption={`${specs.h2}. ${labels.fullTechnicalData}`} />
             </div>
           </details>
         ) : null}

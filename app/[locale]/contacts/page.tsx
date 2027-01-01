@@ -17,8 +17,8 @@ import { loadContactsPageAllLocales, loadShared } from "@/lib/site-content/load"
 import { contentMetadata } from "@/lib/site-content/metadata";
 import { buildContact } from "@/lib/site-content/model";
 import { publishable } from "@/lib/site-content/placeholders";
-import { breadcrumbListLd } from "@/lib/site-content/jsonld";
-import { buildOrganizationLd, organizationId } from "@/lib/site-content/jsonld-site";
+import { buildPageJsonLd } from "@/lib/site-content/jsonld";
+import { organizationId } from "@/lib/site-content/jsonld-site";
 import { SITE_URL } from "@/lib/site-config";
 
 type ContactsPageProps = { params: Promise<{ locale: string }> };
@@ -39,38 +39,22 @@ export default async function ContactsPage({ params }: ContactsPageProps) {
   const phone = publishable(shared.contact.phone);
   const email = publishable(shared.contact.email);
   const trail = getStaticTrail(dictionary.pages.contacts, locale);
-  const url = `${SITE_URL}/${locale}/contacts`;
   const contact = buildContact({ show: true, h2: content.contact.title, text: content.contact.text }, shared)!;
   // Details above already display the public contacts; the form panel contains only its copy.
   const formContact = { ...contact, phone: undefined, email: undefined };
-  const postal = company.postalAddress;
 
   return (
     <main className={productStyles.page}>
-      <JsonLdScripts data={[
-        breadcrumbListLd(trailCrumbs(trail), url, SITE_URL),
-        {
-          "@context": "https://schema.org",
-          "@type": "ContactPage",
-          "@id": `${url}#page`,
-          url,
-          name: content.h1,
-          description: content.seo.description,
-          inLanguage: locale,
-          mainEntity: { "@id": organizationId(SITE_URL) },
-        },
-        {
-          ...buildOrganizationLd({ siteUrl: SITE_URL, locale, contact: shared.contact }),
-          legalName: company.legalName[locale],
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: postal.streetAddress[locale],
-            addressLocality: postal.addressLocality[locale],
-            postalCode: postal.postalCode,
-            addressCountry: postal.addressCountry,
-          },
-        },
-      ]} />
+      <JsonLdScripts data={buildPageJsonLd({
+        siteUrl: SITE_URL,
+        locale,
+        path: "/contacts",
+        type: "ContactPage",
+        name: content.h1,
+        description: content.seo.description,
+        breadcrumbs: trailCrumbs(trail),
+        mainEntity: { "@id": organizationId(SITE_URL) },
+      })} />
       <StaticPageHeading trail={trail} labels={crumbLabels(dictionary)} title={content.h1} lead={content.lead} />
       <Section labelledBy="details-title">
         <SectionHead id="details-title" title={content.details.title} />

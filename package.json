@@ -14,7 +14,8 @@
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tools/test-loader.mjs --test \"lib/**/*.test.ts\"",
     "content:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/content-check.ts",
     "check": "pids=; for part in typecheck lint test content:check; do node --run $part & pids=\"$pids $!\"; done; failed=0; for pid in $pids; do wait $pid || failed=1; done; exit $failed",
-    "check:bundle": "node tools/check-bundle.mjs"
+    "check:bundle": "node tools/check-bundle.mjs",
+    "check:live": "node tools/check-live.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.47.0",

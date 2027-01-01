@@ -2,12 +2,14 @@
  * Every address that redirects (without locale), in one place:
  * - old per-product addresses → group pages and test menus (permanent; the anchor is the old slug);
  * - listings of the former product catalog and the former clinical directions → the new directions (temporary);
- * - hidden pages (`content/hidden.ts`) → their stand-ins (temporary).
+ * - hidden pages (`content/hidden.ts`) → their stand-ins (temporary);
+ * - the other hosts of the site → the real domain, once it is open (permanent).
  * A target is always followed to a live page, so no redirect leads to another redirect.
  */
 import { brands } from "../content/brands.ts";
 import { hiddenPages, isHiddenPath } from "../content/hidden.ts";
 import { clinicalPages } from "../content/index.ts";
+import { PUBLIC_ORIGIN, TEST_ORIGIN } from "./site-config.ts";
 
 const groupMembers: Readonly<Record<string, readonly string[]>> = {
   satlars: ["satlars-t8", "satlars-tca", "satlars-mini-t8"],
@@ -104,6 +106,22 @@ export function redirectRules() {
     source: `/:locale(uk|en)${from}`,
     destination: `/:locale${to}`,
     permanent,
+  }));
+}
+
+/**
+ * Once the real domain is open, the test address and www lead to the same path on it, permanently.
+ * Two things stay on the old host for a tab that was open during the switch: files under /_next (Next never
+ * redirects them) and the contact form, whose request (header `next-action`) a browser does not follow to another host.
+ */
+export function hostRedirectRules(siteUrl: string) {
+  if (siteUrl !== PUBLIC_ORIGIN) return [];
+  return [new URL(TEST_ORIGIN).host, `www.${new URL(PUBLIC_ORIGIN).host}`].map((host) => ({
+    source: "/:path*",
+    has: [{ type: "host" as const, value: host }],
+    missing: [{ type: "header" as const, key: "next-action" }],
+    destination: `${PUBLIC_ORIGIN}/:path*`,
+    permanent: true,
   }));
 }
 

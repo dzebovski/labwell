@@ -123,27 +123,24 @@ test("related cards to hidden pages are dropped, cards without a page are kept a
   assert.deepEqual(page.related?.cards.map((card) => card.title), ["Exists", "Not built"]);
 });
 
-test("JSON-LD has Product and BreadcrumbList; FAQPage only with visible questions", () => {
-  const plain = buildJsonLd({ page: build(), locale: "uk", siteUrl: "https://example.com" });
-  assert.deepEqual(
-    plain.map((item) => item["@type"]),
-    ["Product", "BreadcrumbList"],
-  );
+function graph(page: ReturnType<typeof build>, locale: "uk" | "en" = "uk") {
+  const [script] = buildJsonLd({ page, locale, siteUrl: "https://example.com" });
+  return script["@graph"] as Array<Record<string, unknown>>;
+}
 
-  const withFaq = buildJsonLd({
-    page: build({ T10_faq: { show: true, h2: "Питання", items: [{ q: "Q?", a: "A." }] } }),
-    locale: "en",
-    siteUrl: "https://example.com",
-  });
-  assert.deepEqual(
-    withFaq.map((item) => item["@type"]),
-    ["Product", "BreadcrumbList", "FAQPage"],
-  );
+test("JSON-LD has the page with its product and BreadcrumbList; FAQPage only with visible questions", () => {
+  assert.deepEqual(graph(build()).map((item) => item["@type"]), ["WebPage", "BreadcrumbList"]);
+
+  const withFaq = graph(build({ T10_faq: { show: true, h2: "Питання", items: [{ q: "Q?", a: "A." }] } }), "en");
+  assert.deepEqual(withFaq.map((item) => item["@type"]), ["WebPage", "BreadcrumbList", "FAQPage"]);
   assert.equal(withFaq[0].url, "https://example.com/en/products/demo");
+  const product = withFaq[0].mainEntity as Record<string, unknown>;
+  assert.equal(product["@id"], "https://example.com/products/demo#product");
+  assert.equal(product.url, "https://example.com/en/products/demo");
 });
 
 test("JSON-LD levels without a page are left out of the breadcrumb", () => {
-  const [, breadcrumb] = buildJsonLd({ page: build(), locale: "uk", siteUrl: "https://example.com" });
+  const [, breadcrumb] = graph(build());
   const names = (breadcrumb.itemListElement as Array<{ name: string }>).map((item) => item.name);
 
   assert.deepEqual(names, ["Головна", "Продукція", "Demo"]);

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { Copyright } from "@/components/patterns/copyright";
 import styles from "@/components/patterns/site-footer.module.css";
 import { company } from "@/content/company";
 import type { Locale } from "@/i18n/config";
@@ -67,7 +68,7 @@ export function SiteFooter({ locale, homeHref, privacyHref, model, labels }: Sit
 
         <div className={styles.bottom}>
           <p className={styles.legal}>
-            <span>{labels.copyright}</span>
+            <Copyright text={labels.copyright} publishedYear={new Date().getFullYear()} />
             <Link href={privacyHref} className={styles.legalLink}>{labels.privacy}</Link>
           </p>
           {contacts ? (

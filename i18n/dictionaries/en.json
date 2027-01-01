@@ -30,6 +30,7 @@
     "allBrandProducts": "All {brand} products"
   },
   "accessibility": {
+    "skipToContent": "Skip to main content",
     "home": "LabWell — home",
     "primaryNavigation": "Primary navigation",
     "mobileNavigation": "Mobile navigation",

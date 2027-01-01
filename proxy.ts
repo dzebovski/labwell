@@ -9,7 +9,8 @@ import {
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (pathname === "/design" || pathname.startsWith("/design/")) {
+  // The design samples have no language and exist only in `next dev` (app/design).
+  if (process.env.NODE_ENV === "development" && pathname === "/design") {
     return NextResponse.next();
   }
 
@@ -31,5 +32,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
+  // `_vercel` and `149e9513-…` are Vercel's own paths on our domain: web analytics and BotID.
+  matcher: ["/((?!api|_next/static|_next/image|_vercel|149e9513-01fa-4fb0-aad4-566afd725d1b|favicon.ico|.*\\..*).*)"],
 };

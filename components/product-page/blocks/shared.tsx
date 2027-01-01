@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { LabLink } from "@/components/ui/primitives";
+import { splitModelNames } from "@/lib/model-names";
 import type { LinkModel } from "@/lib/site-content/model";
 
 import styles from "../product-page.module.css";
@@ -29,12 +30,37 @@ export function Section({
 
 /**
  * Product names stay on one line in a heading: the space before a model number does not break ("MAGLUMI X8"),
- * nor does the hyphen of "Bio-Rad", "D-10" or "IH-500" (word joiners around it).
+ * nor does the hyphen of "Bio-Rad", "D-10" or "IH-500". Only CSS does it, so the text stays as it is written.
+ * Not `white-space: nowrap`: Chrome then gives up `text-wrap: balance` for the whole heading.
  */
-export function keepModelNames(title: string) {
-  return title
-    .replace(/ (?=[A-Z]*\d)/g, "\u00a0")
-    .replace(/\b(Bio|[A-Z]{1,3})-(?=Rad\b|\d)/g, "$1\u2060-\u2060");
+export function keepModelNames(title: string): ReactNode {
+  return splitModelNames(title).map(({ text, unbreakable }, index) =>
+    unbreakable ? (
+      <span key={index} className="inline-block">
+        {text}
+      </span>
+    ) : (
+      text
+    ),
+  );
+}
+
+/** Text kept in English on a Ukrainian page. On the English pages `lang="en"` only repeats the page's language. */
+export function isLatin(text: string) {
+  return !/\p{Script=Cyrillic}/u.test(text);
+}
+
+/**
+ * `lang` of a catalog name that reads as a phrase ("Enzyme Test and Cold Agglutinins"), WCAG 3.1.2.
+ * Plain names of products and tests need no mark.
+ */
+export function phraseLang(name: string) {
+  return isLatin(name) && /\b(?:and|for|with)\b/.test(name) ? "en" : undefined;
+}
+
+/** The name of a table for screen readers and search engines; on screen the heading above says the same. */
+export function TableCaption({ children }: { children: string }) {
+  return <caption className="sr-only">{children}</caption>;
 }
 
 export function SectionHead({

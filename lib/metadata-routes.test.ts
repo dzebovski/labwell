@@ -18,7 +18,9 @@ test("builds localized sitemap entries from public route sources", () => {
   for (const entry of sitemap) {
     assert.ok(entry.url.startsWith(`${productionUrl}/`), entry.url);
     const languages = entry.alternates?.languages;
-    assert.deepEqual(Object.keys(languages ?? {}).sort(), ["en", "uk"]);
+    assert.deepEqual(Object.keys(languages ?? {}).sort(), ["en", "uk", "x-default"]);
+    assert.equal(languages?.["x-default"], languages?.uk);
+    assert.equal(entry.lastModified, undefined);
     assert.ok(languages?.uk?.startsWith(`${productionUrl}/uk`));
     assert.ok(languages?.en?.startsWith(`${productionUrl}/en`));
   }
@@ -31,32 +33,16 @@ test("includes product, group and test menu pages and excludes service and redir
   assert.ok(paths.includes("/products/id-card-equipment"));
   assert.ok(!paths.includes("/products"));
   assert.ok(paths.includes("/test-menus/snibe-clia-test-menu"));
-  assert.ok(!paths.some((path) => path.startsWith("/design")));
   assert.ok(!paths.includes("/products/software"));
   assert.ok(!paths.includes("/products/quality-control/controls"));
 });
 
-test("blocks the test hosting origin from indexing", () => {
-  assert.deepEqual(buildRobots("https://labwell.vercel.app/"), {
-    rules: { userAgent: "*", disallow: "/" },
-    sitemap: "https://labwell.vercel.app/sitemap.xml",
-  });
+test("every address but the real domain is closed to crawlers", () => {
+  for (const origin of ["https://labwell.vercel.app", "https://www.labwell.com.ua", "http://localhost:3000"]) {
+    assert.deepEqual(buildRobots(`${origin}/`), { rules: { userAgent: "*", disallow: "/" }, sitemap: `${origin}/sitemap.xml` });
+  }
 });
 
-test("allows production crawling except for service routes, AI crawlers included", () => {
-  const robots = buildRobots(productionUrl);
-  assert.equal(robots.sitemap, `${productionUrl}/sitemap.xml`);
-
-  const rules = Array.isArray(robots.rules) ? robots.rules : [robots.rules];
-  assert.deepEqual(rules[0], { userAgent: "*", allow: "/", disallow: ["/design"] });
-
-  // No group blocks the site; every named AI crawler has its own group that allows "/" and keeps /design closed.
-  assert.ok(rules.every((rule) => !([] as string[]).concat(rule.disallow ?? []).includes("/")));
-  const named = rules.flatMap((rule) => ([] as string[]).concat(rule.userAgent ?? []));
-  for (const bot of ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) {
-    assert.ok(named.includes(bot), bot);
-  }
-  const aiRule = rules.find((rule) => ([] as string[]).concat(rule.userAgent ?? []).includes("GPTBot"));
-  assert.deepEqual(aiRule?.allow, "/");
-  assert.deepEqual(aiRule?.disallow, ["/design"]);
+test("the real domain is open to every crawler, AI crawlers included", () => {
+  assert.deepEqual(buildRobots(productionUrl), { rules: { userAgent: "*", allow: "/" }, sitemap: `${productionUrl}/sitemap.xml` });
 });

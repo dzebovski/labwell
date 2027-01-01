@@ -3,7 +3,7 @@ import { Info } from "lucide-react";
 import type { ItemsModel } from "@/lib/site-content/model";
 
 import styles from "../product-page.module.css";
-import { ContentLink, Section, SectionHead } from "./shared";
+import { ContentLink, phraseLang, Section, SectionHead, TableCaption } from "./shared";
 
 function Catalog({ number }: { number?: string }) {
   return number ? <span className={styles.chip}>{number}</span> : <span aria-hidden="true">—</span>;
@@ -17,19 +17,20 @@ export function ItemsTable({ items }: { items: ItemsModel }) {
         title={items.h2}
         aside={items.summary ? <span className={styles.caption}>{items.summary}</span> : undefined}
       />
-      <OrderTable items={items} />
+      <OrderTable items={items} caption={items.h2} />
     </Section>
   );
 }
 
 /** The card with the order table: shared by the product page (T6) and the sub-sections of a group page (G3). */
-export function OrderTable({ items }: { items: ItemsModel }) {
+export function OrderTable({ items, caption }: { items: ItemsModel; caption: string }) {
   return (
     <>
       <div className={`${styles.card} ${styles.tableCard}`}>
         {items.layout === "matrix" ? (
           // Explicit roles keep the table semantics when CSS turns rows into stacked cards on phones.
           <table className={`${styles.table} ${styles.itemsTable} ${styles.matrix}`} role="table">
+            <TableCaption>{caption}</TableCaption>
             <thead role="rowgroup">
               <tr role="row">
                 {items.columns.map((column) => (
@@ -43,7 +44,7 @@ export function OrderTable({ items }: { items: ItemsModel }) {
               {items.rows.map((row) => (
                 <tr key={row.name} role="row">
                   <th scope="row" role="rowheader">
-                    <span className={styles.rowName}>{row.name}</span>
+                    <span className={styles.rowName} lang={phraseLang(row.name)}>{row.name}</span>
                     {row.nameUk ? <span className={styles.rowNameSub}>{row.nameUk}</span> : null}
                   </th>
                   {row.catalogNumbers.map((number, index) => (
@@ -57,6 +58,7 @@ export function OrderTable({ items }: { items: ItemsModel }) {
           </table>
         ) : (
           <table className={`${styles.table} ${styles.itemsTable} ${styles.list}`} role="table">
+            <TableCaption>{caption}</TableCaption>
             <thead role="rowgroup">
               <tr role="row">
                 {items.columns.map((column) => (
@@ -73,7 +75,7 @@ export function OrderTable({ items }: { items: ItemsModel }) {
                     <Catalog number={row.catalogNumber} />
                   </td>
                   <th scope="row" role="rowheader">
-                    <span className={styles.rowName}>{row.name}</span>
+                    <span className={styles.rowName} lang={phraseLang(row.name)}>{row.name}</span>
                   </th>
                   {items.columns.length > 2 ? (
                     <td role="cell" className={styles.packSize}>{row.packSize ?? <span aria-hidden="true">—</span>}</td>

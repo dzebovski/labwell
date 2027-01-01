@@ -1,47 +1,30 @@
 /**
- * schema.org structured data for a direction page (template D): BreadcrumbList,
- * CollectionPage with the ItemList of its cards, and FAQPage when the page has questions.
- * The home page needs none of its own: Organization and WebSite come from the layout.
+ * schema.org structured data for template D, a clinical direction or a brand: a CollectionPage with
+ * the list of its cards; the page of a brand is about its manufacturer.
  */
 import type { DirectionPageModel } from "./direction-model.ts";
-import { breadcrumbListLd, faqPageLd } from "./jsonld.ts";
-
-type Locale = "uk" | "en";
+import { brandNode, manufacturerNode, type JsonLdNode } from "./jsonld-site.ts";
+import { buildCollectionJsonLd } from "./jsonld.ts";
 
 export function buildDirectionJsonLd(input: {
   page: DirectionPageModel;
-  locale: Locale;
+  locale: "uk" | "en";
   siteUrl: string;
-}): Array<Record<string, unknown>> {
+}): JsonLdNode[] {
   const { page, locale, siteUrl } = input;
-  const url = `${siteUrl}/${locale}${page.canonicalPath}`;
-  const absolute = (path: string) => (path.startsWith("http") ? path : `${siteUrl}${path}`);
+  const isBrandPage = page.canonicalPath === `/brands/${page.id}`;
 
-  const result: Array<Record<string, unknown>> = [breadcrumbListLd(page.breadcrumbs, url, siteUrl)];
-
-  result.push({
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
+  return buildCollectionJsonLd({
+    siteUrl,
+    locale,
+    path: page.canonicalPath,
     name: page.h1,
     description: page.seo.description,
-    url,
-    inLanguage: locale,
-    ...(page.jsonLdItems.length
-      ? {
-          mainEntity: {
-            "@type": "ItemList",
-            numberOfItems: page.jsonLdItems.length,
-            itemListElement: page.jsonLdItems.map((item, index) => ({
-              "@type": "ListItem",
-              position: index + 1,
-              name: item.name,
-              url: absolute(item.url),
-            })),
-          },
-        }
-      : {}),
+    breadcrumbs: page.breadcrumbs,
+    about: isBrandPage
+      ? { ...manufacturerNode(siteUrl, page.name), brand: brandNode(siteUrl, page.name) }
+      : undefined,
+    items: page.jsonLdItems,
+    faq: page.faq,
   });
-
-  if (page.faq) result.push(faqPageLd(page.faq));
-  return result;
 }

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useCallback, useEffect, useId, useRef, useState, type FocusEvent } from "react";
 
-import { LanguageSwitcher } from "@/components/language-switcher";
+import { LanguageMenu, LanguageOptions, type LanguageSwitcherProps } from "@/components/language-switcher";
 import styles from "@/components/labwell-ui.module.css";
 import { MegaPanel, type MegaMenuLabels } from "@/components/patterns/mega-menu";
 import { MobileMenu, type MobileMenuLabels } from "@/components/patterns/mobile-menu";
@@ -26,12 +26,7 @@ export type SiteHeaderProps = {
   megaMenu: MegaMenuLabels;
   mobileMenu: MobileMenuLabels;
   homeHref?: string;
-  languageSwitcher?: {
-    currentLocale: Locale;
-    label: string;
-    currentLabel?: string;
-    names: Record<Locale, string>;
-  };
+  languageSwitcher?: LanguageSwitcherProps;
   accessibility?: {
     home: string;
     primaryNavigation: string;
@@ -145,7 +140,7 @@ export function SiteHeader({
     <header ref={headerRef} className={styles.headerFrame}>
       <div className={styles.headerBar}>
         <Link href={homeHref} className={styles.headerLogoLink} aria-label={accessibility.home} onClick={closeNavigation}>
-          <Image src="/logo_LABWELL.png" alt="LabWell" width={180} height={40} className={styles.headerLogo} priority />
+          <Image src="/logo_LABWELL.png" alt="LabWell" width={180} height={40} className={styles.headerLogo} loading="eager" />
         </Link>
 
         <nav className={styles.headerDesktopNav} aria-label={accessibility.primaryNavigation} onBlur={closeOnFocusLeave}>
@@ -157,7 +152,7 @@ export function SiteHeader({
                   key={item.id}
                   href={item.href}
                   className={`${styles.headerNavLink} ${isActive ? styles.headerNavLinkActive : ""}`}
-                  aria-current={pathname === item.href ? "page" : undefined}
+                  aria-current={pathname === item.href ? "page" : isActive ? "true" : undefined}
                   onPointerEnter={(event) => event.pointerType === "mouse" && closeDesktopNavigation()}
                   onFocus={() => closeDesktopNavigation()}
                   onClick={closeNavigation}
@@ -174,6 +169,7 @@ export function SiteHeader({
                   id={`${panelId}-${item.id}-trigger`}
                   type="button"
                   className={`${styles.headerNavButton} ${isActive ? styles.headerNavLinkActive : ""}`}
+                  aria-current={isActive ? "true" : undefined}
                   aria-expanded={isDropdownOpen}
                   aria-controls={`${panelId}-${item.id}`}
                   onPointerEnter={(event) => {
@@ -215,8 +211,8 @@ export function SiteHeader({
             </IconButton>
           ) : null}
           {languageSwitcher ? (
-            <div className={styles.headerWide}>
-              <LanguageSwitcher {...languageSwitcher} />
+            <div className={`${styles.headerWide} ${styles.headerLanguage}`}>
+              <LanguageMenu {...languageSwitcher} />
             </div>
           ) : null}
           {cta ? (
@@ -240,7 +236,7 @@ export function SiteHeader({
           contact={cta ? { label: mobileMenu.contact, href: cta.href } : undefined}
           home={{ label: accessibility.home, href: homeHref }}
           search={search ? { label: search.labels.title, onOpen: openSearch } : undefined}
-          language={languageSwitcher ? <LanguageSwitcher {...languageSwitcher} /> : undefined}
+          language={languageSwitcher ? <LanguageOptions {...languageSwitcher} /> : undefined}
           onClose={closeMobileMenu}
           onNavigate={closeNavigation}
         />

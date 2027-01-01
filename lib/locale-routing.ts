@@ -23,3 +23,16 @@ export function switchLocale(pathname: string, locale: Locale): string {
 
   return withLocale(locale, normalizedPath);
 }
+
+/**
+ * The address of the current page in the given language. `params` are the route parameters: an address that no
+ * page answers is caught by the `[...rest]` route (the 404), has no pair, and leads to the home page.
+ */
+export function languageVersionPath(
+  pathname: string,
+  params: Readonly<Record<string, string | string[] | undefined>>,
+  locale: Locale,
+): string {
+  const exists = typeof params.locale === "string" && isLocale(params.locale) && params.rest === undefined;
+  return exists ? switchLocale(pathname, locale) : withLocale(locale, "/");
+}

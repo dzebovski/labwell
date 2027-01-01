@@ -1,11 +1,12 @@
 import { serializeJsonLd } from "@/lib/site-content/jsonld";
 
+/** One script per graph: the layout prints the graph of the site, each page its own. */
 export function JsonLdScripts({ data }: { data: Array<Record<string, unknown>> }) {
-  return data.map((item) => (
+  return data.map((graph, index) => (
     <script
-      key={String(item["@type"])}
+      key={index}
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: serializeJsonLd(item) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(graph) }}
     />
   ));
 }

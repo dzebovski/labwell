@@ -105,13 +105,13 @@ export async function ClinicalPage({ page, locale, labels }: Props) {
         <Section id="tests" labelledBy="clinical-tests-title">
           <SectionHead id="clinical-tests-title" title={page.tests.h2} />
           <div className={`${productStyles.card} ${styles.testCard}`}>
-            {page.tests.kind === "menu-groups" ? groups.map((group) => (
+            {page.tests.kind === "menu-groups" ? groups.map((group, index) => (
               <div key={group.href} className={styles.testGroup}>
                 <div className={styles.groupHeader}>
-                  <h3>{group.name}</h3>
+                  <h3 id={`clinical-group-${index + 1}`}>{group.name}</h3>
                   <span>{group.tests.length} {copy.count}</span>
                 </div>
-                <ClinicalTestList tests={group.tests} locale={locale} />
+                <ClinicalTestList tests={group.tests} locale={locale} labelledBy={`clinical-group-${index + 1}`} />
                 <LabLink href={localHref(locale, group.href)} className={styles.groupLink} trailingArrow>
                   {page.tests.menuLink?.label ?? copy.menu}
                 </LabLink>
@@ -119,7 +119,7 @@ export async function ClinicalPage({ page, locale, labels }: Props) {
             )) : (
               <>
                 <span className={styles.panelCount}>{page.tests.items?.length ?? 0} {copy.panelCount}</span>
-                <ul className={styles.panelGrid}>
+                <ul className={styles.panelGrid} aria-labelledby="clinical-tests-title">
                   {(page.tests.items ?? []).map((item) => <li key={item}>{item}</li>)}
                 </ul>
                 {page.tests.sourceUrl ? (

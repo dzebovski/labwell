@@ -110,22 +110,21 @@ test("group: order rows keep the pack column only when a size is known; placehol
   assert.equal(second.ordering?.table.columns.length, 2);
 });
 
-test("group JSON-LD: BreadcrumbList, ItemList with a Product per item, FAQPage only with questions", () => {
+type Graph = Array<Record<string, unknown> & { mainEntity: { numberOfItems: number; itemListElement: Array<Record<string, unknown>> } }>;
+const graph = ([script]: Array<Record<string, unknown>>) => script["@graph"] as Graph;
+
+test("group JSON-LD: a CollectionPage with plain links to its items, FAQPage only with questions", () => {
   const page = buildGroup({ T10_faq: { show: true, h2: "Питання", items: [{ q: "Q?", a: "A." }] } });
-  const data = buildGroupJsonLd({ page, locale: "uk", siteUrl: "https://labwell.com.ua" });
+  const data = graph(buildGroupJsonLd({ page, locale: "uk", siteUrl: "https://labwell.com.ua" }));
 
-  assert.deepEqual(data.map((item) => item["@type"]), ["BreadcrumbList", "ItemList", "FAQPage"]);
-  const list = data[1] as { itemListElement: Array<{ item: { "@type": string; url: string; image?: string } }> };
-  assert.equal(list.itemListElement.length, 2);
-  assert.equal(list.itemListElement[0].item["@type"], "Product");
-  assert.equal(list.itemListElement[0].item.url, "https://labwell.com.ua/uk/products/demo-series#demo-a");
-  assert.equal(list.itemListElement[0].item.image, "https://labwell.com.ua/products/demo-a/main.webp");
-  assert.equal(list.itemListElement[1].item.image, undefined);
+  assert.deepEqual(data.map((item) => item["@type"]), ["CollectionPage", "BreadcrumbList", "FAQPage"]);
+  assert.deepEqual(data[0].mainEntity.itemListElement, [
+    { "@type": "ListItem", position: 1, name: "Demo A", url: "https://labwell.com.ua/uk/products/demo-series#demo-a" },
+    { "@type": "ListItem", position: 2, name: "Demo B", url: "https://labwell.com.ua/uk/products/demo-series#demo-b" },
+  ]);
 
-  assert.deepEqual(
-    buildGroupJsonLd({ page: buildGroup(), locale: "uk", siteUrl: "https://labwell.com.ua" }).map((item) => item["@type"]),
-    ["BreadcrumbList", "ItemList"],
-  );
+  const plain = graph(buildGroupJsonLd({ page: buildGroup(), locale: "uk", siteUrl: "https://labwell.com.ua" }));
+  assert.deepEqual(plain.map((item) => item["@type"]), ["CollectionPage", "BreadcrumbList"]);
 });
 
 test("test menu: groups are named in the page language; C1.4 stays out while show is false", () => {
@@ -151,12 +150,12 @@ test("test menu: without C1_search the list is shown without controls", () => {
   assert.equal(page.groups.length, 2);
 });
 
-test("test menu JSON-LD: BreadcrumbList and an ItemList of the groups", () => {
+test("test menu JSON-LD: a CollectionPage with the list of the groups", () => {
   const page = buildTestMenuPage({ menu: testMenu(), tests: tests(), shared: shared(), locale: "uk" });
-  const data = buildTestMenuJsonLd({ page, locale: "uk", siteUrl: "https://labwell.com.ua" });
+  const data = graph(buildTestMenuJsonLd({ page, locale: "uk", siteUrl: "https://labwell.com.ua" }));
 
-  assert.deepEqual(data.map((item) => item["@type"]), ["BreadcrumbList", "ItemList"]);
-  const list = data[1] as { numberOfItems: number; itemListElement: Array<{ url: string }> };
+  assert.deepEqual(data.map((item) => item["@type"]), ["CollectionPage", "BreadcrumbList"]);
+  const list = data[0].mainEntity;
   assert.equal(list.numberOfItems, 2);
   assert.equal(list.itemListElement[0].url, "https://labwell.com.ua/uk/test-menus/demo-menu#group-thyroid");
 });
@@ -172,9 +171,10 @@ test("overview: compare columns link to the model pages that exist; cards withou
   assert.equal(page.faq?.items.length, 1);
 });
 
-test("overview JSON-LD: BreadcrumbList, ItemList of the models, FAQPage", () => {
+test("overview JSON-LD: a CollectionPage with the list of the models, FAQPage", () => {
   const page = buildOverviewPage({ overview: overview(), shared: shared(), locale: "uk", photo });
-  const data = buildOverviewJsonLd({ page, locale: "uk", siteUrl: "https://labwell.com.ua" });
+  const data = graph(buildOverviewJsonLd({ page, locale: "uk", siteUrl: "https://labwell.com.ua" }));
 
-  assert.deepEqual(data.map((item) => item["@type"]), ["BreadcrumbList", "ItemList", "FAQPage"]);
+  assert.deepEqual(data.map((item) => item["@type"]), ["CollectionPage", "BreadcrumbList", "FAQPage"]);
+  assert.equal(data[0].mainEntity.numberOfItems, page.cards?.models.length);
 });

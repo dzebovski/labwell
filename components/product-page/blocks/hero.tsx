@@ -7,9 +7,9 @@ import { PhotoNeeded } from "@/components/patterns/photo-needed";
 import { LabLink } from "@/components/ui/primitives";
 import type { Trail } from "@/lib/breadcrumbs";
 import type { LinkModel, ProductPageModel } from "@/lib/site-content/model";
+import { hasWideMargins } from "@/lib/wide-margin-photos";
 
 import styles from "../product-page.module.css";
-import { hasWideMargins } from "./photo";
 import { keepModelNames } from "./shared";
 
 const logos: Record<string, { src: string; width: number; height: number }> = {
@@ -76,8 +76,7 @@ export function HeroShell(props: HeroShellProps) {
 
           <div className={styles.titleGroup}>
             <h1 id="product-title" className={styles.h1}>
-              {props.h1Accent ? keepModelNames(props.h1Accent) : null}
-              {props.h1Rest ? keepModelNames(props.h1Rest) : null}
+              {keepModelNames(`${props.h1Accent ?? ""}${props.h1Rest}`)}
             </h1>
             <p className={styles.lead}>{props.lead}</p>
           </div>
@@ -145,7 +144,8 @@ export function Hero({
               src={hero.imageSrc}
               alt={hero.imageAlt}
               fill
-              priority
+              preload
+              fetchPriority="high"
               sizes="(min-width: 64rem) 620px, 100vw"
               className={styles.heroPhoto}
               data-closer={hasWideMargins(hero.imageSrc) ? "true" : undefined}

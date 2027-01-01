@@ -11,7 +11,7 @@ import { defaultLocale, isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { withLocale } from "@/lib/locale-routing";
 import { SITE_URL } from "@/lib/site-config";
-import { buildOrganizationLd, buildWebSiteLd } from "@/lib/site-content/jsonld-site";
+import { buildSiteJsonLd } from "@/lib/site-content/jsonld-site";
 import { loadShared } from "@/lib/site-content/load";
 import { navPhoto } from "@/lib/site-content/nav-photo";
 import { buildFooter } from "@/lib/site-footer";
@@ -73,6 +73,7 @@ export default async function LocaleLayout({
       className={`${onest.variable} h-full scroll-smooth antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <a href="#main-content" className={styles.skipLink}>{dictionary.accessibility.skipToContent}</a>
         <div className={styles.siteHeaderWrap}>
           <SiteHeader
             navItems={navItems}
@@ -99,6 +100,8 @@ export default async function LocaleLayout({
             }}
           />
         </div>
+        {/* Target of the skip link; it stands before the page, so no page needs an id for it. */}
+        <span id="main-content" tabIndex={-1} className="outline-none" />
         {children}
         <SiteFooter
           locale={locale}
@@ -107,18 +110,13 @@ export default async function LocaleLayout({
           model={footer}
           labels={{
             navigation: dictionary.footer.navigation,
-            copyright: dictionary.footer.copyright.replace("{year}", String(new Date().getFullYear())),
+            copyright: dictionary.footer.copyright,
             home: dictionary.accessibility.home,
             contacts: dictionary.navigation.contacts,
             privacy: dictionary.pages.privacy,
           }}
         />
-        <JsonLdScripts
-          data={[
-            buildOrganizationLd({ siteUrl: SITE_URL, locale, contact }),
-            buildWebSiteLd({ siteUrl: SITE_URL, locale }),
-          ]}
-        />
+        <JsonLdScripts data={buildSiteJsonLd({ siteUrl: SITE_URL, locale, contact })} />
       </body>
     </html>
   );

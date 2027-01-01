@@ -75,6 +75,11 @@
   color: var(--color-on-dark);
 }
 
+/* The focus color is too close to the dark background (2.96:1). */
+.callToAction :focus-visible {
+  outline-color: white;
+}
+
 @media (min-width: 48rem) {
   .details {
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
