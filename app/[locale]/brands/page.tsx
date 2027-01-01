@@ -16,8 +16,8 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const dictionary = await getDictionary(locale);
-  return createPageMetadata(locale, dictionary.pages.brands, "/brands");
+  const { title, description } = (await getDictionary(locale)).metadata.brands;
+  return createPageMetadata(locale, title, description, "/brands");
 }
 
 export default async function BrandsPage({ params }: Props) {

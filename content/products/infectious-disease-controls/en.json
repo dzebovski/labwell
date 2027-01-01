@@ -118,7 +118,7 @@
     "h2": "Other Bio-Rad quality controls",
     "allLink": {
       "label": "All quality controls",
-      "href": "/products"
+      "href": "/clinical-directions/quality-control"
     },
     "cards": [
       {
@@ -155,7 +155,7 @@
       {
         "title": "Quality Control Products Catalog",
         "meta": "Catalog · PDF · English",
-        "href": "https://www.bio-rad.com/sites/default/files/webroot/web/pdf/cdg/literature/Q-1118.pdf"
+        "href": "https://www.bio-rad.com/webroot/web/pdf/cdg/literature/Q-1118.pdf"
       }
     ]
   },

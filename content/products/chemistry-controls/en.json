@@ -4,7 +4,7 @@
   "kind": "line",
   "brand": "Bio-Rad",
   "seo": {
-    "title": "Bio-Rad Chemistry Quality Controls | LabWell",
+    "title": "Bio-Rad chemistry controls: Liquichek, Lyphochek | LabWell",
     "description": "Bio-Rad chemistry controls for precision monitoring in serum and urine testing. Liquid Liquichek and lyophilized Lyphochek controls supplied by LabWell."
   },
   "T1_breadcrumbs": [
@@ -122,7 +122,7 @@
     "h2": "Other Bio-Rad quality controls",
     "allLink": {
       "label": "All quality controls",
-      "href": "/products"
+      "href": "/clinical-directions/quality-control"
     },
     "cards": [
       {
