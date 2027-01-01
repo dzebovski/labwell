@@ -44,6 +44,13 @@ export type ContactFormMessages = {
 /** Where the browser lands after a submission without JavaScript. */
 const RESULT_ID = "contact-result";
 
+/** Longer than the server needs at worst: the bot check and two attempts to send the e-mail. */
+const SEND_LIMIT_MS = 25_000;
+
+function rejectAfter(ms: number): Promise<never> {
+  return new Promise((_, reject) => setTimeout(() => reject(new Error("No answer")), ms));
+}
+
 function readValues(data: FormData): ContactValues {
   const value = (name: ContactField) => cleanValue(name, String(data.get(name) ?? ""));
   return { name: value("name"), phone: value("phone"), email: value("email"), message: value("message") };
@@ -129,7 +136,8 @@ export function ContactForm({
           if (missing > 0) await new Promise((resolve) => setTimeout(resolve, missing + 50));
           data.set(ELAPSED_FIELD, String(Math.round(performance.now() - openedAt.current)));
         }
-        const state = await submitContact(initialContactState, data);
+        // BotID adds its check to this request. If a browser extension stops the check, it may never answer.
+        const state = await Promise.race([submitContact(initialContactState, data), rejectAfter(SEND_LIMIT_MS)]);
         if (state.status === "invalid") {
           showErrors(form, state);
           return;

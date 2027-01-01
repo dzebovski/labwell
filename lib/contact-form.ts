@@ -49,7 +49,7 @@ function field(data: FormData, name: string): string {
  *
  * Time check: the browser measures how long the form was open with its own clock. Without the field
  * the form was sent before its scripts loaded or with JavaScript off: that is a real way to send it,
- * so such an enquiry is accepted. Only a stated time that is too short or is not a number fails.
+ * so such an enquiry is accepted here (the bot check has its own opinion, see the action). Only a stated time that is too short or is not a number fails.
  */
 export function parseSubmission(data: FormData): ParsedSubmission {
   const text = (name: ContactField) => cleanValue(name, field(data, name));
