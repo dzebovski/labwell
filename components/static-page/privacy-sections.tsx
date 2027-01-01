@@ -1,16 +1,17 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 
-import productStyles from "@/components/product-page/product-page.module.css";
+import shared from "@/components/ui/shared.module.css";
+import { telHref } from "@/lib/phone";
 import type { PrivacyBlock, PrivacyPageContent } from "@/lib/site-content/schema-static-pages";
 
-import styles from "./static-page.module.css";
+import styles from "./privacy-sections.module.css";
 
 type Contact = { email?: string; phone?: string; address: string };
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
 function Block({ block, contact, labels }: { block: PrivacyBlock; contact: Contact; labels: PrivacyPageContent["contactLabels"] }) {
-  if (typeof block === "string") return <p className={productStyles.contactText}>{block}</p>;
+  if (typeof block === "string") return <p className={shared.text}>{block}</p>;
   if ("list" in block) {
     return (
       <ul className={styles.privacyList}>
@@ -29,7 +30,7 @@ function Block({ block, contact, labels }: { block: PrivacyBlock; contact: Conta
       {contact.phone ? (
         <div>
           <dt>{labels.phone}</dt>
-          <dd><a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}><Phone size={16} aria-hidden="true" />{contact.phone}</a></dd>
+          <dd><a href={telHref(contact.phone)}><Phone size={16} aria-hidden="true" />{contact.phone}</a></dd>
         </div>
       ) : null}
       <div>
@@ -44,7 +45,7 @@ function Block({ block, contact, labels }: { block: PrivacyBlock; contact: Conta
 export function PrivacySections({ content, contact }: { content: PrivacyPageContent; contact: Contact }) {
   return (
     <div className={styles.privacy}>
-      <nav className={`${productStyles.card} ${styles.privacyToc}`} aria-labelledby="privacy-toc-title">
+      <nav className={`${shared.card} ${styles.privacyToc}`} aria-labelledby="privacy-toc-title">
         <p id="privacy-toc-title" className={styles.privacyTocTitle}>{content.contentsTitle}</p>
         <ol>
           {content.sections.map((section, index) => (

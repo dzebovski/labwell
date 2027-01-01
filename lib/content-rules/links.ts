@@ -14,7 +14,7 @@ function idsIn(list: unknown, key: string, prefix = ""): string[] {
   return list.flatMap((item) => (isRecord(item) && typeof item[key] === "string" ? [prefix + item[key]] : []));
 }
 
-/** Sections of a page that can be linked: the ids its components render (components/product-page, static-page). */
+/** Sections of a page that can be linked: the ids its components render (`id` of a section in components/). */
 export function sectionsOf(files: readonly ContentFile[]): Set<string> {
   const sections = new Set<string>();
   for (const { kind, data } of files) {

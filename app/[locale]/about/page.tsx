@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { crumbLabels } from "@/components/patterns/crumb-labels";
+import { crumbLabels } from "@/lib/page-labels";
 import {
   AboutApproach,
   AboutAreas,
@@ -13,8 +13,8 @@ import {
 } from "@/components/static-page/about-sections";
 import { CallToAction } from "@/components/static-page/call-to-action";
 import { StaticPageHeading } from "@/components/static-page/static-page-heading";
-import { JsonLdScripts } from "@/components/product-page/blocks/json-ld";
-import productStyles from "@/components/product-page/product-page.module.css";
+import { JsonLdScripts } from "@/components/ui/json-ld";
+import shared from "@/components/ui/shared.module.css";
 import { getStaticTrail, trailCrumbs } from "@/lib/breadcrumbs";
 import { getCategory } from "@/lib/catalog";
 import { isLocale } from "@/i18n/config";
@@ -47,7 +47,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
   });
 
   return (
-    <main className={productStyles.page}>
+    <main className={shared.page}>
       <JsonLdScripts data={buildPageJsonLd({
         siteUrl: SITE_URL,
         locale,

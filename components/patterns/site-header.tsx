@@ -6,14 +6,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useCallback, useEffect, useId, useRef, useState, type FocusEvent } from "react";
 
-import { LanguageMenu, LanguageOptions, type LanguageSwitcherProps } from "@/components/language-switcher";
-import styles from "@/components/labwell-ui.module.css";
+import { LanguageMenu, LanguageOptions, type LanguageSwitcherProps } from "@/components/patterns/language-switcher";
 import { MegaPanel, type MegaMenuLabels } from "@/components/patterns/mega-menu";
 import { MobileMenu, type MobileMenuLabels } from "@/components/patterns/mobile-menu";
 import { SiteSearch, type SiteSearchLabels } from "@/components/patterns/site-search";
-import { IconButton, LabLink } from "@/components/ui/primitives";
+import { IconButton } from "@/components/ui/button";
+import { LabLink } from "@/components/ui/lab-link";
 import type { Locale } from "@/i18n/config";
 import type { HeaderNavigationItem } from "@/lib/site-navigation";
+
+import styles from "./site-header.module.css";
 
 type MegaItem = Extract<HeaderNavigationItem, { type: "mega" }>;
 

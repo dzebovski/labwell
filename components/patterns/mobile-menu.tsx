@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
-import { IconButton } from "@/components/ui/primitives";
+import { IconButton } from "@/components/ui/button";
 import type { HeaderNavigationItem, NavigationPage } from "@/lib/site-navigation";
 import type { MegaMenuLabels } from "./mega-menu";
 import styles from "./mobile-menu.module.css";

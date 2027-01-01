@@ -1,39 +1,31 @@
 import { MessageSquare } from "lucide-react";
 import Link from "next/link";
 
-import { Breadcrumbs, type CrumbLabels } from "@/components/patterns/breadcrumbs";
-import { Contact } from "@/components/product-page/blocks/contact";
-import { Faq } from "@/components/product-page/blocks/faq";
-import { JsonLdScripts } from "@/components/product-page/blocks/json-ld";
-import { Labwell } from "@/components/product-page/blocks/labwell";
-import { keepModelNames, Section, SectionHead } from "@/components/product-page/blocks/shared";
-import type { ProductPageLabels } from "@/components/product-page/product-page";
-import productStyles from "@/components/product-page/product-page.module.css";
+import { Contact } from "@/components/blocks/contact";
+import { Faq } from "@/components/blocks/faq";
+import { Labwell } from "@/components/blocks/labwell";
+import { Breadcrumbs } from "@/components/patterns/breadcrumbs";
+import { BrandLogo } from "@/components/ui/brand-logo";
+import { JsonLdScripts } from "@/components/ui/json-ld";
+import { keepModelNames, Section, SectionHead } from "@/components/ui/section";
+import shared from "@/components/ui/shared.module.css";
 import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { pageLabels } from "@/lib/page-labels";
+import { SITE_URL } from "@/lib/site-config";
 import { gridColumns, type CardSection, type DirectionPageModel } from "@/lib/site-content/direction-model";
 import { buildDirectionJsonLd } from "@/lib/site-content/jsonld-directions";
-import { SITE_URL } from "@/lib/site-config";
 
-import { BannerView, BrandLogo, PageTile, WideCard, type CardLabels } from "./cards";
+import { BannerView, PageTile, WideCard, type CardLabels } from "./cards";
 import styles from "./direction-page.module.css";
 
-type DirectionPageLabels = CardLabels & {
-  consult: string;
+type ListLabels = CardLabels & {
   /** Heading of pages that have no section. */
   listDirection: string;
 };
 
-type Props = {
-  page: DirectionPageModel;
-  locale: Locale;
-  labels: DirectionPageLabels;
-  crumbs: CrumbLabels;
-  /** Labels of the contact form and the sections shared with the product pages. */
-  productLabels: ProductPageLabels;
-};
-
 /** One section of the direction: its heading and the cards of its pages. */
-function CardList({ section, showBrand, labels }: { section: CardSection; showBrand: boolean; labels: DirectionPageLabels }) {
+function CardList({ section, showBrand, labels }: { section: CardSection; showBrand: boolean; labels: ListLabels }) {
   const titleId = `direction-${section.id}-title`;
   return (
     <Section labelledBy={titleId}>
@@ -71,16 +63,20 @@ function CardList({ section, showBrand, labels }: { section: CardSection; showBr
   );
 }
 
-export function DirectionPage({ page, locale, labels, crumbs, productLabels }: Props) {
+/** The page of a clinical direction or of a brand: its products, groups and test menus as cards. */
+export async function DirectionPage({ page, locale }: { page: DirectionPageModel; locale: Locale }) {
+  const dictionary = await getDictionary(locale);
+  const texts = dictionary.directionPage;
+  const labels = pageLabels(dictionary);
   // With one brand its logo above the heading is enough.
   const showBrand = page.brands.length > 1;
   const jsonLd = buildDirectionJsonLd({ page, locale, siteUrl: SITE_URL });
 
   return (
-    <main className={productStyles.page}>
+    <main className={shared.page}>
       <JsonLdScripts data={jsonLd} />
-      <section className={`${productStyles.card} ${styles.hero}`} aria-labelledby="direction-title">
-        <Breadcrumbs trail={page.trail} labels={crumbs} />
+      <section className={styles.hero} aria-labelledby="direction-title">
+        <Breadcrumbs trail={page.trail} labels={labels.crumbs} />
         <div className={styles.heroGrid}>
           <div className={styles.heroCopy}>
             {page.brands.length ? (
@@ -97,18 +93,18 @@ export function DirectionPage({ page, locale, labels, crumbs, productLabels }: P
           </div>
           <Link href="#contact" className={styles.cta}>
             <MessageSquare size={18} aria-hidden="true" />
-            {labels.consult}
+            {texts.consult}
           </Link>
         </div>
       </section>
 
       {page.sections.map((section) => (
-        <CardList key={section.id} section={section} showBrand={showBrand} labels={labels} />
+        <CardList key={section.id} section={section} showBrand={showBrand} labels={texts} />
       ))}
 
       {page.faq ? <Faq faq={page.faq} /> : null}
       <Labwell labwell={page.labwell} />
-      <Contact contact={page.contact} labels={productLabels} />
+      <Contact contact={page.contact} labels={labels} />
     </main>
   );
 }

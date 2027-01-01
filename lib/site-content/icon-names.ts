@@ -3,7 +3,7 @@
  * lucide names: flask, layout-panel, message, plus-square). The schema checks
  * against this list at load time, so an unknown icon fails the build with the
  * file and the path instead of crashing later during prerender.
- * Components for these names live in `components/product-page/icons.tsx`
+ * Components for these names live in `components/static-page/content-icon.tsx`
  * (typed on this list, so the two cannot drift apart).
  */
 export const iconNames = [

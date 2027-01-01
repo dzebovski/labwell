@@ -1,0 +1,99 @@
+.specsCard {
+  padding: 0 var(--space-4);
+}
+
+.specsTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.specsTable th,
+.specsTable td {
+  padding: var(--space-4) 0;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.specsTable tr + tr {
+  border-top: 1px solid var(--color-border);
+}
+
+.specsTable th {
+  width: 52%;
+  padding-right: var(--space-3);
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+
+.specsTable td {
+  font-weight: 700;
+}
+
+.fullData {
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.fullDataSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 4rem;
+  padding: 0 var(--space-4);
+  color: var(--color-brand-700);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fullDataSummary:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.fullDataSummary::-webkit-details-marker {
+  display: none;
+}
+
+.fullData[open] > .fullDataSummary {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.fullData[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.chevron {
+  flex: none;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.fullDataBody {
+  padding: 0 var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .specsCard,
+  .fullDataBody,
+  .fullDataSummary {
+    padding-inline: var(--space-6);
+  }
+
+  .specsTable th,
+  .specsTable td {
+    font-size: 1.0625rem;
+  }
+
+  .specsTable th {
+    width: 58%;
+    padding-right: var(--space-6);
+  }
+}

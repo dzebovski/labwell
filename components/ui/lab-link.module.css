@@ -1,0 +1,17 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  color: var(--color-brand-700);
+  font-size: var(--text-body-size);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  color: var(--color-brand-700);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}

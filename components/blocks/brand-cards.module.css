@@ -1,0 +1,70 @@
+.brands {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brandCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  height: 100%;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.brandLogoBox img {
+  height: 2.25rem;
+}
+
+.brandBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.brandName {
+  margin: 0;
+  font-size: var(--text-h3-size);
+  font-weight: 700;
+  line-height: var(--text-h3-line);
+}
+
+.brandText {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  margin-top: auto;
+  color: var(--color-brand-700);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.brandLink:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 48rem) {
+  .brands {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .brandCard {
+    padding: var(--space-8);
+  }
+}

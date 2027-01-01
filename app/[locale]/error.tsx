@@ -3,9 +3,9 @@
 import { useParams } from "next/navigation";
 
 import { errorPhone, errorTexts } from "@/app/error-texts";
-import styles from "@/components/labwell-ui.module.css";
 import { StatusPage } from "@/components/patterns/status-page";
-import { Button, LabLink } from "@/components/ui/primitives";
+import { Button } from "@/components/ui/button";
+import { LabLink } from "@/components/ui/lab-link";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { withLocale } from "@/lib/locale-routing";
 
@@ -18,7 +18,7 @@ export default function ErrorPage({ retry }: { error: unknown; retry: () => void
   return (
     <StatusPage
       title={texts.title}
-      text={<>{texts.text} <a href={errorPhone.href} className={styles.link}>{errorPhone.label}</a></>}
+      text={<>{texts.text} <LabLink href={errorPhone.href}>{errorPhone.label}</LabLink></>}
     >
       <Button onClick={() => retry()}>{texts.retry}</Button>
       <LabLink href={withLocale(locale, "/")} variant="button-secondary">{texts.home}</LabLink>

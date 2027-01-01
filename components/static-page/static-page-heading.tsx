@@ -1,9 +1,9 @@
 import { Breadcrumbs, type CrumbLabels } from "@/components/patterns/breadcrumbs";
-import headingStyles from "@/components/labwell-ui.module.css";
-import productStyles from "@/components/product-page/product-page.module.css";
+import headingStyles from "@/components/patterns/page-heading.module.css";
+import shared from "@/components/ui/shared.module.css";
 import type { Trail } from "@/lib/breadcrumbs";
 
-import styles from "./static-page.module.css";
+import styles from "./static-page-heading.module.css";
 
 /** Same heading as PageHeading, inside the page's single main landmark. */
 export function StaticPageHeading({ trail, labels, title, lead, note }: {
@@ -18,7 +18,7 @@ export function StaticPageHeading({ trail, labels, title, lead, note }: {
     <section className={headingStyles.pageHeading} aria-labelledby="page-title">
       <Breadcrumbs trail={trail} labels={labels} />
       <h1 id="page-title" className={headingStyles.pageTitle}>{title}</h1>
-      <p className={`${productStyles.lead} ${styles.lead}`}>{lead}</p>
+      <p className={`${shared.lead} ${styles.lead}`}>{lead}</p>
       {note ? <p className={styles.headingNote}>{note}</p> : null}
     </section>
   );

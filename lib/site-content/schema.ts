@@ -13,7 +13,7 @@ export const text = z.string().trim().min(1);
 const icon = text.refine(isIconName, {
   error: (issue) =>
     `unknown icon "${String(issue.input)}". Allowed: ${iconNames.join(", ")}. ` +
-    "To add one, extend lib/site-content/icon-names.ts and components/product-page/icons.tsx.",
+    "To add one, extend lib/site-content/icon-names.ts and components/static-page/content-icon.tsx.",
 });
 export const link = z.strictObject({ label: text, href: text });
 

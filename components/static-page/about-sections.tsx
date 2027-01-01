@@ -3,13 +3,22 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight, Building2 } from "lucide-react";
 
-import { Section, SectionHead } from "@/components/product-page/blocks/shared";
-import { ContentIcon } from "@/components/product-page/icons";
-import productStyles from "@/components/product-page/product-page.module.css";
-import type { AboutPageContent } from "@/lib/site-content/schema-static-pages";
+import { Section, SectionHead } from "@/components/ui/section";
+import shared from "@/components/ui/shared.module.css";
+import type { IconName } from "@/lib/site-content/icon-names";
+import type { AboutPageContent, ServicePageId } from "@/lib/site-content/schema-static-pages";
 
-import { serviceIcons } from "./service-sections";
-import styles from "./static-page.module.css";
+import styles from "./about-sections.module.css";
+import { ContentIcon } from "./content-icon";
+
+/** Icons of the steps in "our approach", by the id of the service. */
+const approachIcons: Record<ServicePageId, IconName> = {
+  "solution-selection": "message",
+  supply: "truck",
+  "installation-training": "graduation-cap",
+  maintenance: "wrench",
+  "application-support": "flask",
+};
 
 type Area = AboutPageContent["areas"]["items"][number] & { href?: string };
 
@@ -34,12 +43,12 @@ export function AboutIntro({ intro, audience }: Pick<AboutPageContent, "intro" |
         <div className={styles.aboutProse}>
           <SectionHead id="intro-title" title={intro.title} />
           {intro.paragraphs.map((paragraph) => (
-            <p key={paragraph} className={productStyles.contactText}>{paragraph}</p>
+            <p key={paragraph} className={shared.text}>{paragraph}</p>
           ))}
         </div>
-        <aside className={`${productStyles.card} ${styles.aboutAside}`} aria-labelledby="audience-title">
-          <h3 id="audience-title" className={productStyles.h3}>{audience.title}</h3>
-          <p className={productStyles.contactText}>{audience.text}</p>
+        <aside className={`${shared.card} ${styles.aboutAside}`} aria-labelledby="audience-title">
+          <h3 id="audience-title" className={shared.h3}>{audience.title}</h3>
+          <p className={shared.text}>{audience.text}</p>
         </aside>
       </div>
     </Section>
@@ -50,7 +59,7 @@ export function AboutAreas({ areas, items }: { areas: AboutPageContent["areas"];
   return (
     <Section labelledBy="areas-title">
       <SectionHead id="areas-title" title={areas.title} />
-      <p className={`${productStyles.contactText} ${styles.aboutIntroText}`}>{areas.text}</p>
+      <p className={`${shared.text} ${styles.aboutIntroText}`}>{areas.text}</p>
       <ul className={styles.aboutAreas}>
         {items.map((item) => (
           <li key={item.id}>
@@ -82,12 +91,12 @@ export function AboutApproach({ approach, href }: { approach: AboutPageContent["
           </Link>
         }
       />
-      <ol className={productStyles.benefitGrid} style={{ "--cols": 3 } as CSSProperties}>
+      <ol className={shared.benefitGrid} style={{ "--cols": 3 } as CSSProperties}>
         {approach.items.map((item) => (
-          <li key={item.id} className={productStyles.benefit}>
-            <span className={styles.serviceIcon}><ContentIcon name={serviceIcons[item.id]} size={28} /></span>
-            <h3 className={productStyles.h3}>{item.title}</h3>
-            <p className={productStyles.contactText}>{item.text}</p>
+          <li key={item.id} className={shared.benefit}>
+            <span className={styles.approachIcon}><ContentIcon name={approachIcons[item.id]} size={28} /></span>
+            <h3 className={shared.h3}>{item.title}</h3>
+            <p className={shared.text}>{item.text}</p>
           </li>
         ))}
       </ol>
@@ -104,9 +113,9 @@ export function AboutTeamQuality({ team, quality }: Pick<AboutPageContent, "team
           { id: "team-title", ...team },
           { id: "quality-title", ...quality },
         ].map((block) => (
-          <div key={block.id} className={`${productStyles.card} ${styles.aboutPanel}`}>
-            <h2 id={block.id} className={productStyles.h2}>{block.title}</h2>
-            <p className={productStyles.contactText}>{block.text}</p>
+          <div key={block.id} className={`${shared.card} ${styles.aboutPanel}`}>
+            <h2 id={block.id} className={shared.h2}>{block.title}</h2>
+            <p className={shared.text}>{block.text}</p>
           </div>
         ))}
       </div>
@@ -118,11 +127,11 @@ export function AboutWhy({ why }: { why: AboutPageContent["why"] }) {
   return (
     <Section labelledBy="why-title">
       <SectionHead id="why-title" title={why.title} />
-      <ul className={productStyles.benefitGrid} style={{ "--cols": 3 } as CSSProperties}>
+      <ul className={shared.benefitGrid} style={{ "--cols": 3 } as CSSProperties}>
         {why.items.map((item) => (
-          <li key={item.title} className={productStyles.benefit}>
-            <h3 className={productStyles.h3}>{item.title}</h3>
-            <p className={productStyles.contactText}>{item.text}</p>
+          <li key={item.title} className={shared.benefit}>
+            <h3 className={shared.h3}>{item.title}</h3>
+            <p className={shared.text}>{item.text}</p>
           </li>
         ))}
       </ul>
@@ -138,7 +147,7 @@ export function AboutClients({ clients, placeholders = 6 }: { clients: AboutPage
   return (
     <Section labelledBy="clients-title">
       <SectionHead id="clients-title" title={clients.title} />
-      <p className={`${productStyles.contactText} ${styles.aboutIntroText}`}>{clients.text}</p>
+      <p className={`${shared.text} ${styles.aboutIntroText}`}>{clients.text}</p>
       <ul className={styles.aboutLogos} aria-hidden="true">
         {Array.from({ length: placeholders }, (_, index) => (
           <li key={index} className={styles.aboutLogo}>

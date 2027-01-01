@@ -1,6 +1,9 @@
-import { RouteTargetPage } from "@/components/patterns/route-target-page";
+import { notFound } from "next/navigation";
+
+import { DirectionPage } from "@/components/direction-page/direction-page";
 import { getRouteParams } from "@/lib/catalog";
-import { routeMetadata } from "@/lib/content-route";
+import { requireRouteTarget, routeMetadata } from "@/lib/content-route";
+import { getBrandPageModel } from "@/lib/site-content/directions";
 
 type Props = { params: Promise<{ locale: string; brandSlug: string }> };
 
@@ -16,6 +19,9 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function BrandOverviewPage({ params }: Props) {
-  const { locale, brandSlug } = await params;
-  return <RouteTargetPage locale={locale} path={`/brands/${brandSlug}`} />;
+  const { locale: localeSegment, brandSlug } = await params;
+  const { locale, target } = requireRouteTarget(localeSegment, `/brands/${brandSlug}`);
+  if (target.type !== "page") notFound();
+
+  return <DirectionPage page={await getBrandPageModel(target.page, locale)} locale={locale} />;
 }

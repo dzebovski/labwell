@@ -10,6 +10,7 @@ import { company } from "../../content/company.ts";
 import type { LocalizedText } from "../../content/define.ts";
 import { categories } from "../catalog.ts";
 import { withLocale } from "../locale-routing.ts";
+import { phoneDigits } from "../phone.ts";
 import { publishable } from "./placeholders.ts";
 
 type Locale = "uk" | "en";
@@ -42,7 +43,7 @@ const catalogName: LocalizedText = { uk: "Продукція Snibe і Bio-Rad", 
  * The brands are not in `brand`: schema.org means the brands an organization maintains, and LabWell distributes them.
  */
 function organizationNode(siteUrl: string, locale: Locale, contact: CompanyContact): JsonLdNode {
-  const telephone = publishable(contact.phone)?.replace(/[^\d+]/g, "");
+  const phone = publishable(contact.phone);
   const email = publishable(contact.email);
   const postal = company.postalAddress;
 
@@ -57,7 +58,7 @@ function organizationNode(siteUrl: string, locale: Locale, contact: CompanyConta
     url: `${siteUrl}/uk`,
     logo: `${siteUrl}${company.logo.src}`,
     description: company.description[locale],
-    ...(telephone ? { telephone } : {}),
+    ...(phone ? { telephone: phoneDigits(phone) } : {}),
     ...(email ? { email } : {}),
     address: {
       "@type": "PostalAddress",

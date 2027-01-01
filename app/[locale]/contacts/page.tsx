@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Mail, Phone } from "lucide-react";
 
-import { crumbLabels } from "@/components/patterns/crumb-labels";
+import { Contact } from "@/components/blocks/contact";
+import { ContactDetails } from "@/components/static-page/contact-details";
 import { StaticPageHeading } from "@/components/static-page/static-page-heading";
-import styles from "@/components/static-page/static-page.module.css";
-import { Contact } from "@/components/product-page/blocks/contact";
-import { JsonLdScripts } from "@/components/product-page/blocks/json-ld";
-import { Section, SectionHead } from "@/components/product-page/blocks/shared";
-import productStyles from "@/components/product-page/product-page.module.css";
-import { company } from "@/content/company";
+import { JsonLdScripts } from "@/components/ui/json-ld";
+import shared from "@/components/ui/shared.module.css";
 import { getStaticTrail, trailCrumbs } from "@/lib/breadcrumbs";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -19,6 +15,7 @@ import { buildContact } from "@/lib/site-content/model";
 import { publishable } from "@/lib/site-content/placeholders";
 import { buildPageJsonLd } from "@/lib/site-content/jsonld";
 import { organizationId } from "@/lib/site-content/jsonld-site";
+import { crumbLabels } from "@/lib/page-labels";
 import { SITE_URL } from "@/lib/site-config";
 
 type ContactsPageProps = { params: Promise<{ locale: string }> };
@@ -35,16 +32,14 @@ export default async function ContactsPage({ params }: ContactsPageProps) {
   if (!isLocale(locale)) notFound();
   const dictionary = await getDictionary(locale);
   const content = loadContactsPageAllLocales()[locale === "uk" ? 0 : 1];
-  const shared = loadShared(locale);
-  const phone = publishable(shared.contact.phone);
-  const email = publishable(shared.contact.email);
+  const common = loadShared(locale);
   const trail = getStaticTrail(dictionary.pages.contacts, locale);
-  const contact = buildContact({ show: true, h2: content.contact.title, text: content.contact.text }, shared)!;
+  const contact = buildContact({ show: true, h2: content.contact.title, text: content.contact.text }, common)!;
   // Details above already display the public contacts; the form panel contains only its copy.
   const formContact = { ...contact, phone: undefined, email: undefined };
 
   return (
-    <main className={productStyles.page}>
+    <main className={shared.page}>
       <JsonLdScripts data={buildPageJsonLd({
         siteUrl: SITE_URL,
         locale,
@@ -56,38 +51,13 @@ export default async function ContactsPage({ params }: ContactsPageProps) {
         mainEntity: { "@id": organizationId(SITE_URL) },
       })} />
       <StaticPageHeading trail={trail} labels={crumbLabels(dictionary)} title={content.h1} lead={content.lead} />
-      <Section labelledBy="details-title">
-        <SectionHead id="details-title" title={content.details.title} />
-        <dl className={`${productStyles.card} ${styles.details}`}>
-          {phone ? (
-            <div>
-              <dt>{content.details.phoneLabel}</dt>
-              <dd>
-                <a className={productStyles.contactLink} href={`tel:${phone.replace(/[^\d+]/g, "")}`}>
-                  <Phone size={18} aria-hidden="true" />{phone}
-                </a>
-              </dd>
-            </div>
-          ) : null}
-          <div>
-            <dt>{content.details.addressLabel}</dt>
-            <dd>
-              <strong>{company.legalName[locale]}</strong>
-              <address className={styles.address}>{company.address[locale]}</address>
-            </dd>
-          </div>
-          {email ? (
-            <div>
-              <dt>{dictionary.productPage.email}</dt>
-              <dd>
-                <a className={productStyles.contactLink} href={`mailto:${email}`}>
-                  <Mail size={18} aria-hidden="true" />{email}
-                </a>
-              </dd>
-            </div>
-          ) : null}
-        </dl>
-      </Section>
+      <ContactDetails
+        locale={locale}
+        details={content.details}
+        phone={publishable(common.contact.phone)}
+        email={publishable(common.contact.email)}
+        emailLabel={dictionary.productPage.email}
+      />
       <Contact contact={formContact} labels={dictionary.productPage} />
     </main>
   );

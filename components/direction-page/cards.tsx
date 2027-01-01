@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChartLine } from "lucide-react";
 
-import { PhotoNeeded } from "@/components/patterns/photo-needed";
-import type { BannerCard, CardBrand, Fact, PageCard } from "@/lib/site-content/direction-model";
+import { BrandLogo } from "@/components/ui/brand-logo";
+import { PhotoNeeded } from "@/components/ui/photo-needed";
+import type { BannerCard, Fact, PageCard } from "@/lib/site-content/direction-model";
 
-import styles from "./direction-page.module.css";
+import styles from "./cards.module.css";
 
 export type CardLabels = {
   details: string;
@@ -14,14 +15,6 @@ export type CardLabels = {
 };
 
 const PHOTO_SIZES = "(min-width: 80rem) 300px, (min-width: 48rem) 45vw, 96px";
-
-export function BrandLogo({ brand }: { brand: CardBrand }) {
-  return brand.logo ? (
-    <Image src={brand.logo.src} alt={brand.name} width={brand.logo.width} height={brand.logo.height} className={styles.cardLogo} />
-  ) : (
-    <strong className={styles.cardBrandName}>{brand.name}</strong>
-  );
-}
 
 /** Photo of a card, or a frame that names the photo to find. */
 function Media({ photo, name, className }: { photo?: string; name: string; className: string }) {
