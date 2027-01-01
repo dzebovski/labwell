@@ -9,7 +9,7 @@ import { LabLink } from "@/components/ui/primitives";
  * The field is uncontrolled, so setting its value is enough. The user's own text is never
  * overwritten: only an empty field, the form's default prefill, or our previous prefill is replaced.
  */
-export function prefillContactMessage(text: string) {
+function prefillContactMessage(text: string) {
   const field = document.querySelector<HTMLTextAreaElement>('#contact textarea[name="message"]');
   if (!field) return;
   // After a failed submission without JavaScript the default value is the user's own text (`data-typed`).

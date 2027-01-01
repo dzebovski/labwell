@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 
 import { crumbLabels } from "@/components/patterns/crumb-labels";
 import {
@@ -12,12 +11,10 @@ import {
   AboutTeamQuality,
   AboutWhy,
 } from "@/components/static-page/about-sections";
+import { CallToAction } from "@/components/static-page/call-to-action";
 import { StaticPageHeading } from "@/components/static-page/static-page-heading";
-import styles from "@/components/static-page/static-page.module.css";
 import { JsonLdScripts } from "@/components/product-page/blocks/json-ld";
-import { Section } from "@/components/product-page/blocks/shared";
 import productStyles from "@/components/product-page/product-page.module.css";
-import { buttonClassName } from "@/components/ui/primitives";
 import { getStaticTrail, trailCrumbs } from "@/lib/breadcrumbs";
 import { getCategory } from "@/lib/catalog";
 import { isLocale } from "@/i18n/config";
@@ -69,17 +66,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
       <AboutTeamQuality team={content.team} quality={content.quality} />
       <AboutWhy why={content.why} />
       <AboutClients clients={content.clients} />
-      <Section id="contact" labelledBy="contact-title">
-        <div className={`${productStyles.card} ${styles.callToAction}`}>
-          <div className={styles.callToActionCopy}>
-            <h2 id="contact-title" className={productStyles.h2}>{content.contact.title}</h2>
-            <p className={productStyles.contactText}>{content.contact.text}</p>
-          </div>
-          <Link href={withLocale(locale, content.contact.link.href)} className={buttonClassName({ size: "lg" })}>
-            {content.contact.link.label}
-          </Link>
-        </div>
-      </Section>
+      <CallToAction contact={content.contact} locale={locale} />
     </main>
   );
 }

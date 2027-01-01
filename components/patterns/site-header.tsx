@@ -15,33 +15,23 @@ import { IconButton, LabLink } from "@/components/ui/primitives";
 import type { Locale } from "@/i18n/config";
 import type { HeaderNavigationItem } from "@/lib/site-navigation";
 
-export type HeaderNavItem = HeaderNavigationItem;
-
 type MegaItem = Extract<HeaderNavigationItem, { type: "mega" }>;
 
-export type SiteHeaderProps = {
-  navItems: HeaderNavItem[];
-  search?: { locale: Locale; labels: SiteSearchLabels };
-  cta?: { label: string; href: string };
+type SiteHeaderProps = {
+  navItems: HeaderNavigationItem[];
+  search: { locale: Locale; labels: SiteSearchLabels };
+  cta: { label: string; href: string };
   megaMenu: MegaMenuLabels;
   mobileMenu: MobileMenuLabels;
-  homeHref?: string;
-  languageSwitcher?: LanguageSwitcherProps;
-  accessibility?: {
+  homeHref: string;
+  languageSwitcher: LanguageSwitcherProps;
+  accessibility: {
     home: string;
     primaryNavigation: string;
     mobileNavigation: string;
     openMenu: string;
     closeMenu: string;
   };
-};
-
-const defaultAccessibility = {
-  home: "LabWell — головна",
-  primaryNavigation: "Основна навігація",
-  mobileNavigation: "Мобільна навігація",
-  openMenu: "Відкрити меню",
-  closeMenu: "Закрити меню",
 };
 
 function isCurrentPath(pathname: string, href: string) {
@@ -54,9 +44,9 @@ export function SiteHeader({
   cta,
   megaMenu,
   mobileMenu,
-  homeHref = "/",
+  homeHref,
   languageSwitcher,
-  accessibility = defaultAccessibility,
+  accessibility,
 }: SiteHeaderProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -194,7 +184,7 @@ export function SiteHeader({
                     item={activeItem}
                     id={`${panelId}-${activeItem.id}`}
                     labels={megaMenu}
-                    contactHref={cta?.href ?? "/contacts"}
+                    contactHref={cta.href}
                     pathname={pathname}
                     onNavigate={closeNavigation}
                   />
@@ -205,21 +195,15 @@ export function SiteHeader({
         </nav>
 
         <div className={styles.headerActions}>
-          {search ? (
-            <IconButton ref={searchButtonRef} label={search.labels.title} aria-haspopup="dialog" onClick={openSearch}>
-              <Search size={20} aria-hidden="true" />
-            </IconButton>
-          ) : null}
-          {languageSwitcher ? (
-            <div className={`${styles.headerWide} ${styles.headerLanguage}`}>
-              <LanguageMenu {...languageSwitcher} />
-            </div>
-          ) : null}
-          {cta ? (
-            <div className={styles.headerWide}>
-              <LabLink href={cta.href} variant="button-primary" className={styles.headerCta}>{cta.label}</LabLink>
-            </div>
-          ) : null}
+          <IconButton ref={searchButtonRef} label={search.labels.title} aria-haspopup="dialog" onClick={openSearch}>
+            <Search size={20} aria-hidden="true" />
+          </IconButton>
+          <div className={`${styles.headerWide} ${styles.headerLanguage}`}>
+            <LanguageMenu {...languageSwitcher} />
+          </div>
+          <div className={styles.headerWide}>
+            <LabLink href={cta.href} variant="button-primary" className={styles.headerCta}>{cta.label}</LabLink>
+          </div>
           <IconButton ref={menuButtonRef} label={isOpen ? accessibility.closeMenu : accessibility.openMenu} aria-expanded={isOpen} className={styles.headerMenuButton} onClick={() => setIsOpen((open) => !open)}>
             {isOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
           </IconButton>
@@ -233,15 +217,15 @@ export function SiteHeader({
           labels={{ mobile: mobileMenu, mega: megaMenu }}
           menuLabel={accessibility.mobileNavigation}
           closeLabel={accessibility.closeMenu}
-          contact={cta ? { label: mobileMenu.contact, href: cta.href } : undefined}
+          contact={{ label: mobileMenu.contact, href: cta.href }}
           home={{ label: accessibility.home, href: homeHref }}
-          search={search ? { label: search.labels.title, onOpen: openSearch } : undefined}
-          language={languageSwitcher ? <LanguageOptions {...languageSwitcher} /> : undefined}
+          search={{ label: search.labels.title, onOpen: openSearch }}
+          language={<LanguageOptions {...languageSwitcher} />}
           onClose={closeMobileMenu}
           onNavigate={closeNavigation}
         />
       ) : null}
-      {search ? <SiteSearch {...search} open={searchOpen} onClose={() => setSearchOpen(false)} /> : null}
+      <SiteSearch {...search} open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
 }

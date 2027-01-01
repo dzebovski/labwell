@@ -9,6 +9,7 @@ import type { GroupItemModel, GroupPageModel } from "@/lib/site-content/group-mo
 
 import styles from "../product-page.module.css";
 import t from "../templates.module.css";
+import { EyebrowHead } from "./eyebrow-head";
 import { HeroShell } from "./hero";
 import { OrderTable } from "./items-table";
 import { Photo } from "./photo";
@@ -98,14 +99,7 @@ export function GroupSections({ sections }: { sections: NonNullable<GroupPageMod
   const showPhotos = sections.items.filter((item) => item.imageSrc).length * 2 > sections.items.length;
   return (
     <Section id="lines" labelledBy="lines-title">
-      <div className={t.head}>
-        <div className={t.headCopy}>
-          {sections.eyebrow ? <span className={styles.eyebrow}>{sections.eyebrow}</span> : null}
-          <h2 id="lines-title" className={styles.h2}>
-            {keepModelNames(sections.h2)}
-          </h2>
-        </div>
-      </div>
+      <EyebrowHead id="lines-title" eyebrow={sections.eyebrow} title={keepModelNames(sections.h2)} />
       <ul className={t.sectionGrid} style={{ "--count": sectionColumns(sections.items.length) } as CSSProperties}>
         {sections.items.map((item) => (
           <li key={item.anchor}>
@@ -123,7 +117,7 @@ export function GroupSections({ sections }: { sections: NonNullable<GroupPageMod
                   <ArrowDown size={18} aria-hidden="true" />
                 </span>
                 <span className={t.sectionText}>{item.text}</span>
-                {item.status ? <Badge tone="brand">{item.status}</Badge> : null}
+                {item.status ? <Badge>{item.status}</Badge> : null}
               </span>
             </Link>
           </li>
@@ -143,14 +137,7 @@ export function GroupItems({
 }) {
   return (
     <Section id="items" labelledBy="items-title">
-      <div className={t.head}>
-        <div className={t.headCopy}>
-          {items.eyebrow ? <span className={styles.eyebrow}>{items.eyebrow}</span> : null}
-          <h2 id="items-title" className={styles.h2}>
-            {keepModelNames(items.h2)}
-          </h2>
-        </div>
-      </div>
+      <EyebrowHead id="items-title" eyebrow={items.eyebrow} title={keepModelNames(items.h2)} />
       <div className={t.articles}>
         {items.items.map((item) => (
           <GroupItem key={item.anchor} item={item} labels={labels} />
@@ -183,7 +170,7 @@ function GroupItem({
       <div className={t.articleBody}>
         <div className={t.articleHead}>
           <span className={styles.eyebrow}>{item.eyebrow}</span>
-          {item.status ? <Badge tone="brand">{item.status}</Badge> : null}
+          {item.status ? <Badge>{item.status}</Badge> : null}
         </div>
         <h3 id={`${item.anchor}-title`} className={t.articleTitle}>
           {item.h3}

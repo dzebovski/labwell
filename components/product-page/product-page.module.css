@@ -1249,14 +1249,6 @@ a.relatedCard:hover .relatedTitle {
     align-items: center;
   }
 
-  .heroGrid[data-single] {
-    grid-template-columns: minmax(0, 54rem);
-  }
-
-  .heroGrid[data-align="end"] {
-    align-items: end;
-  }
-
   .split {
     grid-template-columns: minmax(0, 5fr) minmax(0, 10.3fr);
     gap: 3.5rem;

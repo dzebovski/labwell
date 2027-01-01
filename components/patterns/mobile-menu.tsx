@@ -112,9 +112,9 @@ export function MobileMenu({
   home: { label: string; href: string };
   closeLabel: string;
   menuLabel: string;
-  contact?: { label: string; href: string };
-  search?: { label: string; onOpen: () => void };
-  language?: ReactNode;
+  contact: { label: string; href: string };
+  search: { label: string; onOpen: () => void };
+  language: ReactNode;
   /** Close and give focus back to the burger. */
   onClose: () => void;
   /** A link was followed: close without moving focus. */
@@ -178,11 +178,9 @@ export function MobileMenu({
         <Link href={home.href} className={styles.logo} aria-label={home.label} onClick={onNavigate}>
           <Image src="/logo_LABWELL.png" alt="LabWell" width={180} height={40} />
         </Link>
-        {search ? (
-          <IconButton label={search.label} aria-haspopup="dialog" className={styles.tool} onClick={search.onOpen}>
-            <Search size={20} aria-hidden="true" />
-          </IconButton>
-        ) : null}
+        <IconButton label={search.label} aria-haspopup="dialog" className={styles.tool} onClick={search.onOpen}>
+          <Search size={20} aria-hidden="true" />
+        </IconButton>
         <IconButton ref={closeRef} label={closeLabel} className={styles.tool} onClick={onClose}>
           <X size={20} aria-hidden="true" />
         </IconButton>
@@ -254,18 +252,16 @@ export function MobileMenu({
                 </Link>
               ),
             )}
-            {language ? <div className={styles.language}>{language}</div> : null}
+            <div className={styles.language}>{language}</div>
           </>
         )}
       </nav>
 
-      {contact ? (
-        <div className={styles.footer}>
-          <Link href={contact.href} className={styles.cta} onClick={onNavigate}>
-            {contact.label}
-          </Link>
-        </div>
-      ) : null}
+      <div className={styles.footer}>
+        <Link href={contact.href} className={styles.cta} onClick={onNavigate}>
+          {contact.label}
+        </Link>
+      </div>
     </div>,
     document.body,
   );

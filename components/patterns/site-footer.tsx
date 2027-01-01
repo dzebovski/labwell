@@ -7,7 +7,7 @@ import { company } from "@/content/company";
 import type { Locale } from "@/i18n/config";
 import type { FooterModel } from "@/lib/site-footer";
 
-export type SiteFooterLabels = {
+type SiteFooterLabels = {
   navigation: string;
   /** "© {year} LabWell. …" */
   copyright: string;

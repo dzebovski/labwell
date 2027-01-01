@@ -21,7 +21,7 @@ type MegaItem = Extract<HeaderNavigationItem, { type: "mega" }>;
 type DirectionsItem = Extract<MegaItem, { panel: "directions" }>;
 type BrandsItem = Extract<MegaItem, { panel: "brands" }>;
 
-export type MegaPanelProps = {
+type MegaPanelProps = {
   item: MegaItem;
   id: string;
   labels: MegaMenuLabels;

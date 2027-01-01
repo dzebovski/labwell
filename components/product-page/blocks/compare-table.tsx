@@ -5,6 +5,7 @@ import type { CompareModel } from "@/lib/site-content/compare";
 
 import styles from "../product-page.module.css";
 import t from "../templates.module.css";
+import { EyebrowHead } from "./eyebrow-head";
 import { Photo } from "./photo";
 import { Section, TableCaption } from "./shared";
 
@@ -27,15 +28,12 @@ export function CompareTable({
   const titleId = `${id}-title`;
   return (
     <Section id={id} labelledBy={titleId}>
-      <div className={t.head}>
-        <div className={t.headCopy}>
-          {compare.eyebrow ? <span className={styles.eyebrow}>{compare.eyebrow}</span> : null}
-          <h2 id={titleId} className={styles.h2}>
-            {compare.h2}
-          </h2>
-        </div>
-        {compare.caption ? <span className={styles.caption}>{compare.caption}</span> : null}
-      </div>
+      <EyebrowHead
+        id={titleId}
+        eyebrow={compare.eyebrow}
+        title={compare.h2}
+        aside={compare.caption ? <span className={styles.caption}>{compare.caption}</span> : undefined}
+      />
 
       <div className={`${styles.card} ${t.compareCard}`}>
         <div className={t.compareScroll} role="region" aria-labelledby={titleId} tabIndex={0}>

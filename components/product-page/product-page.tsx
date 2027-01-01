@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/config";
-import { buildJsonLd, serializeJsonLd } from "@/lib/site-content/jsonld";
+import { buildJsonLd } from "@/lib/site-content/jsonld";
 import type { ProductPageModel } from "@/lib/site-content/model";
 import { SITE_URL } from "@/lib/site-config";
 
@@ -10,6 +10,7 @@ import { Documents } from "./blocks/documents";
 import { Faq } from "./blocks/faq";
 import { Hero } from "./blocks/hero";
 import { ItemsTable } from "./blocks/items-table";
+import { JsonLdScripts } from "./blocks/json-ld";
 import { Labwell } from "./blocks/labwell";
 import { Related } from "./blocks/related";
 import { Specs } from "./blocks/specs";
@@ -27,7 +28,6 @@ export type ProductPageLabels = {
   phone: string;
   email: string;
   documentBadge: string;
-  groupFilter: string;
   askPrefill: string;
   compareCorner: string;
   form: { required: string; phone: string; email: string; tooLong: string; sending: string; sent: string; failed: string; testMode: string };
@@ -43,17 +43,9 @@ export function ProductPage({
   locale: Locale;
   labels: ProductPageLabels;
 }) {
-  const jsonLd = buildJsonLd({ page, locale, siteUrl: SITE_URL });
-
   return (
     <main className={styles.page}>
-      {jsonLd.map((data) => (
-        <script
-          key={String(data["@type"])}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}
-        />
-      ))}
+      <JsonLdScripts data={buildJsonLd({ page, locale, siteUrl: SITE_URL })} />
       <Hero page={page} labels={labels} />
       {page.about ? <About about={page.about} /> : null}
       {page.specs ? <Specs specs={page.specs} labels={labels} /> : null}

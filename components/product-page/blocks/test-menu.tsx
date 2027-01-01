@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import type { MenuGroup } from "@/lib/site-content/test-search";
+import type { MenuGroup } from "@/lib/site-content/model";
 
 import t from "../test-menu-page.module.css";
 import { TestMenuIcon } from "./test-menu-icon";

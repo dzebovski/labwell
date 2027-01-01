@@ -36,9 +36,6 @@
     "mobileNavigation": "Mobile navigation",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "openSubmenu": "Open submenu",
-    "closeSubmenu": "Close submenu",
-    "closeMegaMenu": "Close navigation panel",
     "breadcrumbs": "Breadcrumbs"
   },
   "pages": {
@@ -61,7 +58,6 @@
     "phone": "Phone",
     "email": "Email",
     "documentBadge": "PDF",
-    "groupFilter": "Filter by group",
     "askPrefill": "Interested in {name}. ",
     "compareCorner": "Metric",
     "form": {
