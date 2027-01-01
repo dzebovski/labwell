@@ -1,0 +1,19 @@
+/* Services follow each other as rows: a thin line and less air than between sections. */
+section.service {
+  padding-block: var(--space-10);
+}
+
+.service + .service {
+  border-top: 1px solid var(--color-border);
+}
+
+.serviceText {
+  max-width: 45rem;
+}
+
+@media (min-width: 48rem) {
+  .serviceText {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+}

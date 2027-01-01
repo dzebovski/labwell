@@ -1,4 +1,5 @@
 import { isRedirectedPath } from "./legacy-redirects.ts";
+import { telHref } from "./phone.ts";
 import type { HeaderNavigationItem } from "./site-navigation.ts";
 import { publishable } from "./site-content/placeholders.ts";
 
@@ -70,7 +71,7 @@ export function buildFooter(
   const phone = publishable(contact.phone);
   const email = publishable(contact.email);
   const contacts: FooterContacts = {
-    ...(phone ? { phone: { label: phone, href: `tel:${phone.replace(/[^\d+]/g, "")}` } } : {}),
+    ...(phone ? { phone: { label: phone, href: telHref(phone) } } : {}),
     ...(email ? { email: { label: email, href: `mailto:${email}` } } : {}),
   };
 

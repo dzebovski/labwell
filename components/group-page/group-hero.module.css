@@ -1,0 +1,115 @@
+.chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.chipsLabel {
+  color: var(--color-text-secondary);
+  font-size: var(--text-small-size);
+  font-weight: 600;
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.chip svg {
+  color: var(--color-border-control);
+}
+
+.chip:hover {
+  color: var(--color-brand-700);
+  border-color: var(--color-brand-700);
+  box-shadow: var(--hover-frame);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 9.5rem;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  text-decoration: none;
+}
+
+.tile:hover {
+  border-color: var(--color-brand-700);
+  box-shadow: var(--hover-frame);
+}
+
+.tilePhoto {
+  position: relative;
+  width: 88%;
+  height: 6.25rem;
+}
+
+.tileName {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-brand-700);
+}
+
+.collage {
+  display: grid;
+  grid-template-columns: repeat(var(--count, 3), minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--space-2);
+  height: 12rem;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.collagePhoto {
+  position: relative;
+}
+
+@media (min-width: 64rem) {
+  .tile {
+    height: 10.625rem;
+  }
+
+  .tilePhoto {
+    height: 7.375rem;
+  }
+
+  .collage {
+    height: 21.25rem;
+  }
+}

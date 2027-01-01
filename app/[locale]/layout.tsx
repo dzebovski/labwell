@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { onest } from "@/app/fonts";
-import { JsonLdScripts } from "@/components/product-page/blocks/json-ld";
+import { JsonLdScripts } from "@/components/ui/json-ld";
 import { SiteFooter } from "@/components/patterns/site-footer";
 import { SiteHeader } from "@/components/patterns/site-header";
-import styles from "@/components/labwell-ui.module.css";
 import { company } from "@/content/company";
 import { defaultLocale, isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -18,6 +17,7 @@ import { buildFooter } from "@/lib/site-footer";
 import { buildHeaderNavigation } from "@/lib/site-navigation";
 
 import "../globals.css";
+import styles from "./layout.module.css";
 
 type LocaleLayoutProps = Readonly<{
   children: ReactNode;

@@ -1,0 +1,21 @@
+/* First Tab stop of every page; on the screen only while the keyboard focus is on it. */
+.skipLink {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--container-gutter);
+  z-index: 100;
+  padding: 0.625rem var(--space-4);
+  color: white;
+  background: var(--color-brand-700);
+  border-radius: var(--radius-control);
+  font-weight: var(--font-weight-semibold);
+}
+
+.skipLink:not(:focus-visible) {
+  transform: translateY(-300%);
+}
+
+.siteHeaderWrap {
+  position: relative;
+  z-index: 20;
+}

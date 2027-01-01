@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ListingPage } from "@/components/patterns/listing-page";
-import { JsonLdScripts } from "@/components/product-page/blocks/json-ld";
+import { JsonLdScripts } from "@/components/ui/json-ld";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getRootTrail, trailCrumbs } from "@/lib/breadcrumbs";

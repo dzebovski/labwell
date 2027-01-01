@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { crumbLabels } from "@/components/patterns/crumb-labels";
+import { crumbLabels } from "@/lib/page-labels";
 import { CallToAction } from "@/components/static-page/call-to-action";
 import { StaticPageHeading } from "@/components/static-page/static-page-heading";
 import { ServiceSections } from "@/components/static-page/service-sections";
-import { Faq } from "@/components/product-page/blocks/faq";
-import { JsonLdScripts } from "@/components/product-page/blocks/json-ld";
-import productStyles from "@/components/product-page/product-page.module.css";
+import { Faq } from "@/components/blocks/faq";
+import { JsonLdScripts } from "@/components/ui/json-ld";
+import shared from "@/components/ui/shared.module.css";
 import { getStaticTrail, trailCrumbs } from "@/lib/breadcrumbs";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -34,7 +34,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
   const faq = { h2: content.faq.title, items: content.faq.items.map((item) => ({ q: item.question, a: item.answer })) };
 
   return (
-    <main className={productStyles.page}>
+    <main className={shared.page}>
       <JsonLdScripts data={buildServicesJsonLd({ content, breadcrumbs: trailCrumbs(trail), locale, siteUrl: SITE_URL })} />
       <StaticPageHeading trail={trail} labels={crumbLabels(dictionary)} title={content.h1} lead={content.lead} />
       <ServiceSections items={content.services} />

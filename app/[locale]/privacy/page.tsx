@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { crumbLabels } from "@/components/patterns/crumb-labels";
-import { JsonLdScripts } from "@/components/product-page/blocks/json-ld";
-import productStyles from "@/components/product-page/product-page.module.css";
+import { crumbLabels } from "@/lib/page-labels";
+import { JsonLdScripts } from "@/components/ui/json-ld";
+import shared from "@/components/ui/shared.module.css";
 import { PrivacySections } from "@/components/static-page/privacy-sections";
 import { StaticPageHeading } from "@/components/static-page/static-page-heading";
 import { company } from "@/content/company";
@@ -30,11 +30,11 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
   if (!isLocale(locale)) notFound();
   const dictionary = await getDictionary(locale);
   const content = loadPrivacyPageAllLocales()[locale === "uk" ? 0 : 1];
-  const shared = loadShared(locale);
+  const { contact } = loadShared(locale);
   const trail = getStaticTrail(dictionary.pages.privacy, locale);
 
   return (
-    <main className={productStyles.page}>
+    <main className={shared.page}>
       <JsonLdScripts data={buildPageJsonLd({
         siteUrl: SITE_URL,
         locale,
@@ -47,8 +47,8 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
       <PrivacySections
         content={content}
         contact={{
-          email: publishable(shared.contact.email),
-          phone: publishable(shared.contact.phone),
+          email: publishable(contact.email),
+          phone: publishable(contact.phone),
           address: `${company.legalName[locale]}, ${company.address[locale]}`,
         }}
       />

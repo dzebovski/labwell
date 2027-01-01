@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type ComponentProps, type KeyboardEvent, type PointerEvent } from "react";
 
-import { PhotoNeeded } from "@/components/patterns/photo-needed";
+import { PhotoNeeded } from "@/components/ui/photo-needed";
 import type { HeaderNavigationItem, NavigationBrand, NavigationBrandPanel, NavigationPage } from "@/lib/site-navigation";
 import { hasWideMargins } from "@/lib/wide-margin-photos";
 import styles from "./mega-menu.module.css";

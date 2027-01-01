@@ -1,0 +1,40 @@
+.labwellList {
+  padding: 0 var(--space-4);
+  margin: 0;
+}
+
+.labwellItem {
+  display: grid;
+  gap: var(--space-1);
+  padding: 1.125rem 0;
+}
+
+.labwellItem + .labwellItem {
+  border-top: 1px solid var(--color-border);
+}
+
+.labwellItem dt {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.625rem;
+}
+
+.labwellItem dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 48rem) {
+  .labwellList {
+    padding-inline: var(--space-6);
+  }
+
+  .labwellItem {
+    grid-template-columns: 16.25rem minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .labwellItem dt {
+    font-size: 1.125rem;
+  }
+}

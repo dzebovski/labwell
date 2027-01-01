@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
-import { ClinicalPage } from "@/components/clinical-page/clinical-page";
-import { RouteTargetPage } from "@/components/patterns/route-target-page";
+import { ClinicalPage } from "@/components/hidden/clinical-page/clinical-page";
 import { isLocale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/dictionaries";
 import { getClinicalPage, getRouteParams } from "@/lib/catalog";
 import { hasClinicalContent, loadClinicalContent } from "@/lib/clinical-content";
 import { routeMetadata } from "@/lib/content-route";
@@ -33,15 +32,7 @@ export default async function ClinicalDetailPage({ params }: Props) {
   const { locale, directionSlug, slug } = await params;
   const path = `/clinical-directions/${directionSlug}/${slug}`;
   const registryPage = getClinicalPage(directionSlug, slug);
-  if (isLocale(locale) && registryPage?.kind === "clinical" && hasClinicalContent(slug)) {
-    const dictionary = await getDictionary(locale);
-    return (
-      <ClinicalPage
-        page={loadClinicalContent(slug, locale, path)}
-        locale={locale}
-        labels={{ ...dictionary.productPage, breadcrumbs: dictionary.accessibility.breadcrumbs }}
-      />
-    );
-  }
-  return <RouteTargetPage locale={locale} path={path} />;
+  if (!isLocale(locale) || registryPage?.kind !== "clinical" || !hasClinicalContent(slug)) notFound();
+
+  return <ClinicalPage page={loadClinicalContent(slug, locale, path)} locale={locale} />;
 }

@@ -1,7 +1,7 @@
 import { locale as getRootLocale } from "next/root-params";
 
 import { StatusPage } from "@/components/patterns/status-page";
-import { LabLink } from "@/components/ui/primitives";
+import { LabLink } from "@/components/ui/lab-link";
 import { defaultLocale, isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { withLocale } from "@/lib/locale-routing";

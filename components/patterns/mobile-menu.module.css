@@ -11,7 +11,7 @@
   overscroll-behavior: contain;
 }
 
-/* The full header starts here, see labwell-ui.module.css. */
+/* The full header starts here, see site-header.module.css. */
 @media (min-width: 77.5rem) {
   .layer {
     display: none;
@@ -39,11 +39,6 @@
   width: 8.75rem;
   height: auto;
   margin-left: -0.5625rem;
-}
-
-.tool {
-  width: var(--touch-target);
-  height: var(--touch-target);
 }
 
 .content {

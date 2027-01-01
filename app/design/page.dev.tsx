@@ -11,7 +11,10 @@ import {
 import ukDictionary from "@/i18n/dictionaries/uk.json";
 import { TokenGrid, type DesignToken } from "@/app/design/design-interactions";
 import { SiteHeader } from "@/components/patterns/site-header";
-import { Badge, Button, IconButton, LabLink, TextField } from "@/components/ui/primitives";
+import { Badge } from "@/components/ui/badge";
+import { Button, IconButton } from "@/components/ui/button";
+import { LabLink } from "@/components/ui/lab-link";
+import { TextField } from "@/components/ui/text-field";
 import type { HeaderNavigationItem } from "@/lib/site-navigation";
 
 import styles from "./design.module.css";

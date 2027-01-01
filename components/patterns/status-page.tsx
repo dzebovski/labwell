@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import styles from "@/components/labwell-ui.module.css";
+import styles from "./page-heading.module.css";
 
 /**
  * A page that only says what happened and where to go: the 404 and the error screen.

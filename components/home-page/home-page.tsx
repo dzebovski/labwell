@@ -2,36 +2,26 @@ import { ImageIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { BrandLogo } from "@/components/direction-page/cards";
-import { Contact } from "@/components/product-page/blocks/contact";
-import { Labwell } from "@/components/product-page/blocks/labwell";
-import { Section, SectionHead } from "@/components/product-page/blocks/shared";
-import type { ProductPageLabels } from "@/components/product-page/product-page";
-import productStyles from "@/components/product-page/product-page.module.css";
-import { buttonClassName } from "@/components/ui/primitives";
+import { BrandCards } from "@/components/blocks/brand-cards";
+import { Contact } from "@/components/blocks/contact";
+import { Labwell } from "@/components/blocks/labwell";
+import { BrandLogo } from "@/components/ui/brand-logo";
+import { buttonClassName } from "@/components/ui/button";
+import { Section, SectionHead } from "@/components/ui/section";
+import shared from "@/components/ui/shared.module.css";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { pageLabels } from "@/lib/page-labels";
 import type { HomeModel } from "@/lib/site-content/home-model";
 
-import { BrandCards } from "./brand-cards";
 import styles from "./home-page.module.css";
 
-type HomePageLabels = {
-  consult: string;
-  official: string;
-  brandsHeading: string;
-  heroPhotos: string;
-};
+export async function HomePage({ model, locale }: { model: HomeModel; locale: Locale }) {
+  const dictionary = await getDictionary(locale);
+  const texts = dictionary.homePage;
 
-export function HomePage({
-  model,
-  labels,
-  productLabels,
-}: {
-  model: HomeModel;
-  labels: HomePageLabels;
-  productLabels: ProductPageLabels;
-}) {
   return (
-    <main className={productStyles.page}>
+    <main className={shared.page}>
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={styles.heroCopy}>
           <h1 id="home-title" className={styles.h1}>
@@ -43,11 +33,11 @@ export function HomePage({
               {model.directions.linkLabel}
             </Link>
             <Link href="#contact" className={buttonClassName({ variant: "secondary", size: "lg" })}>
-              {labels.consult}
+              {texts.consult}
             </Link>
           </div>
           <div className={styles.official}>
-            <span className={styles.officialLabel}>{labels.official}</span>
+            <span className={styles.officialLabel}>{texts.official}</span>
             {model.brands.map((brand) => (
               <BrandLogo key={brand.id} brand={brand} />
             ))}
@@ -57,7 +47,7 @@ export function HomePage({
           className={styles.heroMedia}
           data-count={model.photos.length}
           role={model.photos.length ? undefined : "img"}
-          aria-label={model.photos.length ? undefined : labels.heroPhotos}
+          aria-label={model.photos.length ? undefined : texts.heroPhotos}
         >
           {model.photos.length ? (
             model.photos.map((photo, index) => (
@@ -104,12 +94,12 @@ export function HomePage({
       </Section>
 
       <Section labelledBy="home-brands-title">
-        <SectionHead id="home-brands-title" title={labels.brandsHeading} />
+        <SectionHead id="home-brands-title" title={texts.brandsHeading} />
         <BrandCards cards={model.brandCards} />
       </Section>
 
       <Labwell labwell={model.labwell} />
-      <Contact contact={model.contact} labels={productLabels} />
+      <Contact contact={model.contact} labels={pageLabels(dictionary)} />
     </main>
   );
 }

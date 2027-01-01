@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { BrandCards } from "@/components/home-page/brand-cards";
-import { crumbLabels } from "@/components/patterns/crumb-labels";
+import { BrandCards } from "@/components/blocks/brand-cards";
+import { crumbLabels } from "@/lib/page-labels";
 import { PageHeading } from "@/components/patterns/page-heading";
-import { JsonLdScripts } from "@/components/product-page/blocks/json-ld";
-import styles from "@/components/labwell-ui.module.css";
+import { JsonLdScripts } from "@/components/ui/json-ld";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getRootTrail, trailCrumbs } from "@/lib/breadcrumbs";
@@ -32,10 +31,10 @@ export default async function BrandsPage({ params }: Props) {
   const trail = getRootTrail("brands", locale);
 
   return (
-    <PageHeading trail={trail} crumbLabels={crumbLabels(dictionary)} title={dictionary.pages.brands}>
-      <div className={styles.listing}>
+    <>
+      <PageHeading trail={trail} crumbLabels={crumbLabels(dictionary)} title={dictionary.pages.brands}>
         <BrandCards cards={brandCards} heading="h2" />
-      </div>
+      </PageHeading>
       <JsonLdScripts data={buildCollectionJsonLd({
         siteUrl: SITE_URL,
         locale,
@@ -45,6 +44,6 @@ export default async function BrandsPage({ params }: Props) {
         breadcrumbs: trailCrumbs(trail),
         items: brandCards.map((card) => ({ name: card.brand.name, url: card.href })),
       })} />
-    </PageHeading>
+    </>
   );
 }

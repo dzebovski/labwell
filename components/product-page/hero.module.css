@@ -1,0 +1,10 @@
+.heroPhoto {
+  padding: var(--space-3);
+  object-fit: contain;
+}
+
+.heroPhoto[data-closer] {
+  padding: 0;
+  object-fit: cover;
+  object-position: 50% 34%;
+}

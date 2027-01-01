@@ -1,0 +1,32 @@
+.pageMain {
+  display: flex;
+  flex: 1;
+  width: min(100%, var(--container-max));
+  margin-inline: auto;
+  /* Same 1rem gap below the header as above it. */
+  padding: var(--space-4) var(--container-gutter) var(--section-bottom);
+}
+
+.pageHeading {
+  align-self: flex-start;
+  width: 100%;
+  padding-bottom: var(--section-bottom);
+}
+
+.listing {
+  display: grid;
+  gap: var(--section-bottom);
+  margin-top: var(--section-bottom);
+}
+
+.pageTitle {
+  max-width: 28ch;
+  margin: var(--section-gap) 0 0;
+  color: var(--color-text-primary);
+  font-size: var(--text-h1-size);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--text-h1-tracking);
+  line-height: var(--text-h1-line);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
