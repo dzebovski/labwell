@@ -7,12 +7,16 @@ import { ELAPSED_FIELD, HONEYPOT_FIELD, initialContactState } from "./contact-fo
 const person = { name: "Олена Тестова", phone: "+380671234567", email: "olena@lab.example", message: "Цікавить X8" };
 
 let resendAnswer: () => Response;
-const fetchMock = mock.method(globalThis, "fetch", async () => resendAnswer());
+let botAnswer: () => Response | Promise<Response>;
+const fetchMock = mock.method(globalThis, "fetch", async (url: unknown) =>
+  String(url).includes("/bot-protection/") ? botAnswer() : resendAnswer(),
+);
 const logs: string[] = [];
 mock.method(console, "warn", (line: string) => logs.push(line));
 mock.method(console, "error", (line: string) => logs.push(line));
 
 beforeEach(() => {
+  delete process.env.VERCEL;
   process.env.RESEND_API_KEY = "re_test";
   process.env.CONTACT_FORM_TO = "a@x.ua";
   resendAnswer = () => new Response("{}");
@@ -27,7 +31,7 @@ function submit(values: Record<string, string> = {}) {
   return submitContact(initialContactState, data);
 }
 
-const sentMails = () => fetchMock.mock.callCount();
+const sentMails = () => fetchMock.mock.calls.filter((call) => String(call.arguments[0]).includes("resend.com")).length;
 
 /** The only log line, checked to hold nothing the visitor typed. */
 function logLine() {
@@ -90,3 +94,49 @@ test("without the recipient the form says it is not configured", async () => {
   assert.equal(sentMails(), 0);
   assert.equal(logLine().reason, "no_CONTACT_FORM_TO");
 });
+
+/** What Vercel gives a running function: BotID reads the visitor's request and the project's token from here. */
+function onVercel() {
+  process.env.VERCEL = "1";
+  process.env.VERCEL_OIDC_TOKEN = "token";
+  (process.env as Record<string, string>).NODE_ENV = "production";
+  Object.assign(globalThis, {
+    [Symbol.for("@vercel/request-context")]: {
+      get: () => ({
+        url: "https://labwell.com.ua/uk/contacts",
+        headers: { host: "labwell.com.ua", "x-is-human": "{}" },
+        mutateResponseHeadersBeforeFlush: () => {},
+      }),
+    },
+  });
+}
+
+test("a person checked by BotID gets through", async () => {
+  onVercel();
+  botAnswer = () => Response.json({ isBot: false });
+  assert.deepEqual(await submit(), { status: "sent" });
+  assert.equal(sentMails(), 1);
+  assert.equal(logs.length, 0);
+});
+
+test("a bot sends nothing, is not told 'sent' and is logged", async () => {
+  onVercel();
+  botAnswer = () => Response.json({ isBot: true });
+  assert.deepEqual(await submit(), { status: "failed", values: person });
+  assert.equal(sentMails(), 0);
+  assert.equal(logLine().reason, "bot");
+});
+
+for (const [problem, answer] of [
+  ["is down", () => Promise.reject(new Error("network"))],
+  ["answers nonsense", () => Response.json({ error: "forbidden" }, { status: 403 })],
+  ["does not answer", () => new Promise<Response>(() => {})],
+] as const) {
+  test(`when BotID ${problem}, the enquiry is still sent and the problem is logged`, async () => {
+    onVercel();
+    botAnswer = answer;
+    assert.deepEqual(await submit(), { status: "sent" });
+    assert.equal(sentMails(), 1);
+    assert.equal(logLine().outcome, "bot_check_failed");
+  });
+}
