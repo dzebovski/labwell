@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 
-import { locales, type Locale } from "../i18n/config.ts";
+import { defaultLocale, locales, type Locale } from "../i18n/config.ts";
 import { getRouteParams } from "./catalog.ts";
 import { isRedirectedPath } from "./legacy-redirects.ts";
 import { withLocale } from "./locale-routing.ts";
+import { PUBLIC_ORIGIN } from "./site-config.ts";
 import { listGroupSlugs, listOverviewSlugs, listProductSlugs, listTestMenuSlugs } from "./site-content/load.ts";
 
 /** Public static pages that do not need their own generateStaticParams. */
@@ -15,27 +16,6 @@ const staticPaths = [
   "/about",
   "/contacts",
   "/privacy",
-] as const;
-
-/** Non-public routes that production crawlers must not visit. */
-export const servicePaths = ["/design"] as const;
-
-/**
- * AI crawlers and assistants that may read the site (plan, decision 9): training, search and
- * "user asked about this page" agents. A crawler that has its own group ignores the `*` group, so
- * the group below repeats the service-path rule.
- */
-export const aiCrawlers = [
-  "GPTBot",
-  "OAI-SearchBot",
-  "ChatGPT-User",
-  "ClaudeBot",
-  "Claude-User",
-  "Claude-SearchBot",
-  "PerplexityBot",
-  "Perplexity-User",
-  "Google-Extended",
-  "Applebot-Extended",
 ] as const;
 
 function joinRouteParams(
@@ -98,29 +78,29 @@ function localizedUrls(siteUrl: string, path: string): Record<Locale, string> {
   ) as Record<Locale, string>;
 }
 
-/** Build one sitemap entry per canonical locale URL, with reciprocal hreflang links. */
+/**
+ * Build one sitemap entry per canonical locale URL, with the same hreflang links as in the page itself.
+ * No `lastmod`: the site does not know when a page changed, and a build date would be false.
+ */
 export function buildSitemap(siteUrl: string): MetadataRoute.Sitemap {
   return listPublicPaths().flatMap((path) => {
-    const languages = localizedUrls(siteUrl, path);
+    const urls = localizedUrls(siteUrl, path);
+    const languages = { ...urls, "x-default": urls[defaultLocale] };
     return locales.map((locale) => ({
-      url: languages[locale],
+      url: urls[locale],
       alternates: { languages },
     }));
   });
 }
 
-/** Build crawl rules without reading process state, so preview/production behavior is testable. */
+/**
+ * Crawl rules: only the real domain is open. One group for everyone, because all AI crawlers are allowed by the
+ * owner's decision; a list of their names would only go out of date.
+ */
 export function buildRobots(siteUrl: string): MetadataRoute.Robots {
-  const origin = new URL(siteUrl).origin;
-  const isTestHosting = new URL(origin).hostname === "labwell.vercel.app";
-
+  const { origin } = new URL(siteUrl);
   return {
-    rules: isTestHosting
-      ? { userAgent: "*", disallow: "/" }
-      : [
-          { userAgent: "*", allow: "/", disallow: [...servicePaths] },
-          { userAgent: [...aiCrawlers], allow: "/", disallow: [...servicePaths] },
-        ],
+    rules: origin === PUBLIC_ORIGIN ? { userAgent: "*", allow: "/" } : { userAgent: "*", disallow: "/" },
     sitemap: absoluteUrl(origin, "/sitemap.xml"),
   };
 }
