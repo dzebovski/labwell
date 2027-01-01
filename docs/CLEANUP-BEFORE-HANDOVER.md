@@ -1,7 +1,7 @@
 # Прибирання перед фінальною збіркою і передачею клієнту
 
 Клієнт залишив п'ять клінічних напрямків. Решту сторінок **приховано, а не видалено**: файли лежать у репозиторії,
-сторінку можна повернути одним рядком. Коли клієнт затвердить сайт, усе з цього списку треба видалити.
+сторінку можна повернути. Коли клієнт затвердить сайт, усе з цього списку треба видалити.
 
 Мітка в коді — `ПРИХОВАНО: видалити після затвердження сайту`. Знайти всі місця:
 
@@ -11,12 +11,12 @@ grep -rn "ПРИХОВАНО" content lib app components
 
 ## Як повернути одну сторінку
 
-1. Видалити її рядок у [content/hidden.ts](../content/hidden.ts). Перезапустити `next dev`: переадресації читаються на старті.
-2. Сторінка сама з'явиться в меню, на сторінці напряму й бренду, у пошуку, sitemap і llms.txt, а старі адреси,
-   що вели на неї, знову вестимуть на неї.
-3. Якщо її напрям був прихований повністю (гемостаз, молекулярна діагностика, автоматизація, онкологія тощо),
-   він теж з'явиться в меню. Прибрати в нього `hidden: true` у [content/taxonomy.ts](../content/taxonomy.ts).
-4. Прибрати мітку з першого рядка `.ts`-файлу сторінки та рядок із таблиці нижче.
+Лише на прохання LabWell. Покроково: [CONTENT-GUIDE.md](CONTENT-GUIDE.md), розділ «Restore a hidden page». Одного видаленого рядка
+в [content/hidden.ts](../content/hidden.ts) не досить: тексти прихованих сторінок не вичитані за теперішніми правилами, і
+`npm run content:check` не пропустить їх, доки їх не виправлено. Що саме виправляти, показує `npm run content:check -- --hidden`.
+
+Сторінка сама з'явиться в меню, на сторінці напряму й бренду, у пошуку, sitemap і llms.txt, а старі адреси, що вели на неї,
+знову вестимуть на неї. Якщо її напрям був прихований повністю, він теж з'явиться в меню.
 
 Колишнє місце сторінки в меню записане коментарем у її `.ts`-файлі.
 
@@ -49,7 +49,7 @@ grep -rn "ПРИХОВАНО" content lib app components
 | Geenius | `content/products/geenius-system.ts`, `content/products/geenius-system/` | `geenius-system` |
 | PhD lx | `content/products/phd-lx-system.ts`, `content/products/phd-lx-system/` | `phd-lx-system` |
 | Живильні середовища | `content/products/culture-media.ts`, `content/groups/culture-media/` | `blood-agar-media` |
-| Програмне забезпечення Bio-Rad | `content/products/bio-rad-software.ts`, `content/groups/bio-rad-software/` | `ih-com` (спершу перевірити, що фото не використовує сторінка Unity) |
+| Програмне забезпечення Bio-Rad | `content/products/bio-rad-software.ts`, `content/groups/bio-rad-software/` | `ih-com` |
 
 ### Клінічні сторінки (8)
 
@@ -57,7 +57,7 @@ grep -rn "ПРИХОВАНО" content lib app components
 bioplex-2200-infection-panels, maglumi-infection-panel, systemic-autoimmune-tests, vasculitis, maglumi-cardiac-markers.
 Разом із ними стають непотрібними:
 
-- `components/clinical-page/`, `lib/clinical-content.ts` та його тест;
+- `components/hidden/clinical-page/`, `lib/clinical-content.ts` та його тест;
 - маршрут `app/[locale]/clinical-directions/[directionSlug]/[slug]/`;
 - `defineClinicalPage` у `content/define.ts`, `clinicalPages` у `content/index.ts`, вид `clinical` у `lib/catalog.ts`.
 
@@ -69,9 +69,8 @@ bioplex-2200-infection-panels, maglumi-infection-panel, systemic-autoimmune-test
 перед поверненням такої сторінки їй потрібен власний вміст. Разом із ними стають непотрібними:
 
 - маршрут `app/[locale]/brands/[brandSlug]/[topicSlug]/`;
-- `components/patterns/content-detail-page.tsx` (запасний шаблон, живі сторінки його не використовують) і його стилі
-  `contentDetail*` у `components/labwell-ui.module.css`;
-- поле `todoNote` у `content/define.ts`, `lib/catalog.ts` та у файлах `content/**/*.ts` (робочі нотатки, на сайті не показуються).
+- `components/hidden/content-detail-page.tsx` (запасний шаблон, живі сторінки його не використовують) і його `.module.css`;
+- тип `BrandTopicEntry` у `content/define.ts` з полем `seoTitle`.
 
 ### Старі напрями й код
 
@@ -79,8 +78,9 @@ bioplex-2200-infection-panels, maglumi-infection-panel, systemic-autoimmune-test
 - Тексти старого каталогу `content/directions/`: `equipment`, `clia`, `hba1c`, `blood-group`, `qc-software`, `qc`, `software`
   (список `retiredDirectionIds` у `lib/site-content/schema-directions.ts`) та прихованих напрямів `hemostasis`, `molecular`,
   `automation`, `autoimmune-infectious`, `reagents`.
-- `components/direction-page/brand-filter.tsx`: фільтр за брендом більше не використовується. Разом із ним — стилі
-  `filter`, `filterLabel`, `chip` у `components/direction-page/direction-page.module.css`.
+- `components/hidden/brand-filter.tsx` і його `.module.css`: фільтр за брендом більше не використовується.
+- `components/hidden/overview-page/`: шаблон огляду серії, його має лише прихована `/products/maglumi`. Разом із ним — гілка
+  `overview` у `app/[locale]/products/[slug]/page.tsx`. Коли в `components/hidden/` нічого не лишиться, папку видалити.
 - `content/hidden.ts` і перевірки `isHiddenPath` / `pointsToHidden`, коли список стане порожнім.
 - `retiredListings` у `lib/legacy-redirects.ts` **залишити**: це старі адреси каталогу. Після затвердження зробити
   переадресації постійними (`permanent: true`).
@@ -98,9 +98,10 @@ bioplex-2200-infection-panels, maglumi-infection-panel, systemic-autoimmune-test
 - **Назви центрифуги й інкубатора**: у Bio-Rad — ID-Centrifuge та ID-Incubator, у клієнта — IH-. На сайті написання Bio-Rad;
   LabWell має підтвердити.
 - **Рамки «Потрібне фото: …»** на сайті тимчасові. Коли фото є, рамка зникає сама. Перед передачею перевірити, що їх не лишилось,
-  і прибрати `components/patterns/photo-needed.tsx` (або сховати картинку, якщо фото так і немає).
-- **Немає фото** (`public/products/{назва}/main.webp`): `d-10`, `ih-500-next-system`, `saxo-id-reader-ii`, `d-10-reagent-packs`,
-  `external-quality-control`, а також фото категорій реагентів і програм Unity.
+  і прибрати `components/ui/photo-needed.tsx` (або сховати картинку, якщо фото так і немає).
+- **Немає фото** (`public/products/{назва}/main.webp`): повний список — записи `photo` у
+  [lib/content-rules/known-issues.ts](../lib/content-rules/known-issues.ts). Там само решта відомих проблем, що чекають на
+  відповідь LabWell: фасування, дві назви одного товару, англійські одиниці. Перед передачею список має бути порожнім.
 - **Зірочка `*` перед назвами тестів** у меню тестів Snibe: виробник так позначає частину позицій, пояснення на сайті немає.
   LabWell має сказати, що вона означає для України, або прибираємо.
 - **Фото на картці «Імуногематологія»** на головній — центрифуга ID-Centrifuge L, бо фото IH-500 NEXT немає.
