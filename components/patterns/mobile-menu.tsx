@@ -237,7 +237,7 @@ export function MobileMenu({
           <>
             {navItems.map((item) =>
               item.type === "mega" ? (
-                <button key={item.id} type="button" data-row={item.id} className={styles.bigRow} data-current={isCurrent(item.href) ? "true" : undefined} onClick={() => goTo([item.id])}>
+                <button key={item.id} type="button" data-row={item.id} className={styles.bigRow} data-current={isCurrent(item.href) ? "true" : undefined} aria-current={isCurrent(item.href) ? "true" : undefined} onClick={() => goTo([item.id])}>
                   {item.label}
                   <ChevronRight size={20} aria-hidden="true" />
                 </button>
@@ -247,7 +247,7 @@ export function MobileMenu({
                   href={item.href}
                   className={styles.bigRow}
                   data-current={isCurrent(item.href) ? "true" : undefined}
-                  aria-current={pathname === item.href ? "page" : undefined}
+                  aria-current={pathname === item.href ? "page" : isCurrent(item.href) ? "true" : undefined}
                   onClick={onNavigate}
                 >
                   {item.label}

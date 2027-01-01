@@ -3,7 +3,7 @@ import { ExternalLink, FileText } from "lucide-react";
 import type { ProductPageModel } from "@/lib/site-content/model";
 
 import styles from "../product-page.module.css";
-import { Section, SectionHead } from "./shared";
+import { isLatin, Section, SectionHead } from "./shared";
 
 export function Documents({
   documents,
@@ -23,7 +23,8 @@ export function Documents({
                 {/\.pdf($|\?)/i.test(doc.href) ? labels.documentBadge : <FileText size={18} />}
               </span>
               <span className={styles.docBody}>
-                <span className={styles.docTitle}>{doc.title}</span>
+                {/* A brochure keeps its original title, so the whole of it is a phrase. */}
+                <span className={styles.docTitle} lang={isLatin(doc.title) ? "en" : undefined}>{doc.title}</span>
                 {doc.meta ? <span className={styles.docMeta}>{doc.meta}</span> : null}
               </span>
               <ExternalLink className={styles.docIcon} size={18} aria-hidden="true" />

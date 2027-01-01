@@ -111,6 +111,10 @@
   list-style: none;
 }
 
+.directions {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .direction {
   display: flex;
   align-items: center;
@@ -152,6 +156,14 @@
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.625rem;
+}
+
+/* "Immunohematology" is wider than its place on the smallest phones: the word breaks, the page does not scroll. */
+@media (max-width: 23.99rem) {
+  .directionTitle {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
 }
 
 .direction:hover .directionTitle {

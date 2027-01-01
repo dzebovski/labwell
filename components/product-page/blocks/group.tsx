@@ -39,8 +39,8 @@ export function GroupHero({
       extra={
         hero.chips ? (
           <div className={t.chips}>
-            {hero.chips.label ? <span className={t.chipsLabel}>{hero.chips.label}</span> : null}
-            <ul className={t.chipList}>
+            {hero.chips.label ? <span id="chips-label" className={t.chipsLabel}>{hero.chips.label}</span> : null}
+            <ul className={t.chipList} aria-labelledby={hero.chips.label ? "chips-label" : undefined}>
               {hero.chips.items.map((chip) => (
                 <li key={chip.href}>
                   <Link href={chip.href} className={t.chip}>
@@ -60,7 +60,7 @@ export function GroupHero({
               <li key={tile.href}>
                 <Link href={tile.href} className={t.tile}>
                   <span className={t.tilePhoto}>
-                    <Photo src={tile.imageSrc} alt={tile.imageAlt} sizes="(min-width: 64rem) 14rem, 45vw" priority decorative />
+                    <Photo src={tile.imageSrc} alt={tile.imageAlt} sizes="(min-width: 64rem) 14rem, 45vw" firstScreen decorative />
                   </span>
                   <span className={t.tileName}>{tile.title}</span>
                 </Link>
@@ -71,7 +71,7 @@ export function GroupHero({
           <div className={t.collage} role="img" aria-label={media.alt} style={{ "--count": media.items.length } as CSSProperties}>
             {media.items.map((tile) => (
               <span key={tile.href} className={t.collagePhoto}>
-                <Photo src={tile.imageSrc} alt={tile.imageAlt} sizes="(min-width: 64rem) 12rem, 30vw" priority decorative />
+                <Photo src={tile.imageSrc} alt={tile.imageAlt} sizes="(min-width: 64rem) 12rem, 30vw" firstScreen decorative />
               </span>
             ))}
           </div>
@@ -160,6 +160,11 @@ export function GroupItems({
   );
 }
 
+/** Tables of several products share the heading "Items to order": the caption adds the product unless the heading names it. */
+function orderingCaption(product: string, heading: string) {
+  return heading.includes(product) ? heading : `${product}. ${heading}`;
+}
+
 function GroupItem({
   item,
   labels,
@@ -199,7 +204,7 @@ function GroupItem({
         {item.ordering ? (
           <div className={t.ordering}>
             <h4 className={t.orderingTitle}>{item.ordering.h3}</h4>
-            <OrderTable items={item.ordering.table} />
+            <OrderTable items={item.ordering.table} caption={orderingCaption(item.h3, item.ordering.h3)} />
           </div>
         ) : null}
 

@@ -3,11 +3,11 @@
 import { ArrowRight, ChevronRight, CornerDownRight, ImageIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useState, type ComponentProps, type KeyboardEvent, type PointerEvent } from "react";
 
 import { PhotoNeeded } from "@/components/patterns/photo-needed";
-import { hasWideMargins } from "@/components/product-page/blocks/photo";
 import type { HeaderNavigationItem, NavigationBrand, NavigationBrandPanel, NavigationPage } from "@/lib/site-navigation";
+import { hasWideMargins } from "@/lib/wide-margin-photos";
 import styles from "./mega-menu.module.css";
 
 export type MegaMenuLabels = {
@@ -39,6 +39,28 @@ function onMouse(action: () => void) {
   };
 }
 
+/**
+ * A panel lists many pages at once, so a page is prefetched only when the pointer or the focus reaches its link,
+ * not when the link appears on the screen.
+ */
+function MenuLink({ onPointerEnter, onFocus, ...props }: ComponentProps<typeof Link>) {
+  const [wanted, setWanted] = useState(false);
+  return (
+    <Link
+      {...props}
+      prefetch={wanted ? undefined : false}
+      onPointerEnter={(event) => {
+        setWanted(true);
+        onPointerEnter?.(event);
+      }}
+      onFocus={(event) => {
+        setWanted(true);
+        onFocus?.(event);
+      }}
+    />
+  );
+}
+
 /** Up/Down/Home/End move focus between the direction buttons; focus selects the direction. */
 function moveFocus(event: KeyboardEvent<HTMLElement>) {
   if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
@@ -67,7 +89,7 @@ function BrandMark({ brand }: { brand: NavigationBrand }) {
 
 function Preview({ page, labels, contactHref, onNavigate }: { page: NavigationPage } & Pick<MegaPanelProps, "labels" | "contactHref" | "onNavigate">) {
   return (
-    <aside className={styles.preview} aria-live="polite">
+    <aside className={styles.preview}>
       <BrandMark brand={page.brand} />
       <div className={styles.photo} data-empty={page.photo ? undefined : "true"}>
         {page.photo ? (
@@ -83,12 +105,12 @@ function Preview({ page, labels, contactHref, onNavigate }: { page: NavigationPa
         <p className={styles.previewDescription}>{firstSentence(page.description)}</p>
       </div>
       <div className={styles.previewActions}>
-        <Link href={page.href} className={styles.buttonPrimary} onClick={onNavigate}>
+        <MenuLink href={page.href} className={styles.buttonPrimary} onClick={onNavigate}>
           {labels.details}
-        </Link>
-        <Link href={contactHref} className={styles.buttonSecondary} onClick={onNavigate}>
+        </MenuLink>
+        <MenuLink href={contactHref} className={styles.buttonSecondary} onClick={onNavigate}>
           {labels.consultation}
-        </Link>
+        </MenuLink>
       </div>
     </aside>
   );
@@ -118,7 +140,7 @@ function DirectionsPanel({ item, labels, contactHref, pathname, onNavigate }: Me
   }
 
   const row = (page: NavigationPage, nested = false) => (
-    <Link
+    <MenuLink
       href={page.href}
       className={styles.page}
       data-selected={page.id === selected?.id ? "true" : undefined}
@@ -134,7 +156,7 @@ function DirectionsPanel({ item, labels, contactHref, pathname, onNavigate }: Me
         {page.note ? <span className={styles.pageNote}>{page.note}</span> : null}
       </span>
       {page.keySpec ? <span className={styles.pageFact}>{page.keySpec}</span> : null}
-    </Link>
+    </MenuLink>
   );
 
   return (
@@ -159,17 +181,17 @@ function DirectionsPanel({ item, labels, contactHref, pathname, onNavigate }: Me
             </button>
           );
         })}
-        <Link href={item.href} className={styles.railLink} onClick={onNavigate}>
+        <MenuLink href={item.href} className={styles.railLink} aria-current={item.href === pathname ? "page" : undefined} onClick={onNavigate}>
           {labels.allDirections}
           <ArrowRight size={16} aria-hidden="true" />
-        </Link>
+        </MenuLink>
       </div>
 
       <div className={styles.pages}>
-        <Link href={direction.href} className={styles.directionLink} aria-current={direction.href === pathname ? "page" : undefined} onClick={onNavigate}>
+        <MenuLink href={direction.href} className={styles.directionLink} aria-current={direction.href === pathname ? "page" : undefined} onClick={onNavigate}>
           {direction.label}
           <ArrowRight size={18} aria-hidden="true" />
-        </Link>
+        </MenuLink>
         {direction.sections.map((section) => (
           <section key={section.id} aria-label={section.label ?? direction.label}>
             {section.label ? <div className={styles.sectionLabel}>{section.label}</div> : null}
@@ -196,20 +218,20 @@ function DirectionsPanel({ item, labels, contactHref, pathname, onNavigate }: Me
   );
 }
 
-function BrandColumn({ brand, onNavigate }: { brand: NavigationBrandPanel; onNavigate: () => void }) {
+function BrandColumn({ brand, pathname, onNavigate }: { brand: NavigationBrandPanel } & Pick<MegaPanelProps, "pathname" | "onNavigate">) {
   return (
     <section className={styles.brand} aria-label={brand.name}>
-      <Link href={brand.href} className={styles.brandLink} onClick={onNavigate}>
+      <MenuLink href={brand.href} className={styles.brandLink} aria-current={brand.href === pathname ? "page" : undefined} onClick={onNavigate}>
         <BrandMark brand={brand} />
         <ArrowRight size={20} aria-hidden="true" />
-      </Link>
+      </MenuLink>
       <ul className={styles.brandDirections}>
         {brand.directions.map((direction) => (
           <li key={direction.id}>
-            <Link href={direction.href} className={styles.brandDirection} onClick={onNavigate}>
+            <MenuLink href={direction.href} className={styles.brandDirection} aria-current={direction.href === pathname ? "page" : undefined} onClick={onNavigate}>
               <span>{direction.label}</span>
               <span className={styles.brandSummary}>{direction.summary}</span>
-            </Link>
+            </MenuLink>
           </li>
         ))}
       </ul>
@@ -217,11 +239,11 @@ function BrandColumn({ brand, onNavigate }: { brand: NavigationBrandPanel; onNav
   );
 }
 
-function BrandsPanel({ item, onNavigate }: MegaPanelProps & { item: BrandsItem }) {
+function BrandsPanel({ item, pathname, onNavigate }: MegaPanelProps & { item: BrandsItem }) {
   return (
     <div className={styles.brands}>
       {item.brands.map((brand) => (
-        <BrandColumn key={brand.id} brand={brand} onNavigate={onNavigate} />
+        <BrandColumn key={brand.id} brand={brand} pathname={pathname} onNavigate={onNavigate} />
       ))}
     </div>
   );

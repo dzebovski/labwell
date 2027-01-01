@@ -30,6 +30,7 @@
     "allBrandProducts": "Усі продукти {brand}"
   },
   "accessibility": {
+    "skipToContent": "Перейти до основного вмісту",
     "home": "LabWell — головна",
     "primaryNavigation": "Основна навігація",
     "mobileNavigation": "Мобільна навігація",

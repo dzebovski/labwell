@@ -5,9 +5,9 @@ import { ImageIcon } from "lucide-react";
 import { PhotoNeeded } from "@/components/patterns/photo-needed";
 import { mainPhoto } from "@/lib/site-content/photos";
 import type { CardModel, ProductPageModel } from "@/lib/site-content/model";
+import { hasWideMargins } from "@/lib/wide-margin-photos";
 
 import styles from "../product-page.module.css";
-import { hasWideMargins } from "./photo";
 import { ContentLink, Section, SectionHead } from "./shared";
 
 function CardBody({ card, photo }: { card: CardModel; photo?: string }) {

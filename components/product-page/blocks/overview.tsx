@@ -35,7 +35,7 @@ export function OverviewHero({
         <ul className={t.lineup} style={{ "--count": hero.tiles.length } as CSSProperties}>
           {hero.tiles.map((tile) => (
             <li key={tile.title} className={t.lineupItem}>
-              <Photo src={tile.imageSrc} alt={tile.imageAlt} sizes="(min-width: 64rem) 9rem, 22vw" priority />
+              <Photo src={tile.imageSrc} alt={tile.imageAlt} sizes="(min-width: 64rem) 9rem, 22vw" firstScreen />
             </li>
           ))}
         </ul>
