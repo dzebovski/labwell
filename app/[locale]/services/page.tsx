@@ -16,7 +16,7 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { loadServicesPageAllLocales } from "@/lib/site-content/load";
 import { contentMetadata } from "@/lib/site-content/metadata";
-import { breadcrumbListLd, faqPageLd } from "@/lib/site-content/jsonld";
+import { buildServicesJsonLd } from "@/lib/site-content/jsonld-pages";
 import { withLocale } from "@/lib/locale-routing";
 import { SITE_URL } from "@/lib/site-config";
 
@@ -39,10 +39,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
 
   return (
     <main className={productStyles.page}>
-      <JsonLdScripts data={[
-        breadcrumbListLd(trailCrumbs(trail), `${SITE_URL}/${locale}/services`, SITE_URL),
-        faqPageLd(faq),
-      ]} />
+      <JsonLdScripts data={buildServicesJsonLd({ content, breadcrumbs: trailCrumbs(trail), locale, siteUrl: SITE_URL })} />
       <StaticPageHeading trail={trail} labels={crumbLabels(dictionary)} title={content.h1} lead={content.lead} />
       <ServiceSections items={content.services} />
       <Faq faq={faq} />

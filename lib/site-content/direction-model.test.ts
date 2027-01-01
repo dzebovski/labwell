@@ -124,10 +124,11 @@ describe("the whole page", () => {
     assert.equal(page.faq, undefined);
   });
 
-  test("structured data: breadcrumbs and a collection with the list of its cards", () => {
-    const data = buildDirectionJsonLd({ page, locale: "uk", siteUrl: "https://example.test" });
-    assert.deepEqual(data.map((item) => item["@type"]), ["BreadcrumbList", "CollectionPage"]);
-    const collection = data[1] as { url: string; mainEntity: { itemListElement: Array<{ name: string; url: string }> } };
+  test("structured data: a collection with the list of its cards, and breadcrumbs", () => {
+    const [script] = buildDirectionJsonLd({ page, locale: "uk", siteUrl: "https://example.test" });
+    const data = script["@graph"] as Array<Record<string, unknown>>;
+    assert.deepEqual(data.map((item) => item["@type"]), ["CollectionPage", "BreadcrumbList"]);
+    const collection = data[0] as unknown as { url: string; mainEntity: { itemListElement: Array<{ name: string; url: string }> } };
     assert.equal(collection.url, "https://example.test/uk/clinical-directions/immunoassay");
     assert.deepEqual(collection.mainEntity.itemListElement.map((item) => item.name), [
       "MAGLUMI X3", "MAGLUMI X6", "MAGLUMI X8", "Меню CLIA-тестів MAGLUMI",

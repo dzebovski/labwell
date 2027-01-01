@@ -12,7 +12,7 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { loadPrivacyPageAllLocales, loadShared } from "@/lib/site-content/load";
 import { contentMetadata } from "@/lib/site-content/metadata";
-import { breadcrumbListLd } from "@/lib/site-content/jsonld";
+import { buildPageJsonLd } from "@/lib/site-content/jsonld";
 import { publishable } from "@/lib/site-content/placeholders";
 import { SITE_URL } from "@/lib/site-config";
 
@@ -35,7 +35,14 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
 
   return (
     <main className={productStyles.page}>
-      <JsonLdScripts data={[breadcrumbListLd(trailCrumbs(trail), `${SITE_URL}/${locale}/privacy`, SITE_URL)]} />
+      <JsonLdScripts data={buildPageJsonLd({
+        siteUrl: SITE_URL,
+        locale,
+        path: "/privacy",
+        name: content.h1,
+        description: content.seo.description,
+        breadcrumbs: trailCrumbs(trail),
+      })} />
       <StaticPageHeading trail={trail} labels={crumbLabels(dictionary)} title={content.h1} lead={content.lead} note={content.effective} />
       <PrivacySections
         content={content}

@@ -24,7 +24,7 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { loadAboutPageAllLocales } from "@/lib/site-content/load";
 import { contentMetadata } from "@/lib/site-content/metadata";
-import { breadcrumbListLd } from "@/lib/site-content/jsonld";
+import { buildPageJsonLd } from "@/lib/site-content/jsonld";
 import { organizationId } from "@/lib/site-content/jsonld-site";
 import { withLocale } from "@/lib/locale-routing";
 import { SITE_URL } from "@/lib/site-config";
@@ -44,7 +44,6 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const dictionary = await getDictionary(locale);
   const content = loadAboutPageAllLocales()[locale === "uk" ? 0 : 1];
   const trail = getStaticTrail(dictionary.pages.about, locale);
-  const url = `${SITE_URL}/${locale}/about`;
   const areas = content.areas.items.map((item) => {
     const path = getCategory(item.id)?.path;
     return { ...item, href: path ? withLocale(locale, path) : undefined };
@@ -52,19 +51,16 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
   return (
     <main className={productStyles.page}>
-      <JsonLdScripts data={[
-        breadcrumbListLd(trailCrumbs(trail), url, SITE_URL),
-        {
-          "@context": "https://schema.org",
-          "@type": "AboutPage",
-          "@id": `${url}#page`,
-          url,
-          name: content.h1,
-          description: content.seo.description,
-          inLanguage: locale,
-          mainEntity: { "@id": organizationId(SITE_URL) },
-        },
-      ]} />
+      <JsonLdScripts data={buildPageJsonLd({
+        siteUrl: SITE_URL,
+        locale,
+        path: "/about",
+        type: "AboutPage",
+        name: content.h1,
+        description: content.seo.description,
+        breadcrumbs: trailCrumbs(trail),
+        mainEntity: { "@id": organizationId(SITE_URL) },
+      })} />
       <StaticPageHeading trail={trail} labels={crumbLabels(dictionary)} title={content.h1} lead={content.lead} />
       <AboutFacts items={content.facts.items} />
       <AboutIntro intro={content.intro} audience={content.audience} />
