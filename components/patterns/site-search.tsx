@@ -52,7 +52,7 @@ export type SiteSearchLabels = {
   keys: { select: string; open: string; close: string };
 };
 
-export type SiteSearchProps = {
+type SiteSearchProps = {
   locale: Locale;
   labels: SiteSearchLabels;
   /** The parent owns this state; its search button sets it to true. */

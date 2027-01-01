@@ -36,9 +36,6 @@
     "mobileNavigation": "Мобільна навігація",
     "openMenu": "Відкрити меню",
     "closeMenu": "Закрити меню",
-    "openSubmenu": "Відкрити підменю",
-    "closeSubmenu": "Закрити підменю",
-    "closeMegaMenu": "Закрити панель навігації",
     "breadcrumbs": "Навігаційний шлях"
   },
   "pages": {
@@ -61,7 +58,6 @@
     "phone": "Телефон",
     "email": "Email",
     "documentBadge": "PDF",
-    "groupFilter": "Фільтр за групою",
     "askPrefill": "Цікавить {name}. ",
     "compareCorner": "Показник",
     "form": {

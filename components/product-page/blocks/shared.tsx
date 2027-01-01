@@ -85,24 +85,19 @@ export function SectionHead({
 /** A link from content: same-tab for site pages, new tab for external documents. */
 export function ContentLink({
   link,
-  className,
   arrow = true,
-  newTabLabel,
 }: {
   link: LinkModel;
-  className?: string;
   arrow?: boolean;
-  newTabLabel?: string;
 }) {
   return (
     <LabLink
       href={link.href}
-      className={[styles.textLink, className].filter(Boolean).join(" ")}
+      className={styles.textLink}
       trailingArrow={arrow}
       {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {link.label}
-      {link.external && newTabLabel ? <span className="sr-only"> ({newTabLabel})</span> : null}
     </LabLink>
   );
 }

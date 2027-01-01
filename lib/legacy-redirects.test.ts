@@ -1,10 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+// Next's testing tools expect the globals of its server; this import has to be the first of them.
+import "next/dist/server/node-environment-baseline.js";
+import testing from "next/experimental/testing/server.js";
+
 import { awaitingContent, hiddenPages } from "../content/hidden.ts";
-import { allPages, categories, getBrandSections, getPageByPath, getRouteTarget } from "./catalog.ts";
-import { isRedirectedPath, redirectRules, redirects } from "./legacy-redirects.ts";
+import { locales } from "../i18n/config.ts";
+import nextConfig from "../next.config.ts";
+import { allPages, categories, getBrandSections, getPageByPath } from "./catalog.ts";
+import { isRedirectedPath, redirects } from "./legacy-redirects.ts";
 import { buildLlmsTxt } from "./llms.ts";
+import { withLocale } from "./locale-routing.ts";
 import { listPublicPaths } from "./metadata-routes.ts";
 import { resolveHref } from "./site-content/links.ts";
 import { loadGroup } from "./site-content/load.ts";
@@ -44,34 +51,46 @@ test("retired listings lead to the nearest direction, temporarily", () => {
   ]) assert.deepEqual(target(from), { from, to, permanent: false });
 });
 
-test("no address redirects twice or to a redirect, and every target is live with its anchor", () => {
-  const sources = redirects.map(({ from }) => from);
-  assert.equal(new Set(sources).size, sources.length);
-  for (const { from, to } of redirects) {
-    const [path, anchor] = to.split("#");
-    assert.equal(sources.includes(path), false, `${from} → ${to}`);
+/** Addresses that a rule of next.config.ts catches: `/:locale(uk|en)/a/:x(b|c)/:area` → /uk/a/b/any, /en/a/c/any… */
+function examples(source: string): string[] {
+  const choice = /:\w+(?:\(([^)]+)\))?/.exec(source);
+  if (!choice) return [source];
+  return (choice[1]?.split("|") ?? ["any"]).flatMap((value) => examples(source.replace(choice[0], value)));
+}
+
+/** Where Next sends the address, with all the rules of the site applied in their order. */
+async function follow(address: string) {
+  const { headers } = await testing.unstable_getResponseFromNextConfig({ url: `https://labwell.com.ua${address}`, nextConfig });
+  return headers.get("location")?.replace("https://labwell.com.ua", "");
+}
+
+test("every rule leads to a live page and its anchor in one step, in the same language", async () => {
+  // The rules of the other hosts keep the path: lib/next-config.test.ts.
+  const rules = (await nextConfig.redirects!()).filter((rule) => !rule.has);
+  const livePages = new Set(listPublicPaths());
+  assert.ok(rules.length >= redirects.length);
+
+  for (const { source, destination } of rules) {
+    for (const address of examples(source)) {
+      const locale = address.slice(1, 3);
+      // Another answer means that an earlier rule catches the same address.
+      assert.equal(await follow(address), destination.replace(":locale", locale), address);
+    }
+    const [path, anchor] = destination.replace("/:locale", "").split("#");
     // A page that waits for its texts is the only allowed gap: the list is empty before the release.
     if (awaitingContent.includes(path)) continue;
-    assert.ok(path === "/clinical-directions" || getRouteTarget(path), `${from} → ${to}`);
+    assert.ok(livePages.has(path), `${source} → ${destination}`);
     if (anchor) {
       const items = loadGroup(path.split("/")[2], "uk").G3_items;
-      assert.ok(items.show && items.items.some((item) => item.anchor === anchor), `${from} → ${to}`);
+      assert.ok(items.show && items.items.some((item) => item.anchor === anchor), `${source} → ${destination}`);
     }
   }
 });
 
-test("a redirect never shadows a live page or direction", () => {
-  for (const { from } of redirects) assert.equal(getRouteTarget(from), undefined, from);
-});
-
-test("rules cover both locales", () => {
-  const rules = redirectRules();
-  assert.equal(rules.length, redirects.length);
-  assert.deepEqual(rules.find((rule) => rule.source.endsWith("/products/maglumi-x10")), {
-    source: "/:locale(uk|en)/products/maglumi-x10",
-    destination: "/:locale/clinical-directions/immunoassay",
-    permanent: false,
-  });
+test("no rule catches a live page", async () => {
+  for (const locale of locales) {
+    for (const path of listPublicPaths()) assert.equal(await follow(withLocale(locale, path)), undefined, path);
+  }
 });
 
 test("hidden pages have an entry and redirect temporarily", () => {

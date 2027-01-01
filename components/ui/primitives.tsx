@@ -1,13 +1,12 @@
 import type {
   ButtonHTMLAttributes,
   ComponentProps,
-  HTMLAttributes,
   InputHTMLAttributes,
   ReactNode,
 } from "react";
 import { forwardRef } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import styles from "@/components/labwell-ui.module.css";
 
@@ -15,17 +14,15 @@ function cx(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
 }
 
-export type ButtonVariant = "primary" | "secondary" | "ghost";
-export type ButtonSize = "sm" | "md" | "lg";
+type ButtonVariant = "primary" | "secondary";
+type ButtonSize = "md" | "lg";
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary: styles.buttonPrimary,
   secondary: styles.buttonSecondary,
-  ghost: styles.buttonGhost,
 };
 
 const buttonSizes: Record<ButtonSize, string> = {
-  sm: styles.sizeSm,
   md: styles.sizeMd,
   lg: styles.sizeLg,
 };
@@ -47,18 +44,15 @@ export function buttonClassName({
   );
 }
 
-export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  leadingIcon?: ReactNode;
 };
 
 export function Button({
   variant = "primary",
   size = "md",
-  leadingIcon,
   className,
-  children,
   type = "button",
   ...props
 }: ButtonProps) {
@@ -67,14 +61,11 @@ export function Button({
       type={type}
       className={buttonClassName({ variant, size, className })}
       {...props}
-    >
-      {leadingIcon}
-      {children}
-    </button>
+    />
   );
 }
 
-export type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   label: string;
 };
 
@@ -98,45 +89,34 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
   },
 );
 
-export type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size"> & {
+type TextFieldProps = InputHTMLAttributes<HTMLInputElement> & {
+  id: string;
   label: string;
-  hideLabel?: boolean;
-  hint?: string;
   error?: string;
-  icon?: ReactNode;
   containerClassName?: string;
 };
 
 export function TextField({
   label,
-  hideLabel = false,
-  hint,
   error,
-  icon,
   id,
   className,
   containerClassName,
-  "aria-describedby": describedBy,
   ...props
 }: TextFieldProps) {
-  const fieldId = id ?? `field-${label.toLowerCase().replace(/\W+/g, "-")}`;
-  const messageId = error || hint ? `${fieldId}-message` : undefined;
+  const messageId = error ? `${id}-message` : undefined;
 
   return (
     <div className={cx(styles.fieldGroup, containerClassName)}>
-      <label
-        htmlFor={fieldId}
-        className={hideLabel ? styles.visuallyHidden : styles.fieldLabel}
-      >
+      <label htmlFor={id} className={styles.fieldLabel}>
         {label}
       </label>
       <div className={cx(styles.inputShell, Boolean(error) && styles.inputShellError)}>
-        {icon}
         <input
-          id={fieldId}
+          id={id}
           className={cx(styles.input, className)}
           aria-invalid={Boolean(error)}
-          aria-describedby={describedBy ?? messageId}
+          aria-describedby={messageId}
           {...props}
         />
       </div>
@@ -144,46 +124,13 @@ export function TextField({
         <p id={messageId} className={styles.fieldError}>
           {error}
         </p>
-      ) : hint ? (
-        <p id={messageId} className={styles.fieldHint}>
-          {hint}
-        </p>
       ) : null}
     </div>
   );
 }
 
-export function SearchField(props: Omit<TextFieldProps, "icon" | "type">) {
-  return (
-    <TextField
-      type="search"
-      icon={<Search aria-hidden="true" size={17} strokeWidth={1.8} />}
-      {...props}
-    />
-  );
-}
-
-export type BadgeTone = "neutral" | "brand" | "success" | "warning" | "danger";
-
-const badgeTones: Record<BadgeTone, string> = {
-  neutral: styles.badgeNeutral,
-  brand: styles.badgeBrand,
-  success: styles.badgeSuccess,
-  warning: styles.badgeWarning,
-  danger: styles.badgeDanger,
-};
-
-export function Badge({
-  tone = "neutral",
-  className,
-  children,
-  ...props
-}: HTMLAttributes<HTMLSpanElement> & { tone?: BadgeTone }) {
-  return (
-    <span className={cx(styles.badge, badgeTones[tone], className)} {...props}>
-      {children}
-    </span>
-  );
+export function Badge({ children }: { children: ReactNode }) {
+  return <span className={styles.badge}>{children}</span>;
 }
 
 type LabLinkProps = ComponentProps<typeof Link> & {
@@ -223,17 +170,5 @@ export function LabLink({
         <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.8} />
       ) : null}
     </Link>
-  );
-}
-
-export function Surface({
-  className,
-  ...props
-}: HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cx(styles.surface, className)}
-      {...props}
-    />
   );
 }

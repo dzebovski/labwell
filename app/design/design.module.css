@@ -1,4 +1,10 @@
 .page {
+  /* Decoration of this page only: the site uses neither. */
+  --color-brand-300: #84c5f4;
+  --color-brand-500: #2389d5;
+  --color-cyan: #63c8d2;
+  --color-cyan-soft: #d9f3f4;
+
   min-height: 100vh;
   overflow: clip;
   background:
@@ -302,9 +308,7 @@
 
 .principlesGrid,
 .brandGrid,
-.componentGrid,
-.cardPair,
-.responsiveGrid {
+.componentGrid {
   display: grid;
   gap: 1rem;
 }
@@ -353,8 +357,7 @@
 .brandPanel,
 .brandRulePanel,
 .specimenPanel,
-.patternFrame,
-.responsivePanel {
+.patternFrame {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -387,7 +390,7 @@
   display: grid;
   place-items: center;
   min-height: 10rem;
-  background: var(--color-surface-subtle);
+  background: var(--color-canvas);
   border-radius: var(--radius-control);
 }
 
@@ -412,15 +415,13 @@
 }
 
 .brandRulePanel h3,
-.specimenPanel h3,
-.responsivePanel h3 {
+.specimenPanel h3 {
   margin: 1.25rem 0 0;
   font-size: 1rem;
   font-weight: var(--font-weight-semibold);
 }
 
-.brandRulePanel p,
-.responsivePanel > p {
+.brandRulePanel p {
   margin: 0.5rem 0 0;
   color: var(--color-text-secondary);
   font-size: 0.8125rem;
@@ -580,10 +581,9 @@
 
 .auditHead {
   color: var(--color-text-muted);
-  background: var(--color-surface-subtle);
+  background: var(--color-canvas);
   font-size: var(--text-label-size);
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--text-label-tracking);
   line-height: var(--text-label-line);
   text-transform: uppercase;
 }
@@ -670,10 +670,6 @@
   color: var(--color-text-muted);
 }
 
-.responsiveGrid {
-  margin-top: 1rem;
-}
-
 .spacingPanel {
   display: grid;
   gap: 0.9rem;
@@ -704,11 +700,12 @@
 .spacingTrack {
   height: 0.625rem;
   overflow: hidden;
-  background: var(--color-surface-subtle);
+  background: var(--color-canvas);
   border-radius: var(--radius-round);
 }
 
 .spacingBar {
+  display: block;
   height: 100%;
   background: linear-gradient(90deg, var(--color-brand-500), var(--color-cyan));
   border-radius: inherit;
@@ -767,6 +764,21 @@
   border-radius: var(--radius-control);
 }
 
+/* States frozen for the sample; the values repeat `.buttonPrimary` and `:focus-visible`. */
+.stateCell [data-demo-state="hover"] {
+  background: var(--color-brand-700);
+  border-color: var(--color-brand-700);
+}
+
+.stateCell [data-demo-state="pressed"] {
+  background: var(--color-brand-800);
+}
+
+.stateCell [data-demo-state="focus"] {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 .stateCell > span {
   color: var(--color-text-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -774,109 +786,12 @@
   text-transform: uppercase;
 }
 
-.patternStack {
-  display: grid;
-  gap: 2rem;
-}
-
-.patternLabel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
-}
-
-.patternLabel h3 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: var(--font-weight-semibold);
-}
-
-.patternLabel code {
-  color: var(--color-text-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.6875rem;
-}
-
 .patternFrame {
   padding: 1rem;
   overflow: hidden;
   background:
     linear-gradient(135deg, rgb(255 255 255 / 0.68), transparent),
-    var(--color-surface-subtle);
-}
-
-.cardPair {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 52rem;
-  margin: 0 auto;
-}
-
-.responsiveGrid {
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.52fr);
-  align-items: start;
-}
-
-.responsivePanel {
-  min-width: 0;
-  padding: 1rem;
-}
-
-.responsivePanel h3 {
-  margin-top: 0.25rem;
-}
-
-.viewportLabel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.75rem;
-  color: var(--color-text-muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.6875rem;
-}
-
-.viewportDots {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.viewportDots span {
-  width: 0.4rem;
-  height: 0.4rem;
-  background: var(--color-border-strong);
-  border-radius: 50%;
-}
-
-.mobileViewport {
-  width: min(100%, 23.4375rem);
-  margin: 0 auto;
-  overflow: hidden;
-  background: var(--color-canvas);
-  border: 1px solid var(--color-border-strong);
-  border-radius: 1.75rem;
-  box-shadow: var(--shadow-elevated);
-}
-
-.mobileViewportInner {
-  display: grid;
-  gap: 0.75rem;
-  padding: 0.75rem;
-}
-
-.desktopViewport {
-  min-width: 0;
-  overflow: hidden;
-  background: var(--color-canvas);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-card);
-}
-
-.desktopViewportInner {
-  display: grid;
-  gap: 1rem;
-  padding: 1rem;
+    var(--color-canvas);
 }
 
 .footer {
@@ -931,10 +846,6 @@
 
   .stateGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .responsiveGrid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -1009,8 +920,7 @@
 
   .principlesGrid,
   .brandGrid,
-  .componentGrid,
-  .cardPair {
+  .componentGrid {
     grid-template-columns: 1fr;
   }
 

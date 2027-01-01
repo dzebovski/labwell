@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Faq } from "@/components/product-page/blocks/faq";
 import { Contact } from "@/components/product-page/blocks/contact";
 import { HeroShell } from "@/components/product-page/blocks/hero";
+import { JsonLdScripts } from "@/components/product-page/blocks/json-ld";
 import { Labwell } from "@/components/product-page/blocks/labwell";
 import { Section, SectionHead } from "@/components/product-page/blocks/shared";
 import type { ProductPageLabels } from "@/components/product-page/product-page";
@@ -18,7 +19,6 @@ import { withLocale } from "@/lib/locale-routing";
 import { mainPhoto } from "@/lib/site-content/photos";
 import { loadShared } from "@/lib/site-content/load";
 import { breadcrumbListLd, faqPageLd } from "@/lib/site-content/jsonld";
-import { serializeJsonLd } from "@/lib/site-content/jsonld";
 import { linkedText } from "@/lib/site-content/placeholders";
 import { SITE_URL } from "@/lib/site-config";
 
@@ -77,9 +77,7 @@ export async function ClinicalPage({ page, locale, labels }: Props) {
 
   return (
     <main className={productStyles.page}>
-      {jsonLd.map((data) => (
-        <script key={String(data["@type"])} type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }} />
-      ))}
+      <JsonLdScripts data={jsonLd} />
       <HeroShell
         trail={trail}
         brand={page.brand}

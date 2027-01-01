@@ -17,7 +17,7 @@ import { SITE_URL } from "@/lib/site-config";
 import { BannerView, BrandLogo, PageTile, WideCard, type CardLabels } from "./cards";
 import styles from "./direction-page.module.css";
 
-export type DirectionPageLabels = CardLabels & {
+type DirectionPageLabels = CardLabels & {
   consult: string;
   /** Heading of pages that have no section. */
   listDirection: string;

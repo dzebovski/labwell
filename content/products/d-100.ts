@@ -1,5 +1,6 @@
 import { defineProduct } from "../define.ts";
 
+// Source: https://www.bio-rad.com/en-us/category/d-100-hemoglobin-testing-solution?ID=NVVIN015
 export default defineProduct({
   slug: "d-100",
   brand: "bio-rad",
@@ -15,18 +16,9 @@ export default defineProduct({
     en: "80 tests/h",
     uk: "80 тестів/год",
   },
-  seoTitle: {
-    en: "D-100 Hemoglobin Testing System | Bio-Rad",
-    uk: "D-100 Система визначення гемоглобіну | Bio-Rad",
-  },
   description: {
     en: "Automated HPLC system for HbA1c testing, designed to streamline diabetes laboratory workflows.",
     uk: "Автоматизована система ВЕРХ для визначення HbA1c, розроблена для оптимізації лабораторної діагностики діабету.",
   },
-  todoNote: {
-    en: "Source is a product family page; confirm the UK configuration and availability.",
-    uk: "Джерелом є сторінка сімейства продуктів; підтвердьте конфігурацію та доступність у Великій Британії.",
-  },
-  sourceUrl: "https://www.bio-rad.com/en-us/category/d-100-hemoglobin-testing-solution?ID=NVVIN015",
   catalog: { group: "diabetes", section: "d-100" },
 });

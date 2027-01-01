@@ -27,7 +27,9 @@ export function routeMetadata(locale: string, path: string): Metadata {
   if (target.type === "page") {
     const { page } = target;
     if (isBrandOverview(page)) return getBrandMetadata(page, resolvedLocale);
-    return createPageMetadata(resolvedLocale, page.seoTitle[resolvedLocale], page.description[resolvedLocale], page.path);
+    // A page without texts in JSON: only the hidden brand topics.
+    const title = page.seoTitle ?? page.navLabel;
+    return createPageMetadata(resolvedLocale, title[resolvedLocale], page.description[resolvedLocale], page.path);
   }
   const { category } = target;
   // Directions have their own texts in content/directions/; a restored former one may have none.

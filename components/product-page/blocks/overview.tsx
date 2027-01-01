@@ -8,6 +8,7 @@ import type { ModelCardModel, OverviewPageModel, RelatedWideModel } from "@/lib/
 
 import styles from "../product-page.module.css";
 import t from "../templates.module.css";
+import { EyebrowHead } from "./eyebrow-head";
 import { HeroShell } from "./hero";
 import { Photo } from "./photo";
 import { Section } from "./shared";
@@ -105,14 +106,7 @@ function RelatedWide({ item }: { item: RelatedWideModel }) {
 export function ModelCards({ cards }: { cards: NonNullable<OverviewPageModel["cards"]> }) {
   return (
     <Section id="models" labelledBy="models-title">
-      <div className={t.head}>
-        <div className={t.headCopy}>
-          {cards.eyebrow ? <span className={styles.eyebrow}>{cards.eyebrow}</span> : null}
-          <h2 id="models-title" className={styles.h2}>
-            {cards.h2}
-          </h2>
-        </div>
-      </div>
+      <EyebrowHead id="models-title" eyebrow={cards.eyebrow} title={cards.h2} />
       <ul className={t.modelGrid} style={{ "--count": cards.models.length } as CSSProperties}>
         {cards.models.map((model) => (
           <li key={model.productSlug}>

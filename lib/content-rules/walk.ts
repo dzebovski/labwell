@@ -25,14 +25,12 @@ const technicalKeys = new Set([
   "path",
   "productSlug",
   "slug",
+  "sourceUrl",
   "src",
   "type",
   "url",
   "use",
 ]);
-
-/** Notes for editors that no page shows. */
-const internalKeys = new Set(["sourceUrl", "todoNote"]);
 
 export function isTechnical(key: string): boolean {
   return technicalKeys.has(key);
@@ -47,7 +45,7 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-/** Every string of the file with its place, notes for editors excluded. */
+/** Every string of the file with its place. */
 export function stringsOf(file: Pick<ContentFile, "data" | "locale">): TextAt[] {
   const found: TextAt[] = [];
   const visit = (value: unknown, field: string, key: string, locale: Locale | undefined) => {
@@ -55,7 +53,6 @@ export function stringsOf(file: Pick<ContentFile, "data" | "locale">): TextAt[] 
     else if (Array.isArray(value)) value.forEach((item, index) => visit(item, childField(field, index), key, locale));
     else if (isRecord(value)) {
       for (const [name, item] of Object.entries(value)) {
-        if (internalKeys.has(name)) continue;
         const own = !file.locale && (name === "uk" || name === "en") ? name : undefined;
         visit(item, childField(field, name), own ? key : name, own ?? locale);
       }

@@ -16,7 +16,6 @@ export type MenuPlacement = Readonly<{
   menu: MenuId;
   group: string;
   section?: string;
-  order: number;
 }>;
 
 /** A content page with everything derived from its file: URL, brand record and menu places. */
@@ -29,10 +28,9 @@ export type ContentPage = Readonly<{
   navLabel: LocalizedText;
   itemType?: LocalizedText;
   keySpec?: LocalizedText;
-  seoTitle: LocalizedText;
   description: LocalizedText;
-  todoNote?: LocalizedText;
-  sourceUrl: string;
+  /** Only brand topics have it: every other page has its title in JSON. */
+  seoTitle?: LocalizedText;
   /** Menu only: slug of the product this page is listed under. */
   parent?: string;
   /** Menu only: second line under the name. */
@@ -66,7 +64,7 @@ function buildPages(): ContentPage[] {
     kind: "product",
     path: `${basePath}/${entry.slug}`,
     brand: getBrand(brand),
-    placement: { menu: "clinical", group: catalog.group, section: catalog.section, order: catalog.order ?? 0 },
+    placement: { menu: "clinical", group: catalog.group, section: catalog.section },
   }));
 
   const clinicalRecords = clinicalPages.map(({ clinical, brand, ...entry }): ContentPage => ({
@@ -74,17 +72,17 @@ function buildPages(): ContentPage[] {
     kind: "clinical",
     path: `${directionsRoot}/${clinical.direction}/${entry.slug}`,
     brand: getBrand(brand),
-    placement: { menu: "clinical", group: clinical.direction, section: clinical.section, order: clinical.order ?? 0 },
+    placement: { menu: "clinical", group: clinical.direction, section: clinical.section },
   }));
 
-  const brandRecords = brandPages.map(({ slug, brand, ...entry }): ContentPage => ({
-    ...entry,
-    kind: "brand",
-    slug: slug ?? "",
-    path: slug ? `/brands/${brand}/${slug}` : `/brands/${brand}`,
-    brand: getBrand(brand),
-    placement: { menu: "brands", group: brand, order: 0 },
-  }));
+  const brandRecords = brandPages.map((entry): ContentPage => {
+    const brand = getBrand(entry.brand);
+    const common = { kind: "brand", brand, placement: { menu: "brands", group: brand.id } } as const;
+    if (entry.slug !== undefined) return { ...entry, ...common, path: `/brands/${brand.id}/${entry.slug}` };
+    // No menu or list describes a brand page, so the name stands in for the description.
+    const name = { uk: brand.name, en: brand.name };
+    return { ...common, slug: "", path: `/brands/${brand.id}`, navLabel: name, description: name };
+  });
 
   return [...productRecords, ...clinicalRecords, ...brandRecords];
 }
@@ -99,18 +97,9 @@ export const contentPages: readonly ContentPage[] = allPages.filter((page) => !i
 export function findCatalogProblems(pages: readonly ContentPage[] = allPages): string[] {
   const problems: string[] = [];
   const seenPaths = new Set<string>();
-  const seenTitles = new Map<string, string>();
 
   for (const page of pages) {
     for (const locale of locales) {
-      const title = page.seoTitle[locale]?.trim() ?? "";
-      if (!title) problems.push(`${page.path}: empty seoTitle (${locale})`);
-      // The layout's title template appends the site name.
-      if (/labwell\s*$/i.test(title)) problems.push(`${page.path}: seoTitle must not end with "Labwell" (${locale})`);
-      const titleKey = `${locale}:${title.toLowerCase()}`;
-      const titleOwner = seenTitles.get(titleKey);
-      if (title && titleOwner) problems.push(`${page.path}: seoTitle duplicates ${titleOwner} (${locale})`);
-      seenTitles.set(titleKey, page.path);
       if (!page.description[locale]?.trim()) problems.push(`${page.path}: empty description (${locale})`);
       if (page.kind === "product" && !page.itemType?.[locale]?.trim()) {
         problems.push(`${page.path}: products need an itemType (${locale})`);
@@ -189,9 +178,9 @@ export function getMenuPages(menu: MenuId, group: string, section?: string): Con
 }
 
 function sectionPages(menu: MenuId, group: string, section?: string) {
-  return contentPages
-    .filter(({ placement }) => placement.menu === menu && placement.group === group && placement.section === section)
-    .sort((a, b) => a.placement.order - b.placement.order);
+  return contentPages.filter(
+    ({ placement }) => placement.menu === menu && placement.group === group && placement.section === section,
+  );
 }
 
 export type DirectionSection = {

@@ -30,23 +30,6 @@
       }
     ]
   },
-  "C1_search": {
-    "show": true,
-    "searchLabel": "Пошук тесту за назвою",
-    "placeholder": "Назва тесту, наприклад TSH, CEA або Ferritin",
-    "foundLabel": "Знайдено {count}",
-    "resetLabel": "Скинути",
-    "allGroupsLabel": "Усі групи",
-    "groupCountLabel": "{count} тестів",
-    "empty": {
-      "title": "Тест не знайдено",
-      "text": "Перевірте написання або напишіть нам назву тесту.",
-      "cta": {
-        "label": "Запитати про тест",
-        "href": "#contact"
-      }
-    }
-  },
   "C1_analyzers": {
     "show": true,
     "eyebrow": "Аналізатори MAGLUMI",

@@ -86,11 +86,6 @@ main > .hero {
 
 /* ---------- Lists ---------- */
 
-.count {
-  color: var(--color-text-secondary);
-  font-size: 1rem;
-}
-
 .list {
   display: flex;
   flex-direction: column;
@@ -157,8 +152,7 @@ main > .hero {
 
 .tiles,
 .wides,
-.banners,
-.directions {
+.banners {
   display: grid;
   gap: var(--space-4);
   margin: 0;
@@ -167,7 +161,6 @@ main > .hero {
 }
 
 .tiles > li,
-.directions > li,
 .banners > li,
 .wides > li {
   display: flex;
@@ -176,8 +169,7 @@ main > .hero {
 
 .tile,
 .wide,
-.banner,
-.directionCard {
+.banner {
   position: relative;
   display: grid;
   width: 100%;
@@ -190,7 +182,6 @@ main > .hero {
 
 .tile:hover,
 .wide:hover,
-.directionCard:hover,
 .banner:hover {
   border-color: var(--color-brand-700);
   box-shadow: var(--hover-frame);
@@ -198,7 +189,6 @@ main > .hero {
 
 .tile:has(.stretch:focus-visible),
 .wide:has(.stretch:focus-visible),
-.directionCard:has(.stretch:focus-visible),
 .banner:has(.stretch:focus-visible) {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
@@ -218,8 +208,7 @@ main > .hero {
 }
 
 .tileMedia,
-.wideMedia,
-.directionMedia {
+.wideMedia {
   position: relative;
   overflow: hidden;
   background: var(--color-surface);
@@ -246,22 +235,19 @@ main > .hero {
 
 .tileTitle,
 .wideTitle,
-.bannerTitle,
-.directionTitle {
+.bannerTitle {
   margin: 0;
   overflow-wrap: anywhere;
 }
 
 .tileTitle,
-.wideTitle,
-.directionTitle {
+.wideTitle {
   color: var(--color-brand-700);
 }
 
 .tile:hover .tileTitle,
 .wide:hover .wideTitle,
-.banner:hover .bannerTitle,
-.directionCard:hover .directionTitle a {
+.banner:hover .bannerTitle {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
@@ -435,55 +421,6 @@ main > .hero {
   color: var(--color-brand-700);
 }
 
-/* ---------- Direction cards: rows on phones, tiles from 48rem ---------- */
-
-.directionCard {
-  overflow: hidden;
-  grid-template-columns: 6rem minmax(0, 1fr);
-  align-items: center;
-}
-
-.directionMedia {
-  height: 6rem;
-}
-
-.directionBody {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-4);
-}
-
-.directionLogos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-3);
-}
-
-.directionTitle {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-2);
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.directionArrow {
-  display: block;
-  flex: none;
-  margin-top: 0.125rem;
-  color: var(--color-brand-700);
-}
-
-.directionCount {
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: 1rem;
-}
-
 /* ---------- ≥ 48rem ---------- */
 
 @media (min-width: 48rem) {
@@ -636,26 +573,6 @@ main > .hero {
   .bannerTitle {
     font-size: 1.25rem;
   }
-
-  .directions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-
-  .directionCard {
-    grid-template-rows: auto 1fr;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .directionMedia {
-    height: 11.25rem;
-    border-width: 0 0 1px;
-  }
-
-  .directionBody {
-    padding: var(--space-5);
-  }
 }
 
 /* ---------- ≥ 64rem ---------- */
@@ -675,15 +592,6 @@ main > .hero {
   .tiles[data-cols="3"],
   .tiles[data-cols="4"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .directions {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .directions[data-count="1"],
-  .directions[data-count="2"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -726,24 +634,6 @@ main > .hero {
 
   .tiles[data-cols="4"] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .directions {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .directions[data-count="3"],
-  .directions[data-count="6"] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .directions[data-count="5"] {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
-  .directions[data-count="1"],
-  .directions[data-count="2"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

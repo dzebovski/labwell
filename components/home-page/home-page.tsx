@@ -14,7 +14,7 @@ import type { HomeModel } from "@/lib/site-content/home-model";
 import { BrandCards } from "./brand-cards";
 import styles from "./home-page.module.css";
 
-export type HomePageLabels = {
+type HomePageLabels = {
   consult: string;
   official: string;
   brandsHeading: string;

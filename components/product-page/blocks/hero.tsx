@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Breadcrumbs, type CrumbLabels } from "@/components/patterns/breadcrumbs";
 import { PhotoNeeded } from "@/components/patterns/photo-needed";
 import { LabLink } from "@/components/ui/primitives";
+import { brands } from "@/content/brands";
 import type { Trail } from "@/lib/breadcrumbs";
 import type { LinkModel, ProductPageModel } from "@/lib/site-content/model";
 import { hasWideMargins } from "@/lib/wide-margin-photos";
@@ -12,12 +13,7 @@ import { hasWideMargins } from "@/lib/wide-margin-photos";
 import styles from "../product-page.module.css";
 import { keepModelNames } from "./shared";
 
-const logos: Record<string, { src: string; width: number; height: number }> = {
-  "Bio-Rad": { src: "/bio-rad-logo 1.png", width: 133, height: 36 },
-  Snibe: { src: "/snibe-logo-1.png", width: 113, height: 36 },
-};
-
-export type HeroShellProps = {
+type HeroShellProps = {
   trail: Trail;
   brand: string;
   eyebrow: string;
@@ -29,11 +25,10 @@ export type HeroShellProps = {
   secondaryCta?: LinkModel;
   /** Between the lead and the buttons (model chips on a series page). */
   extra?: ReactNode;
-  /** The right column, complete with its own frame; without it the text takes the whole width. */
+  /** The right column, complete with its own frame. */
   media: ReactNode;
   /** Width of the right column on wide screens, as a CSS length; 48.5% by default. */
   mediaWidth?: string;
-  alignEnd?: boolean;
   labels: CrumbLabels;
 };
 
@@ -43,7 +38,7 @@ export type HeroShellProps = {
  */
 export function HeroShell(props: HeroShellProps) {
   const { brand, facts = [], primaryCta, secondaryCta } = props;
-  const logo = logos[brand];
+  const logo = brands.find((entry) => entry.name === brand)?.logo;
 
   return (
     <section className={styles.hero} aria-labelledby="product-title">
@@ -51,8 +46,6 @@ export function HeroShell(props: HeroShellProps) {
 
       <div
         className={styles.heroGrid}
-        data-align={props.alignEnd ? "end" : undefined}
-        data-single={props.media ? undefined : "true"}
         style={props.mediaWidth ? ({ "--hero-media": props.mediaWidth } as CSSProperties) : undefined}
       >
         <div className={styles.heroCopy}>
