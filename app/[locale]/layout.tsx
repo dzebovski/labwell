@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { onest } from "@/app/fonts";
@@ -8,7 +7,7 @@ import { SiteFooter } from "@/components/patterns/site-footer";
 import { SiteHeader } from "@/components/patterns/site-header";
 import styles from "@/components/labwell-ui.module.css";
 import { company } from "@/content/company";
-import { isLocale, locales } from "@/i18n/config";
+import { defaultLocale, isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { withLocale } from "@/lib/locale-routing";
 import { SITE_URL } from "@/lib/site-config";
@@ -59,11 +58,9 @@ export default async function LocaleLayout({
   children,
   params,
 }: LocaleLayoutProps) {
-  const { locale } = await params;
-
-  if (!isLocale(locale)) {
-    notFound();
-  }
+  const { locale: requested } = await params;
+  // An unknown language (/foo.php) still gets the header and the footer; the page itself answers 404.
+  const locale = isLocale(requested) ? requested : defaultLocale;
 
   const dictionary = await getDictionary(locale);
   const navItems = buildHeaderNavigation(locale, dictionary.navigation, { photoFor: navPhoto });
