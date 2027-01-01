@@ -22,6 +22,7 @@ const staticPages = {
   "/services": "services",
   "/about": "about",
   "/contacts": "contacts",
+  "/privacy": "privacy",
 } as const;
 
 /**

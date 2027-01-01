@@ -158,16 +158,6 @@ export const testMenuSchema = z.strictObject({
     lead: text,
     stats: testMenuStats,
   }),
-  // Labels contain `{count}` placeholders filled by the search component.
-  C1_search: block({
-    searchLabel: text,
-    placeholder: text,
-    foundLabel: text.refine((value) => value.includes("{count}"), 'must contain "{count}"'),
-    resetLabel: text,
-    allGroupsLabel: text,
-    groupCountLabel: text.refine((value) => value.includes("{count}"), 'must contain "{count}"'),
-    empty: z.strictObject({ title: text, text, cta: link }),
-  }),
   // Analyzers that work with the menu: hidden until the manufacturer confirms the link.
   C1_analyzers: block({ eyebrow: text, title: text, links: z.array(link).min(1) }),
   T10_faq: faq,

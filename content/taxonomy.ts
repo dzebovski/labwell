@@ -90,15 +90,10 @@ export const directions = [
   { id: "cardiology", hidden: true, label: { en: "Cardiology", uk: "Кардіологія" }, sections: [] },
 ] as const satisfies readonly TaxonomyGroup[];
 
-type Order = {
-  /** Position within the section. Defaults to 0; ties keep the order of content/index.ts. */
-  order?: number;
-};
-
 type PlacementIn<Groups extends readonly TaxonomyGroup[], Key extends string> = {
   [G in Groups[number] as G["id"]]: { [K in Key]: G["id"] } & {
     section?: G["sections"][number]["id"];
-  } & Order;
+  };
 }[Groups[number]["id"]];
 
 export type DirectionId = (typeof directions)[number]["id"];

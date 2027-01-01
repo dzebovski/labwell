@@ -8,7 +8,6 @@ import { pointsToHidden, resolveHref, type SiteLocale } from "./links.ts";
 import { hasPlaceholder, linkedText, publishable, type LinkedText } from "./placeholders.ts";
 import type { TestsContent } from "./schema-pages.ts";
 import type { ProductContent, SharedContent } from "./schema.ts";
-import type { MenuGroup } from "./test-search.ts";
 
 export type LinkModel = { label: string; href: string; external: boolean };
 export type CardModel = {
@@ -17,6 +16,9 @@ export type CardModel = {
   href?: string;
   facts: Array<[string, string]>;
 };
+
+/** A category of a test menu. A test that stands in several categories keeps one `id`. */
+export type MenuGroup = { id: string; name: string; tests: Array<{ id: string; name: string }> };
 
 export type ItemsModel =
   | {

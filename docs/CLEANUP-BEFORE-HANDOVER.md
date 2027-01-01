@@ -70,7 +70,7 @@ bioplex-2200-infection-panels, maglumi-infection-panel, systemic-autoimmune-test
 
 - маршрут `app/[locale]/brands/[brandSlug]/[topicSlug]/`;
 - `components/patterns/content-detail-page.tsx` (запасний шаблон, живі сторінки його не використовують) і його стилі
-  `contentDetail*`, `editorialNote*`, `detailSourceLink` у `components/labwell-ui.module.css`;
+  `contentDetail*` у `components/labwell-ui.module.css`;
 - поле `todoNote` у `content/define.ts`, `lib/catalog.ts` та у файлах `content/**/*.ts` (робочі нотатки, на сайті не показуються).
 
 ### Старі напрями й код
@@ -79,10 +79,8 @@ bioplex-2200-infection-panels, maglumi-infection-panel, systemic-autoimmune-test
 - Тексти старого каталогу `content/directions/`: `equipment`, `clia`, `hba1c`, `blood-group`, `qc-software`, `qc`, `software`
   (список `retiredDirectionIds` у `lib/site-content/schema-directions.ts`) та прихованих напрямів `hemostasis`, `molecular`,
   `automation`, `autoimmune-infectious`, `reagents`.
-- Маршрути-заглушки `app/[locale]/products/page.tsx`, `app/[locale]/products/[slug]/[sectionSlug]/page.tsx`
-  і `app/[locale]/brands/[brandSlug]/products/page.tsx`
-  (адреси переадресовує `next.config.ts`).
-- `components/direction-page/brand-filter.tsx`: фільтр за брендом більше не використовується.
+- `components/direction-page/brand-filter.tsx`: фільтр за брендом більше не використовується. Разом із ним — стилі
+  `filter`, `filterLabel`, `chip` у `components/direction-page/direction-page.module.css`.
 - `content/hidden.ts` і перевірки `isHiddenPath` / `pointsToHidden`, коли список стане порожнім.
 - `retiredListings` у `lib/legacy-redirects.ts` **залишити**: це старі адреси каталогу. Після затвердження зробити
   переадресації постійними (`permanent: true`).

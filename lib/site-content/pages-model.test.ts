@@ -134,20 +134,13 @@ test("test menu: groups are named in the page language; C1.4 stays out while sho
   assert.deepEqual(build("uk").groups.map((g) => g.name), ["Щитоподібна залоза", "Аутоімунні захворювання"]);
   assert.deepEqual(build("en").groups.map((g) => g.name), ["Thyroid", "Autoimmune"]);
   assert.equal(build("uk").analyzers, undefined);
-  assert.equal(build("uk").search?.messagePrefill, "Шукаю тест: ");
+  assert.equal(build("uk").contact?.messagePrefill, "Шукаю тест: ");
   assert.equal(build("uk").hero.h1Accent, "Меню Demo");
 
   const shown = build("uk", {
     C1_analyzers: { show: true, eyebrow: "Аналізатори", title: "MAGLUMI X", links: [{ label: "MAGLUMI X", href: "/products/not-built-yet" }] },
   });
   assert.equal(shown.analyzers, undefined, "a link to a page that does not exist is not rendered");
-});
-
-test("test menu: without C1_search the list is shown without controls", () => {
-  const page = buildTestMenuPage({ menu: testMenu({ C1_search: { show: false } }), tests: tests(), shared: shared(), locale: "uk" });
-
-  assert.equal(page.search, undefined);
-  assert.equal(page.groups.length, 2);
 });
 
 test("test menu JSON-LD: a CollectionPage with the list of the groups", () => {

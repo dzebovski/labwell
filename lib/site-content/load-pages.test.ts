@@ -125,14 +125,6 @@ test("tests.json: one id means one test name; group ids are unique", () => {
   assert.throws(() => loadTests("other"), /duplicate group id "thyroid"/);
 });
 
-test("a test menu label without {count} fails", () => {
-  const menu = testMenu();
-  if (menu.C1_search.show) menu.C1_search.foundLabel = "Знайдено";
-  write("test-menus/demo-menu/uk.json", menu);
-
-  assert.throws(() => loadTestMenu("demo-menu", "uk"), /\{count\}[\s\S]*C1_search\.foundLabel/);
-});
-
 test("an overview row must have a value for every model and nothing else", () => {
   const missing = overview();
   if (missing.C2_compare.show) missing.C2_compare.rows[0].values = { "demo-x1": "до 200" };
@@ -161,4 +153,12 @@ test("the pilot pages in content/ are valid in both languages", () => {
   }
   loadOverviewAllLocales("maglumi");
   loadTestMenuAllLocales("snibe-clia-test-menu");
+});
+
+test("the CLIA list keeps its 298 rows of 277 different tests in 22 groups", () => {
+  delete process.env.SITE_CONTENT_DIR;
+
+  const { groups } = loadTests("snibe-clia-test-menu");
+  const ids = groups.flatMap((item) => item.tests.map(({ id }) => id));
+  assert.deepEqual([groups.length, ids.length, new Set(ids).size], [22, 298, 277]);
 });

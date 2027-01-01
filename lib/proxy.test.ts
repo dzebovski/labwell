@@ -17,14 +17,19 @@ test("an address without a language gets one, and keeps its query", () => {
   assert.equal(location("/products/d-10?utm_source=x"), `${origin}/uk/products/d-10?utm_source=x`);
   assert.equal(location("/contacts", "labwell-locale=en"), `${origin}/en/contacts`);
   assert.equal(location("/contacts", "labwell-locale=xx"), `${origin}/uk/contacts`);
+  assert.equal(location("/ukraine"), `${origin}/uk/ukraine`, "only a whole segment is a language");
 });
 
 test("an address with a language passes", () => {
   for (const path of ["/uk", "/en/products/d-10"]) assert.equal(location(path), null, path);
 });
 
-test("outside development /design is an unknown address like any other", () => {
+test("/design passes in development; elsewhere it is an unknown address like any other", (t) => {
   assert.equal(location("/design"), `${origin}/uk/design`);
+  const { NODE_ENV } = process.env;
+  t.after(() => Object.assign(process.env, { NODE_ENV }));
+  Object.assign(process.env, { NODE_ENV: "development" });
+  assert.equal(location("/design"), null);
 });
 
 test("files and Vercel's own paths do not reach the proxy", () => {

@@ -1,6 +1,7 @@
 // ПРИХОВАНО: видалити після затвердження сайту (перемикач — content/hidden.ts)
 import { defineBrandPage } from "../define.ts";
 
+// Source: https://www.snibe.com/en/product/Molecular/
 export default defineBrandPage({
   slug: "molecision-molecular-diagnostics",
   brand: "snibe",
@@ -16,9 +17,4 @@ export default defineBrandPage({
     en: "Explore Molecision molecular instruments for clinical laboratory testing.",
     uk: "Ознайомтеся з молекулярними приладами Molecision для досліджень у клінічній лабораторії.",
   },
-  todoNote: {
-    en: "Build a Labwell brand-category page and confirm the offered models and assays.",
-    uk: "Створіть брендово-категорійну сторінку Labwell і підтвердьте моделі та тести, що пропонуються.",
-  },
-  sourceUrl: "https://www.snibe.com/en/product/Molecular/",
 });
